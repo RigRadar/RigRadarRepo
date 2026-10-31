@@ -1,42 +1,9 @@
-# RigRadarRepo
+# RigRadar
 
-\## RigRadar - Data Ingestion \& Pipeline (Sprint 1: DAT-01)
+RigRadar is a web application that helps people find and compare PC components across trusted retailers. For each listing it shows the retailer, product model, price, availability and a link to the product page.
 
+The star feature is an AI Recommendation: a user describes what they need in normal language (for example "a gaming graphics card under €400") and RigRadar recommends suitable products from its own stored hardware dataset. The AI only uses stored product data and never invents prices or hardware information.
 
+Problem being solved: The same component is sold by many retailers at different prices. Users must check several sites for price and stock, which is slow, prices change often, retailers describe products inconsistently, and users without hardware knowledge struggle to match components to their needs and budget. With PC building costs rising, small savings across several purchases add up.
 
-This module handles the data ingestion pipeline for RigRadar, transforming raw multi-store PC component catalogues into a local, high-performance SQLite database (rigradar.db) to power real-time price comparisons.
-
-
-
-\---
-
-
-
-\## Repository Structure
-
-
-
-\* pc\_parts\_multistore\_cork.xlsx - Master multi-store catalogue containing 94 entries (75+ unique PC components across multiple retailers like MemoryC, Amazon, and Caseking with image URLs and store links).
-
-\* import\_catalogue.py - Automated Python ingestion script that validates records, creates the SQLite schema, and populates the database.
-
-\* .gitignore - Ignores transient local build artifacts (such as rigradar.db and Python caches).
-
-
-
-\---
-
-
-
-\## Prerequisites
-
-
-
-Ensure you have Python 3.x installed along with the required libraries for spreadsheet and database management:
-
-
-
-```bash
-
-pip install pandas openpyxl
-
+Success looks like: a user can search, filter and compare components, see where each price came from and when it was collected, and receive a recommendation made only from products in the database.
