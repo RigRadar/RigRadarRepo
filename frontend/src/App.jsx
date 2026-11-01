@@ -8,14 +8,7 @@ import NotFound from "./pages/NotFound";
 
 function NavItem({ to, children }) {
   return (
-    <NavLink
-      to={to}
-      className={({ isActive }) =>
-        `px-3 py-2 rounded-md text-sm font-medium ${
-          isActive ? "bg-blue-600 text-white" : "text-gray-700 hover:bg-gray-100"
-        }`
-      }
-    >
+    <NavLink to={to} className="nav-link">
       {children}
     </NavLink>
   );
@@ -26,7 +19,7 @@ function Navbar() {
   if (pathname === "/") return null;
 
   return (
-    <nav className="flex gap-2 border-b bg-white px-4 py-3">
+    <nav className="navbar">
       <NavItem to="/catalogue">Catalogue</NavItem>
       <NavItem to="/recommend">AI Recommendation</NavItem>
       <NavItem to="/about">About Us</NavItem>
@@ -37,9 +30,9 @@ function Navbar() {
 export default function App() {
   return (
     <BrowserRouter>
-      <div> 
+      <div>
         <Navbar />
-        <main className="mx-auto max-w-6xl px-4 py-6">
+        <main className="page-container">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/catalogue" element={<Catalogue />} />
@@ -51,5 +44,5 @@ export default function App() {
         </main>
       </div>
     </BrowserRouter>
-  )
+  );
 }

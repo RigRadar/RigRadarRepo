@@ -1,5 +1,57 @@
 @import "tailwindcss";
 
-h1 {
-    @apply text-3xl font-bold text-blue-600 p-6
+@layer components {
+
+  /* ======================================*/
+  /* Headings                              */
+  /* ======================================*/
+
+  h1 {
+    @apply text-3xl font-bold text-blue-600 py-6;
+  }
+
+  @media (max-width: 600px) {
+    h1 {
+      @apply px-2 py-0
+    }
+  }
+
+  /* ======================================*/
+  /* Navigation                            */
+  /* ======================================*/
+
+  .proceed-button {
+    @apply px-3 py-2 rounded-md text-sm font-medium bg-blue-600 text-white m-6;
+  }
+
+  .navbar {
+    @apply flex gap-2 border-b bg-white px-4 py-3;
+  }
+
+  .nav-link {
+    @apply px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-100;
+  }
+
+  .nav-link.active {
+    @apply bg-blue-600 text-white;
+  }
+
+  @media (max-width: 600px) {
+    .navbar {
+      @apply fixed bottom-0 left-0 right-0 z-50 justify-around border-t border-b-0 px-2 py-2;
+    }
+
+    .nav-link {
+      @apply flex-1 text-center;
+    }
+  }
+
+  /* ======================================*/
+  /* Pages                                 */
+  /* ======================================*/
+
+  .page-container {
+    @apply mx-auto max-w-6xl px-4 py-6;
+  }
+  
 }
