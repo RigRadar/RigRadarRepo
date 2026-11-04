@@ -3,17 +3,15 @@
 @layer components {
 
   /* ======================================*/
-  /* Headings                              */
+  /* General                               */
   /* ======================================*/
 
   h1 {
-    @apply text-3xl font-bold text-blue-600 py-6;
+    @apply text-3xl font-bold text-blue-600 p-6;
   }
 
-  @media (max-width: 600px) {
-    h1 {
-      @apply px-2 py-0
-    }
+  .block-text {
+    @apply px-6 py-2;
   }
 
   /* ======================================*/
@@ -21,7 +19,7 @@
   /* ======================================*/
 
   .proceed-button {
-    @apply px-3 py-2 rounded-md text-sm font-medium bg-blue-600 text-white m-6;
+    @apply inline-block px-3 py-2 rounded-md text-sm font-medium bg-blue-600 text-white m-6;
   }
 
   .navbar {
@@ -36,16 +34,6 @@
     @apply bg-blue-600 text-white;
   }
 
-  @media (max-width: 600px) {
-    .navbar {
-      @apply fixed bottom-0 left-0 right-0 z-50 justify-around border-t border-b-0 px-2 py-2;
-    }
-
-    .nav-link {
-      @apply flex-1 text-center;
-    }
-  }
-
   /* ======================================*/
   /* Pages                                 */
   /* ======================================*/
@@ -53,5 +41,163 @@
   .page-container {
     @apply mx-auto max-w-6xl px-4 py-6;
   }
-  
+
+  /* ======================================*/
+  /* Shared bits                           */
+  /* ======================================*/
+
+  .badge {
+    @apply w-fit rounded-full bg-blue-100 px-2 py-0.5 text-xs font-medium text-blue-700;
+  }
+
+  .price {
+    @apply text-lg font-bold text-gray-900;
+  }
+
+  .store-link {
+    @apply mt-2 w-fit text-sm font-medium text-blue-600 underline hover:text-blue-800;
+  }
+
+  .muted {
+    @apply text-sm text-gray-400;
+  }
+
+  /* ======================================*/
+  /* Catalogue                             */
+  /* ======================================*/
+
+  .catalogue-header {
+    @apply flex flex-wrap items-center justify-between gap-2;
+  }
+
+  .view-toggle {
+    @apply inline-flex overflow-hidden rounded-md border border-gray-300;
+  }
+
+  .toggle-btn {
+    @apply px-4 py-2 text-sm font-medium text-gray-700 bg-white hover:bg-gray-100;
+  }
+
+  .toggle-btn[aria-pressed="true"] {
+    @apply bg-blue-600 text-white hover:bg-blue-600;
+  }
+
+  .product-grid {
+    @apply grid grid-cols-1 gap-4 px-6 sm:grid-cols-2 lg:grid-cols-3;
+  }
+
+  .product-card {
+    @apply relative flex flex-col overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm transition hover:border-blue-300 hover:shadow-md;
+  }
+
+  .product-card-img-wrap {
+    @apply flex h-40 items-center justify-center bg-gray-100;
+  }
+
+  .product-card-img {
+    @apply h-full w-full object-contain;
+  }
+
+  .product-card-body {
+    @apply flex flex-1 flex-col gap-1 p-4;
+  }
+
+  .product-card-title {
+    @apply text-lg font-semibold;
+  }
+
+  .product-card-specs {
+    @apply line-clamp-2 text-sm text-gray-600;
+  }
+
+  .product-card-store {
+    @apply mt-2 text-sm text-gray-600;
+  }
+
+  .product-card-link {
+    @apply hover:underline;
+  }
+
+  .product-card-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  /* Table view */
+  .table-wrap {
+    @apply mx-6 overflow-x-auto rounded-lg border border-gray-200 bg-white;
+  }
+
+  .product-table {
+    @apply w-full min-w-[640px] text-left text-sm;
+  }
+
+  .product-table th {
+    @apply bg-gray-50 px-4 py-3 font-semibold text-gray-700;
+  }
+
+  .product-table td {
+    @apply border-t border-gray-200 px-4 py-3;
+  }
+
+  .product-row {
+    @apply cursor-pointer hover:bg-gray-50;
+  }
+
+  .product-card-link-plain {
+    @apply text-blue-600 hover:underline;
+  }
+
+  /* ======================================*/
+  /* Product detail                        */
+  /* ======================================*/
+
+  .detail-layout {
+    @apply grid grid-cols-1 gap-6 px-6 pb-6 md:grid-cols-2;
+  }
+
+  .detail-img {
+    @apply h-64 rounded-lg border border-gray-200;
+  }
+
+  .detail-list {
+    @apply grid grid-cols-[120px_1fr] gap-x-4 gap-y-2 text-sm;
+  }
+
+  .detail-list dt {
+    @apply font-semibold text-gray-700;
+  }
+
+  /* ======================================*/
+  /* Mobile (600px and below)              */
+  /* ======================================*/
+
+  @media (max-width: 600px) {
+    h1 {
+      @apply px-2 py-0;
+    }
+
+    .navbar {
+      @apply fixed bottom-0 left-0 right-0 z-50 justify-around border-t border-b-0 px-2 py-2;
+    }
+
+    .nav-link {
+      @apply flex-1 text-center px-1 py-2 text-xs;
+    }
+
+    .page-container {
+      @apply pb-20;
+    }
+
+    .product-grid,
+    .table-wrap {
+      @apply mx-2 px-0;
+    }
+
+    .detail-layout {
+      @apply px-2;
+    }
+  }
+
 }
