@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { formatPrice, formatRating } from "../utils/format";
 
 export default function ProductCard({ product }) {
-  const { id, name, category, store_name, price, avg_rating, image_url, store_url, specs } = product;
+  const { id, name, category, store_name, price, avg_rating, image_url, store_link, specs } = product;
 
   return (
     <article className="product-card">
@@ -28,9 +28,9 @@ export default function ProductCard({ product }) {
         </p>
         <p className="price">{formatPrice(price)}</p>
 
-        {store_url ? (
+        {store_link ? (
           <a
-            href={store_url}
+            href={store_link}
             target="_blank"
             rel="noopener noreferrer"
             className="store-link relative z-10"

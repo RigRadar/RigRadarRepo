@@ -34,9 +34,9 @@ export default function ProductTable({ products }) {
               <td className="price">{formatPrice(p.price)}</td>
               <td>{formatRating(p.avg_rating)}</td>
               <td>
-                {p.store_url ? (
+                {p.store_link ? (
                   <a
-                    href={p.store_url}
+                    href={p.store_link}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="store-link"

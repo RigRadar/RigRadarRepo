@@ -1,5 +1,3 @@
-// Sample data using the same field names as the products table.
-// Replace with a fetch from GET /api/products once the API format is agreed.
 export const sampleProducts = [
   {
     id: 1,
@@ -12,7 +10,7 @@ export const sampleProducts = [
     price: 175.28,
     avg_rating: 4.4,
     image_url: "",
-    store_url: "https://www.amazon.ie/",
+    store_link: "https://www.amazon.ie/",
   },
   {
     id: 2,
@@ -25,7 +23,7 @@ export const sampleProducts = [
     price: 117.66,
     avg_rating: 5.0,
     image_url: "",
-    store_url: "https://www.aliexpress.com/",
+    store_link: "https://www.aliexpress.com/",
   },
   {
     id: 3,
@@ -36,8 +34,8 @@ export const sampleProducts = [
     specs: "8 GB VRAM",
     store_name: "Sample Store",
     price: 399.0,
-    avg_rating: 0.0, // 0.0 is what the import script stores when a rating is missing
+    avg_rating: 0.0, 
     image_url: "",
-    store_url: "",
+    store_link: "",
   },
 ];
