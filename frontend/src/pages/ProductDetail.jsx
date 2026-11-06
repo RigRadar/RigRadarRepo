@@ -17,7 +17,7 @@ export default function ProductDetail() {
     );
   }
 
-  const { name, category, architecture, specs, store_name, price, avg_rating, image_url, store_url } = product;
+  const { name, category, architecture, specs, store_name, price, avg_rating, image_url, store_link } = product;
 
   return (
     <div>
@@ -51,8 +51,8 @@ export default function ProductDetail() {
         </dl>
       </div>
 
-      {store_url ? (
-        <a href={store_url} target="_blank" rel="noopener noreferrer" className="proceed-button inline-block">
+      {store_link ? (
+        <a href={store_link} target="_blank" rel="noopener noreferrer" className="proceed-button inline-block">
           View at {store_name}
         </a>
       ) : (
