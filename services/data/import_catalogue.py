@@ -108,7 +108,7 @@ def run_import():
             str(row['Store Link']) if pd.notna(row['Store Link']) else '',
             price,
             'EUR',
-            'live',  # Default imported status is live
+            'live',
             timestamp_now
         ))
         
