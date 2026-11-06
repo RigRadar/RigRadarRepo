@@ -1,6 +1,7 @@
 import sqlite3
 import pandas as pd
 import os
+from datetime import datetime
 
 DB_FILE = "rigradar.db"
 EXCEL_FILE = "pc_parts_multistore_cork.xlsx"
@@ -14,25 +15,31 @@ def run_import():
     conn = sqlite3.connect(DB_FILE)
     cursor = conn.cursor()
 
-    # 2. Create schema matching our multi-store columns
-    cursor.execute("""
+    # 2. Create normalized schema for provenance (DAT-03)
+    cursor.executescript("""
     CREATE TABLE IF NOT EXISTS products (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        product_id VARCHAR(50) NOT NULL,
-        category VARCHAR(50) NOT NULL,
-        name VARCHAR(255) NOT NULL,
-        architecture VARCHAR(50),
+        product_id TEXT PRIMARY KEY,
+        category TEXT NOT NULL,
+        name TEXT NOT NULL,
+        architecture TEXT,
         specs TEXT,
-        store_name VARCHAR(100) NOT NULL,
-        price DECIMAL(10, 2) NOT NULL,
-        avg_rating DECIMAL(2, 1),
-        image_url TEXT,
-        store_url TEXT,
-        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        image_url TEXT
+    );
+
+    CREATE TABLE IF NOT EXISTS price_offers (
+        offer_id INTEGER PRIMARY KEY AUTOINCREMENT,
+        product_id TEXT NOT NULL,
+        source_name TEXT NOT NULL,
+        store_link TEXT NOT NULL,
+        price REAL NOT NULL,
+        currency TEXT NOT NULL DEFAULT 'EUR',
+        price_status TEXT NOT NULL CHECK(price_status IN ('live', 'old', 'research_only', 'missing')),
+        date_collected TEXT NOT NULL,
+        FOREIGN KEY (product_id) REFERENCES products(product_id)
     );
     """)
     conn.commit()
-    print("[+] Database schema created successfully.")
+    print("[+] Database provenance schema created successfully.")
 
     # 3. Read spreadsheet data
     try:
@@ -44,8 +51,9 @@ def run_import():
     imported_count = 0
     rejected_count = 0
     rejections = []
+    timestamp_now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
-    # 4. Iterate, validate, and insert records
+    # 4. Iterate, validate, and insert records into normalized tables
     for index, row in df.iterrows():
         row_num = index + 2  # Excel row offset
         
@@ -75,45 +83,60 @@ def run_import():
             rejections.append((row_num, name, "Missing Store Name"))
             continue
 
-        # Insert valid record
+        # Insert core product metadata (ignoring duplicates if multiple stores list the same product_id)
         cursor.execute("""
-            INSERT INTO products (
-                product_id, category, name, architecture, specs, 
-                store_name, price, avg_rating, image_url, store_url
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            INSERT OR IGNORE INTO products (
+                product_id, category, name, architecture, specs, image_url
+            ) VALUES (?, ?, ?, ?, ?, ?)
         """, (
             product_id,
             category,
             name,
             str(row['Architecture']) if pd.notna(row['Architecture']) else 'Universal',
             str(row['Specs / Attributes']) if pd.notna(row['Specs / Attributes']) else '',
-            store_name,
-            price,
-            float(row['Avg Rating (1-5)']) if pd.notna(row['Avg Rating (1-5)']) else 0.0,
-            str(row['Image URL']) if pd.notna(row['Image URL']) else '',
-            str(row['Store Link']) if pd.notna(row['Store Link']) else ''
+            str(row['Image URL']) if pd.notna(row['Image URL']) else ''
         ))
+
+        # Insert price offer with full provenance (DAT-03)
+        cursor.execute("""
+            INSERT INTO price_offers (
+                product_id, source_name, store_link, price, currency, price_status, date_collected
+            ) VALUES (?, ?, ?, ?, ?, ?, ?)
+        """, (
+            product_id,
+            store_name,
+            str(row['Store Link']) if pd.notna(row['Store Link']) else '',
+            price,
+            'EUR',
+            'live',
+            timestamp_now
+        ))
+        
         imported_count += 1
 
     conn.commit()
 
-    # 5. Verify record counts (DAT-01-T3 check)
+    # 5. Verify record counts across tables
     cursor.execute("SELECT COUNT(*) FROM products;")
-    total_records = cursor.fetchone()[0]
+    total_products = cursor.fetchone()[0]
 
-    cursor.execute("SELECT category, COUNT(*) FROM products GROUP BY category;")
+    cursor.execute("SELECT COUNT(*) FROM price_offers;")
+    total_offers = cursor.fetchone()[0]
+
+    cursor.execute("SELECT p.category, COUNT(*) FROM products p JOIN price_offers po ON p.product_id = po.product_id GROUP BY p.category;")
     category_breakdown = cursor.fetchall()
 
     conn.close()
 
     # 6. Print Summary Log
     print("\n" + "="*50)
-    print("          DAT-01 IMPORT SCRIPT EXECUTION LOG         ")
+    print("      DAT-03 PROVENANCE IMPORT SCRIPT EXECUTION LOG     ")
     print("="*50)
     print(f"Total rows processed : {len(df)}")
     print(f"Successfully imported: {imported_count}")
     print(f"Rejected records     : {rejected_count}")
-    print(f"Total in SQLite DB   : {total_records}")
+    print(f"Unique Products DB   : {total_products}")
+    print(f"Total Price Offers   : {total_offers}")
     print("\nCategory Breakdown:")
     for cat, count in category_breakdown:
         print(f" - {cat}: {count} listings")
