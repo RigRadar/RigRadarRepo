@@ -9,5 +9,6 @@ app.use(express.json());
 //==============================================================
 
 app.use('/api', require('./routes/health'));
+app.use('/api', require('./routes/products'));
 
 module.exports = app;
