@@ -20,6 +20,12 @@ function parseWholeNumber(value, fallback) {
 //============================================================================
 // GET /api/products?page=1&pageSize=20
 // Returns one page of catalogue listings (one entry per product per store).
+//
+// Data lives in two tables written by the importer:
+//   products      (product_id, category, name, architecture, specs, image_url)
+//   price_offers  (product_id, source_name, store_link, price, currency,
+//                  price_status, date_collected)
+// One listing = one price_offers row joined to its product.
 //============================================================================
 router.get('/products', (req, res) => {
   const page = parseWholeNumber(req.query.page, DEFAULT_PAGE);
@@ -39,25 +45,31 @@ router.get('/products', (req, res) => {
   try {
     db = openDb();
 
-    const { total } = db.prepare('SELECT COUNT(*) AS total FROM products').get();
+    // A listing is one price offer, so the total counts offers, not products.
+    const { total } = db.prepare('SELECT COUNT(*) AS total FROM price_offers').get();
 
     // Parameterised query: page values never get concatenated into the SQL.
-    // ORDER BY id keeps the order stable between requests.
+    // po.rowid is a unique id for each listing (a product has one per store)
+    // and keeps the order stable between requests.
+    // avg_rating has no source table yet, so it is returned as NULL.
     const rows = db
       .prepare(
-        `SELECT id,
-                product_id   AS productId,
-                category,
-                name,
-                architecture,
-                specs,
-                store_name   AS storeName,
-                price,
-                avg_rating   AS avgRating,
-                image_url    AS imageUrl,
-                store_url    AS storeUrl
-           FROM products
-          ORDER BY id
+        `SELECT po.rowid       AS id,
+                p.product_id   AS productId,
+                p.category,
+                p.name,
+                p.architecture,
+                p.specs,
+                po.source_name AS storeName,
+                po.price,
+                po.price_status AS priceStatus,
+                po.date_collected AS dateCollected,
+                NULL           AS avgRating,
+                p.image_url    AS imageUrl,
+                po.store_link  AS storeUrl
+           FROM price_offers po
+           JOIN products p ON p.product_id = po.product_id
+          ORDER BY po.rowid
           LIMIT ? OFFSET ?`
       )
       .all(pageSize, offset);

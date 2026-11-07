@@ -138,7 +138,7 @@
   }
 
   .product-table {
-    @apply w-full min-w-[640px] text-left text-sm;
+    @apply w-full min-w-160 text-left text-sm;
   }
 
   .product-table th {
