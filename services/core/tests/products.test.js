@@ -5,70 +5,34 @@ const request = require('supertest');
 const Database = require('better-sqlite3');
 const app = require('../src/app');
 
-//=============================================================================
-// Test helpers
-//=============================================================================
-
-function setDbPath(value) {
-  if (value === undefined) {
-    delete process.env.DB_PATH;
-  } else {
-    process.env.DB_PATH = value;
-  }
-}
+const { createTestDb, setDbPath } = require('./helpers/testDb');
 
 //=============================================================================
-// Builds a database with the same two tables as services/data/schema.sql.
 // 30 products. 45 offers: every product has one, products 1 to 15 have a second.
 // Offer 1 is research_only, offer 2 has no price.
 //=============================================================================
-function createDb(filePath, withData) {
-  const db = new Database(filePath);
-  db.exec(`
-    CREATE TABLE products (
-      product_id TEXT PRIMARY KEY,
-      category TEXT NOT NULL,
-      name TEXT NOT NULL,
-      architecture TEXT,
-      specs TEXT,
-      image_url TEXT
-    );
-    CREATE TABLE price_offers (
-      offer_id INTEGER PRIMARY KEY AUTOINCREMENT,
-      product_id TEXT NOT NULL,
-      source_name TEXT NOT NULL,
-      store_link TEXT NOT NULL,
-      price REAL,
-      currency TEXT NOT NULL DEFAULT 'EUR',
-      price_status TEXT NOT NULL CHECK(price_status IN ('live', 'old', 'research_only', 'missing')),
-      date_collected TEXT,
-      FOREIGN KEY (product_id) REFERENCES products(product_id)
-    );
-  `);
-
-  if (withData) {
-    const addProduct = db.prepare(
-      'INSERT INTO products (product_id, category, name, architecture, specs, image_url) VALUES (?, ?, ?, ?, ?, ?)'
-    );
-    const addOffer = db.prepare(
-      `INSERT INTO price_offers (product_id, source_name, store_link, price, price_status, date_collected)
-       VALUES (?, ?, ?, ?, ?, ?)`
-    );
-
-    for (let i = 1; i <= 30; i++) {
-      addProduct.run(`P${i}`, 'CPU', `Test CPU ${i}`, 'Universal', `${i} cores`, `http://img/${i}.png`);
-    }
-    for (let i = 1; i <= 30; i++) {
-      addOffer.run(`P${i}`, 'StoreA', `http://shop-a/${i}`, 100 + i, 'live', '2026-11-01');
-    }
-    for (let i = 1; i <= 15; i++) {
-      addOffer.run(`P${i}`, 'StoreB', `http://shop-b/${i}`, 90 + i, 'live', '2026-11-01');
-    }
-    db.prepare("UPDATE price_offers SET price_status = 'research_only', date_collected = NULL WHERE offer_id = 1").run();
-    db.prepare("UPDATE price_offers SET price_status = 'missing', price = NULL, date_collected = NULL WHERE offer_id = 2").run();
+function standardData() {
+  const products = [];
+  const offers = [];
+  for (let i = 1; i <= 30; i++) {
+    products.push({
+      productId: `P${i}`,
+      category: 'CPU',
+      name: `Test CPU ${i}`,
+      architecture: 'Universal',
+      specs: `${i} cores`,
+      imageUrl: `http://img/${i}.png`,
+    });
   }
-
-  db.close();
+  for (let i = 1; i <= 30; i++) {
+    offers.push({ productId: `P${i}`, storeName: 'StoreA', storeUrl: `http://shop-a/${i}`, price: 100 + i, priceStatus: 'live', dateCollected: '2026-11-01' });
+  }
+  for (let i = 1; i <= 15; i++) {
+    offers.push({ productId: `P${i}`, storeName: 'StoreB', storeUrl: `http://shop-b/${i}`, price: 90 + i, priceStatus: 'live', dateCollected: '2026-11-01' });
+  }
+  offers[0] = { ...offers[0], priceStatus: 'research_only', dateCollected: null };
+  offers[1] = { ...offers[1], priceStatus: 'missing', price: null, dateCollected: null };
+  return { products, offers };
 }
 
 describe('GET /api/products', () => {
@@ -81,8 +45,8 @@ describe('GET /api/products', () => {
     tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'rigradar-products-'));
     dbWith45 = path.join(tmpDir, 'full.db');
     emptyDb = path.join(tmpDir, 'empty.db');
-    createDb(dbWith45, true);
-    createDb(emptyDb, false);
+    createTestDb(dbWith45, standardData());
+    createTestDb(emptyDb);
   });
 
   afterAll(() => {
@@ -136,6 +100,7 @@ describe('GET /api/products', () => {
         specs: '3 cores',
         storeName: 'StoreA',
         price: 103,
+        currency: 'EUR',
         priceStatus: 'live',
         dateCollected: '2026-11-01',
         avgRating: null,
