@@ -1,11 +1,8 @@
-
-import { useState } from "react";
 import { Link } from "react-router-dom";
 import { formatPrice, formatRating } from "../utils/format";
+import ProductImage from "./ProductImage";
 
 export default function ProductCard({ product }) {
-  const [imageFailed, setImageFailed] = useState(false);
-
   const {
     productId,
     name,
@@ -14,12 +11,9 @@ export default function ProductCard({ product }) {
     price,
     priceStatus,
     avgRating,
-    imageUrl,
     storeUrl,
     specs,
   } = product;
-
-  const hasImage = imageUrl && !imageFailed;
 
   const renderPrice = () => {
     if (priceStatus === "live" && price !== null) {
@@ -40,23 +34,7 @@ export default function ProductCard({ product }) {
   return (
     <article className="product-card">
       <div className="product-card-img-wrap">
-        {hasImage ? (
-          <img
-            src={imageUrl}
-            alt={name}
-            loading="lazy"
-            className="product-card-img"
-            onError={() => setImageFailed(true)}
-          />
-        ) : (
-          <span
-            className="muted"
-            role="img"
-            aria-label="No image is available"
-          >
-            No image available
-          </span>
-        )}
+        <ProductImage product={product} lazy />
       </div>
 
       <div className="product-card-body">
