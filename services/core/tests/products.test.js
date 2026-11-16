@@ -5,7 +5,10 @@ const request = require('supertest');
 const Database = require('better-sqlite3');
 const app = require('../src/app');
 
-// Setting process.env.X = undefined stores the string "undefined", so restore carefully.
+//=============================================================================
+// Test helpers
+//=============================================================================
+
 function setDbPath(value) {
   if (value === undefined) {
     delete process.env.DB_PATH;
@@ -14,33 +17,57 @@ function setDbPath(value) {
   }
 }
 
-// Same columns as the table built by services/data/import_catalogue.py
-function createDb(filePath, rowCount) {
+//=============================================================================
+// Builds a database with the same two tables as services/data/schema.sql.
+// 30 products. 45 offers: every product has one, products 1 to 15 have a second.
+// Offer 1 is research_only, offer 2 has no price.
+//=============================================================================
+function createDb(filePath, withData) {
   const db = new Database(filePath);
   db.exec(`
     CREATE TABLE products (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      product_id VARCHAR(50) NOT NULL,
-      category VARCHAR(50) NOT NULL,
-      name VARCHAR(255) NOT NULL,
-      architecture VARCHAR(50),
+      product_id TEXT PRIMARY KEY,
+      category TEXT NOT NULL,
+      name TEXT NOT NULL,
+      architecture TEXT,
       specs TEXT,
-      store_name VARCHAR(100) NOT NULL,
-      price DECIMAL(10, 2) NOT NULL,
-      avg_rating DECIMAL(2, 1),
-      image_url TEXT,
-      store_url TEXT,
-      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-    )
+      image_url TEXT
+    );
+    CREATE TABLE price_offers (
+      offer_id INTEGER PRIMARY KEY AUTOINCREMENT,
+      product_id TEXT NOT NULL,
+      source_name TEXT NOT NULL,
+      store_link TEXT NOT NULL,
+      price REAL,
+      currency TEXT NOT NULL DEFAULT 'EUR',
+      price_status TEXT NOT NULL CHECK(price_status IN ('live', 'old', 'research_only', 'missing')),
+      date_collected TEXT,
+      FOREIGN KEY (product_id) REFERENCES products(product_id)
+    );
   `);
-  const insert = db.prepare(`
-    INSERT INTO products
-      (product_id, category, name, architecture, specs, store_name, price, avg_rating, image_url, store_url)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-  `);
-  for (let i = 1; i <= rowCount; i++) {
-    insert.run(`P${i}`, 'CPU', `Test CPU ${i}`, 'Universal', `${i} cores`, 'TestStore', 100 + i, 4.5, `http://img/${i}.png`, `http://shop/${i}`);
+
+  if (withData) {
+    const addProduct = db.prepare(
+      'INSERT INTO products (product_id, category, name, architecture, specs, image_url) VALUES (?, ?, ?, ?, ?, ?)'
+    );
+    const addOffer = db.prepare(
+      `INSERT INTO price_offers (product_id, source_name, store_link, price, price_status, date_collected)
+       VALUES (?, ?, ?, ?, ?, ?)`
+    );
+
+    for (let i = 1; i <= 30; i++) {
+      addProduct.run(`P${i}`, 'CPU', `Test CPU ${i}`, 'Universal', `${i} cores`, `http://img/${i}.png`);
+    }
+    for (let i = 1; i <= 30; i++) {
+      addOffer.run(`P${i}`, 'StoreA', `http://shop-a/${i}`, 100 + i, 'live', '2026-11-01');
+    }
+    for (let i = 1; i <= 15; i++) {
+      addOffer.run(`P${i}`, 'StoreB', `http://shop-b/${i}`, 90 + i, 'live', '2026-11-01');
+    }
+    db.prepare("UPDATE price_offers SET price_status = 'research_only', date_collected = NULL WHERE offer_id = 1").run();
+    db.prepare("UPDATE price_offers SET price_status = 'missing', price = NULL, date_collected = NULL WHERE offer_id = 2").run();
   }
+
   db.close();
 }
 
@@ -54,8 +81,8 @@ describe('GET /api/products', () => {
     tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'rigradar-products-'));
     dbWith45 = path.join(tmpDir, 'full.db');
     emptyDb = path.join(tmpDir, 'empty.db');
-    createDb(dbWith45, 45);
-    createDb(emptyDb, 0);
+    createDb(dbWith45, true);
+    createDb(emptyDb, false);
   });
 
   afterAll(() => {
@@ -64,7 +91,6 @@ describe('GET /api/products', () => {
   });
 
   beforeEach(() => {
-    // The route logs real errors server-side; keep test output clean.
     jest.spyOn(console, 'error').mockImplementation(() => {});
   });
 
@@ -72,6 +98,9 @@ describe('GET /api/products', () => {
     jest.restoreAllMocks();
   });
 
+  //===========================================================================
+  // Normal results
+  //===========================================================================
   describe('normal results', () => {
     beforeEach(() => setDbPath(dbWith45));
 
@@ -86,22 +115,51 @@ describe('GET /api/products', () => {
       expect(res.body.data).toHaveLength(20);
     });
 
+    test('total counts listings (offers), not products', async () => {
+      const res = await request(app).get('/api/products?pageSize=100');
+
+      expect(res.body.total).toBe(45);
+      expect(res.body.data).toHaveLength(45);
+      const distinctProducts = new Set(res.body.data.map((p) => p.productId));
+      expect(distinctProducts.size).toBe(30);
+    });
+
     test('maps database fields to camelCase API fields', async () => {
-      const res = await request(app).get('/api/products?pageSize=1');
+      const res = await request(app).get('/api/products?page=3&pageSize=1');
 
       expect(res.body.data[0]).toEqual({
-        id: 1,
-        productId: 'P1',
+        id: 3,
+        productId: 'P3',
         category: 'CPU',
-        name: 'Test CPU 1',
+        name: 'Test CPU 3',
         architecture: 'Universal',
-        specs: '1 cores',
-        storeName: 'TestStore',
-        price: 101,
-        avgRating: 4.5,
-        imageUrl: 'http://img/1.png',
-        storeUrl: 'http://shop/1',
+        specs: '3 cores',
+        storeName: 'StoreA',
+        price: 103,
+        priceStatus: 'live',
+        dateCollected: '2026-11-01',
+        avgRating: null,
+        imageUrl: 'http://img/3.png',
+        storeUrl: 'http://shop-a/3',
       });
+    });
+
+    test('keeps research-only and missing-price listings and labels them, never as live', async () => {
+      const res = await request(app).get('/api/products?pageSize=2');
+
+      expect(res.body.data[0].priceStatus).toBe('research_only');
+      expect(res.body.data[0].dateCollected).toBeNull();
+      expect(res.body.data[1].priceStatus).toBe('missing');
+      expect(res.body.data[1].price).toBeNull();
+    });
+
+    test('the same product from two stores has two ids but one productId', async () => {
+      const res = await request(app).get('/api/products?pageSize=100');
+      const listingsForP5 = res.body.data.filter((p) => p.productId === 'P5');
+
+      expect(listingsForP5).toHaveLength(2);
+      expect(listingsForP5[0].id).not.toBe(listingsForP5[1].id);
+      expect(listingsForP5.map((p) => p.storeName).sort()).toEqual(['StoreA', 'StoreB']);
     });
 
     test('returns the requested page in a stable order', async () => {
@@ -127,6 +185,9 @@ describe('GET /api/products', () => {
     });
   });
 
+  //===========================================================================
+  // Empty result
+  //===========================================================================
   describe('empty result', () => {
     test('an empty catalogue returns 200 with no listings', async () => {
       setDbPath(emptyDb);
@@ -140,6 +201,9 @@ describe('GET /api/products', () => {
     });
   });
 
+  //===========================================================================
+  // Invalid page values
+  //===========================================================================
   describe('invalid page values', () => {
     beforeEach(() => setDbPath(dbWith45));
 
@@ -154,7 +218,7 @@ describe('GET /api/products', () => {
       ['pageSize=101'],
       ['pageSize=abc'],
       ['pageSize=-5'],
-      ["page=1;DROP TABLE products"],
+      ['page=1;DROP TABLE products'],
     ])('%s returns 400 with a clear message', async (queryString) => {
       const res = await request(app).get(`/api/products?${queryString}`);
 
@@ -164,6 +228,9 @@ describe('GET /api/products', () => {
     });
   });
 
+  //===========================================================================
+  // Database errors
+  //===========================================================================
   describe('database errors', () => {
     test('a missing database file returns 503 and exposes no raw error or path', async () => {
       const missingPath = path.join(tmpDir, 'does-not-exist.db');
@@ -178,7 +245,7 @@ describe('GET /api/products', () => {
       expect(body).not.toMatch(/sqlite|ENOENT|stack|cannot open|no such table/i);
     });
 
-    test('a database without a products table returns 503 and exposes no raw error', async () => {
+    test('a database without the expected tables returns 503 and exposes no raw error', async () => {
       const noTablePath = path.join(tmpDir, 'no-table.db');
       new Database(noTablePath).close();
       setDbPath(noTablePath);
@@ -188,7 +255,26 @@ describe('GET /api/products', () => {
 
       expect(res.status).toBe(503);
       expect(res.body.error.code).toBe('DATABASE_UNAVAILABLE');
-      expect(body).not.toMatch(/sqlite|no such table/i);
+      expect(body).not.toMatch(/sqlite|no such table|price_offers/i);
+    });
+  });
+
+  //===========================================================================
+  // Real catalogue (skipped when services/data/rigradar.db is not there)
+  //===========================================================================
+  describe('real catalogue', () => {
+    const realDb = path.resolve(__dirname, '../../data/rigradar.db');
+    const maybe = fs.existsSync(realDb) ? test : test.skip;
+
+    maybe('the checked-in database serves a valid first page', async () => {
+      setDbPath(realDb);
+
+      const res = await request(app).get('/api/products?pageSize=5');
+
+      expect(res.status).toBe(200);
+      expect(res.body.data).toHaveLength(5);
+      expect(res.body.total).toBeGreaterThan(0);
+      expect(['live', 'old', 'research_only', 'missing']).toContain(res.body.data[0].priceStatus);
     });
   });
 });
