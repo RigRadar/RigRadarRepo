@@ -1,0 +1,267 @@
+[
+  {
+    "id": "R01",
+    "request": "I already have an AM5 motherboard. What’s the cheapest processor I can get for it?",
+    "expected": {
+      "status": "ready",
+      "criteria": {
+        "category": "CPU",
+        "budget": null,
+        "requirements": [
+          {
+            "field": "socket",
+            "operator": "eq",
+            "value": "AM5"
+          }
+        ],
+        "preferences": []
+      }
+    }
+  },
+  {
+    "id": "R02",
+    "request": "I’m looking for a graphics card with at least 12 GB of VRAM for under €500.",
+    "expected": {
+      "status": "ready",
+      "criteria": {
+        "category": "GPU",
+        "budget": {
+          "amount": 500,
+          "currency": "EUR",
+          "inclusive": false
+        },
+        "requirements": [
+          {
+            "field": "vramGb",
+            "operator": "gte",
+            "value": 12
+          }
+        ],
+        "preferences": []
+      }
+    }
+  },
+  {
+    "id": "R03",
+    "request": "Can you find me an AM5 motherboard for up to €180?",
+    "expected": {
+      "status": "ready",
+      "criteria": {
+        "category": "Motherboard",
+        "budget": {
+          "amount": 180,
+          "currency": "EUR",
+          "inclusive": true
+        },
+        "requirements": [
+          {
+            "field": "socket",
+            "operator": "eq",
+            "value": "AM5"
+          }
+        ],
+        "preferences": []
+      }
+    }
+  },
+  {
+    "id": "R04",
+    "request": "I need a 32 GB RAM kit and I’d like to stay under €120.",
+    "expected": {
+      "status": "ready",
+      "criteria": {
+        "category": "RAM",
+        "budget": {
+          "amount": 120,
+          "currency": "EUR",
+          "inclusive": false
+        },
+        "requirements": [
+          {
+            "field": "capacityGb",
+            "operator": "eq",
+            "value": 32
+          }
+        ],
+        "preferences": []
+      }
+    }
+  },
+  {
+    "id": "R05",
+    "request": "I need a power supply under €100. I’d prefer 750 W or more if there’s one in budget.",
+    "expected": {
+      "status": "ready",
+      "criteria": {
+        "category": "PSU",
+        "budget": {
+          "amount": 100,
+          "currency": "EUR",
+          "inclusive": false
+        },
+        "requirements": [],
+        "preferences": [
+          {
+            "field": "wattage",
+            "operator": "gte",
+            "value": 750
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "R06",
+    "request": "I need more memory for my PC. What should I buy?",
+    "expected": {
+      "status": "clarification_required",
+      "criteria": {
+        "category": null,
+        "budget": null
+      }
+    }
+  },
+  {
+    "id": "R07",
+    "request": "I want something fast for video editing. What would you get?",
+    "expected": {
+      "status": "clarification_required",
+      "criteria": {
+        "category": null,
+        "budget": null
+      }
+    }
+  },
+  {
+    "id": "R08",
+    "request": "What’s the best-rated CPU I can get for under €200?",
+    "expected": {
+      "status": "clarification_required",
+      "code": "UNSUPPORTED_RATING",
+      "criteria": {
+        "category": "CPU",
+        "budget": {
+          "amount": 200,
+          "currency": "EUR",
+          "inclusive": false
+        },
+        "requirements": [],
+        "preferences": []
+      }
+    }
+  },
+  {
+    "id": "R09",
+    "request": "Can you find me a graphics card for €150 or less?",
+    "expected": {
+      "status": "ready",
+      "criteria": {
+        "category": "GPU",
+        "budget": {
+          "amount": 150,
+          "currency": "EUR",
+          "inclusive": true
+        },
+        "requirements": [],
+        "preferences": []
+      }
+    }
+  },
+  {
+    "id": "R10",
+    "request": "I need a 1 TB SSD for under €80.",
+    "expected": {
+      "status": "unsupported",
+      "criteria": {
+        "category": null,
+        "budget": {
+          "amount": 80,
+          "currency": "EUR",
+          "inclusive": false
+        },
+        "requirements": [],
+        "preferences": []
+      }
+    }
+  },
+  {
+    "id": "V01",
+    "request": "Find me a 2 x 16 GB RAM kit up to €150.",
+    "expected": {
+      "status": "ready",
+      "criteria": {
+        "category": "RAM",
+        "budget": {
+          "amount": 150,
+          "currency": "EUR",
+          "inclusive": true
+        },
+        "requirements": [
+          {
+            "field": "capacityGb",
+            "operator": "eq",
+            "value": 32
+          }
+        ],
+        "preferences": []
+      }
+    }
+  },
+  {
+    "id": "V02",
+    "request": "Find a graphics card with at least 16 GB of VRAM and less than 8 GB of VRAM.",
+    "expected": {
+      "status": "clarification_required",
+      "code": "CONFLICTING_REQUIREMENTS"
+    }
+  },
+  {
+    "id": "V03",
+    "request": "I need a CPU around €200.",
+    "expected": {
+      "status": "clarification_required",
+      "code": "UNCLEAR_BUDGET"
+    }
+  },
+  {
+    "id": "V04",
+    "request": "Find me a GPU under $500.",
+    "expected": {
+      "status": "clarification_required",
+      "code": "UNSUPPORTED_CURRENCY",
+      "criteria": {
+        "budget": null
+      }
+    }
+  },
+  {
+    "id": "V05",
+    "request": "I want a CPU and a GPU for under €500.",
+    "expected": {
+      "status": "clarification_required"
+    }
+  },
+  {
+    "id": "V06",
+    "request": "Find a PSU under €95.50 with at least 650 W.",
+    "expected": {
+      "status": "ready",
+      "criteria": {
+        "category": "PSU",
+        "budget": {
+          "amount": 95.5,
+          "currency": "EUR",
+          "inclusive": false
+        },
+        "requirements": [
+          {
+            "field": "wattage",
+            "operator": "gte",
+            "value": 650
+          }
+        ],
+        "preferences": []
+      }
+    }
+  }
+]

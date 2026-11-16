@@ -1,0 +1,66 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["reason", "criteria"],
+  "properties": {
+    "reason": {
+      "enum": [
+        "none",
+        "missing_category",
+        "ambiguous_category",
+        "unclear_budget",
+        "conflicting_requirements",
+        "unsupported_category",
+        "unsupported_rating",
+        "unsupported_performance",
+        "unsupported_specification",
+        "unsupported_currency"
+      ]
+    },
+    "criteria": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["category", "budget", "requirements", "preferences"],
+      "properties": {
+        "category": { "enum": ["CPU", "GPU", "Motherboard", "RAM", "PSU", null] },
+        "budget": {
+          "anyOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["amount", "currency", "inclusive", "evidence"],
+              "properties": {
+                "amount": { "type": "number", "exclusiveMinimum": 0, "multipleOf": 0.01 },
+                "currency": { "const": "EUR" },
+                "inclusive": { "type": "boolean" },
+                "evidence": { "type": "string", "minLength": 1 }
+              }
+            }
+          ]
+        },
+        "requirements": { "type": "array", "items": { "$ref": "#/definitions/condition" } },
+        "preferences": { "type": "array", "items": { "$ref": "#/definitions/condition" } }
+      }
+    }
+  },
+  "definitions": {
+    "condition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["field", "operator", "value", "evidence"],
+      "properties": {
+        "field": { "enum": ["socket", "vramGb", "capacityGb", "wattage"] },
+        "operator": { "enum": ["eq", "gte", "gt", "lte", "lt"] },
+        "value": {
+          "anyOf": [
+            { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+            { "type": "string", "pattern": "^(AM[1-5]|LGA[0-9]{3,4}|TR4|sTRX4|sTR5)$" }
+          ]
+        },
+        "evidence": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

@@ -1,0 +1,509 @@
+{
+  "evaluatedAt": "2026-11-16T12:17:25.413Z",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "passed": 16,
+  "total": 16,
+  "results": [
+    {
+      "id": "R01",
+      "request": "I already have an AM5 motherboard. What’s the cheapest processor I can get for it?",
+      "passed": true,
+      "durationMs": 2908,
+      "failure": null,
+      "actual": {
+        "status": "ready",
+        "code": null,
+        "criteria": {
+          "budget": null,
+          "category": "CPU",
+          "preferences": [],
+          "requirements": [
+            {
+              "evidence": "AM5",
+              "field": "socket",
+              "operator": "eq",
+              "value": "AM5"
+            }
+          ],
+          "categoryEvidence": "processor",
+          "sortBy": "price_asc"
+        },
+        "message": null,
+        "extraction": {
+          "provider": "ollama",
+          "model": "qwen3:4b-instruct-2507-q4_K_M"
+        }
+      }
+    },
+    {
+      "id": "R02",
+      "request": "I’m looking for a graphics card with at least 12 GB of VRAM for under €500.",
+      "passed": true,
+      "durationMs": 4323,
+      "failure": null,
+      "actual": {
+        "status": "ready",
+        "code": null,
+        "criteria": {
+          "budget": {
+            "amount": 500,
+            "currency": "EUR",
+            "evidence": "under €500",
+            "inclusive": false
+          },
+          "category": "GPU",
+          "preferences": [],
+          "requirements": [
+            {
+              "evidence": "at least 12 GB of VRAM",
+              "field": "vramGb",
+              "operator": "gte",
+              "value": 12
+            }
+          ],
+          "categoryEvidence": "graphics card",
+          "sortBy": "price_asc"
+        },
+        "message": null,
+        "extraction": {
+          "provider": "ollama",
+          "model": "qwen3:4b-instruct-2507-q4_K_M"
+        }
+      }
+    },
+    {
+      "id": "R03",
+      "request": "Can you find me an AM5 motherboard for up to €180?",
+      "passed": true,
+      "durationMs": 3936,
+      "failure": null,
+      "actual": {
+        "status": "ready",
+        "code": null,
+        "criteria": {
+          "budget": {
+            "amount": 180,
+            "currency": "EUR",
+            "evidence": "up to €180",
+            "inclusive": true
+          },
+          "category": "Motherboard",
+          "preferences": [],
+          "requirements": [
+            {
+              "evidence": "AM5",
+              "field": "socket",
+              "operator": "eq",
+              "value": "AM5"
+            }
+          ],
+          "categoryEvidence": "motherboard",
+          "sortBy": "price_asc"
+        },
+        "message": null,
+        "extraction": {
+          "provider": "ollama",
+          "model": "qwen3:4b-instruct-2507-q4_K_M"
+        }
+      }
+    },
+    {
+      "id": "R04",
+      "request": "I need a 32 GB RAM kit and I’d like to stay under €120.",
+      "passed": true,
+      "durationMs": 4014,
+      "failure": null,
+      "actual": {
+        "status": "ready",
+        "code": null,
+        "criteria": {
+          "budget": {
+            "amount": 120,
+            "currency": "EUR",
+            "evidence": "under €120",
+            "inclusive": false
+          },
+          "category": "RAM",
+          "preferences": [],
+          "requirements": [
+            {
+              "evidence": "32 GB RAM kit",
+              "field": "capacityGb",
+              "operator": "eq",
+              "value": 32
+            }
+          ],
+          "categoryEvidence": "RAM",
+          "sortBy": "price_asc"
+        },
+        "message": null,
+        "extraction": {
+          "provider": "ollama",
+          "model": "qwen3:4b-instruct-2507-q4_K_M"
+        }
+      }
+    },
+    {
+      "id": "R05",
+      "request": "I need a power supply under €100. I’d prefer 750 W or more if there’s one in budget.",
+      "passed": true,
+      "durationMs": 4284,
+      "failure": null,
+      "actual": {
+        "status": "ready",
+        "code": null,
+        "criteria": {
+          "budget": {
+            "amount": 100,
+            "currency": "EUR",
+            "evidence": "under €100",
+            "inclusive": false
+          },
+          "category": "PSU",
+          "preferences": [
+            {
+              "evidence": "prefer 750 W or more if there's one in budget",
+              "field": "wattage",
+              "operator": "gte",
+              "value": 750
+            }
+          ],
+          "requirements": [],
+          "categoryEvidence": "power supply",
+          "sortBy": "price_asc"
+        },
+        "message": null,
+        "extraction": {
+          "provider": "ollama",
+          "model": "qwen3:4b-instruct-2507-q4_K_M"
+        }
+      }
+    },
+    {
+      "id": "R06",
+      "request": "I need more memory for my PC. What should I buy?",
+      "passed": true,
+      "durationMs": 1445,
+      "failure": null,
+      "actual": {
+        "status": "clarification_required",
+        "code": "AMBIGUOUS_CATEGORY",
+        "criteria": {
+          "budget": null,
+          "category": null,
+          "preferences": [],
+          "requirements": [],
+          "categoryEvidence": null,
+          "sortBy": "price_asc"
+        },
+        "message": "Which part do you mean? For memory, do you mean RAM, graphics memory or storage?",
+        "extraction": {
+          "provider": "ollama",
+          "model": "qwen3:4b-instruct-2507-q4_K_M"
+        }
+      }
+    },
+    {
+      "id": "R07",
+      "request": "I want something fast for video editing. What would you get?",
+      "passed": true,
+      "durationMs": 1469,
+      "failure": null,
+      "actual": {
+        "status": "clarification_required",
+        "code": "UNSUPPORTED_PERFORMANCE",
+        "criteria": {
+          "budget": null,
+          "category": null,
+          "preferences": [],
+          "requirements": [],
+          "categoryEvidence": null,
+          "sortBy": "price_asc"
+        },
+        "message": "The catalogue has no benchmark data to verify gaming or editing performance. Which supported specification would you like to use?",
+        "extraction": {
+          "provider": "ollama",
+          "model": "qwen3:4b-instruct-2507-q4_K_M"
+        }
+      }
+    },
+    {
+      "id": "R08",
+      "request": "What’s the best-rated CPU I can get for under €200?",
+      "passed": true,
+      "durationMs": 2491,
+      "failure": null,
+      "actual": {
+        "status": "clarification_required",
+        "code": "UNSUPPORTED_RATING",
+        "criteria": {
+          "budget": {
+            "amount": 200,
+            "currency": "EUR",
+            "evidence": "under €200",
+            "inclusive": false
+          },
+          "category": "CPU",
+          "preferences": [],
+          "requirements": [],
+          "categoryEvidence": "CPU",
+          "sortBy": "price_asc"
+        },
+        "message": "Ratings are unavailable in the current catalogue data model. Would you like to sort by price or use a supported specification? Your stated budget is retained.",
+        "extraction": {
+          "provider": "ollama",
+          "model": "qwen3:4b-instruct-2507-q4_K_M"
+        }
+      }
+    },
+    {
+      "id": "R09",
+      "request": "Can you find me a graphics card for €150 or less?",
+      "passed": true,
+      "durationMs": 2608,
+      "failure": null,
+      "actual": {
+        "status": "ready",
+        "code": null,
+        "criteria": {
+          "budget": {
+            "amount": 150,
+            "currency": "EUR",
+            "evidence": "for €150 or less",
+            "inclusive": true
+          },
+          "category": "GPU",
+          "preferences": [],
+          "requirements": [],
+          "categoryEvidence": "graphics card",
+          "sortBy": "price_asc"
+        },
+        "message": null,
+        "extraction": {
+          "provider": "ollama",
+          "model": "qwen3:4b-instruct-2507-q4_K_M"
+        }
+      }
+    },
+    {
+      "id": "R10",
+      "request": "I need a 1 TB SSD for under €80.",
+      "passed": true,
+      "durationMs": 2407,
+      "failure": null,
+      "actual": {
+        "status": "unsupported",
+        "code": "UNSUPPORTED_CATEGORY",
+        "criteria": {
+          "budget": {
+            "amount": 80,
+            "currency": "EUR",
+            "evidence": "under €80",
+            "inclusive": false
+          },
+          "category": null,
+          "preferences": [],
+          "requirements": [],
+          "categoryEvidence": null,
+          "sortBy": "price_asc"
+        },
+        "message": "The first version supports CPUs, GPUs, motherboards, RAM and PSUs. Which of these do you need?",
+        "extraction": {
+          "provider": "ollama",
+          "model": "qwen3:4b-instruct-2507-q4_K_M"
+        }
+      }
+    },
+    {
+      "id": "V01",
+      "request": "Find me a 2 x 16 GB RAM kit up to €150.",
+      "passed": true,
+      "durationMs": 3624,
+      "failure": null,
+      "actual": {
+        "status": "ready",
+        "code": null,
+        "criteria": {
+          "budget": {
+            "amount": 150,
+            "currency": "EUR",
+            "evidence": "up to €150",
+            "inclusive": true
+          },
+          "category": "RAM",
+          "preferences": [],
+          "requirements": [
+            {
+              "evidence": "2 x 16 GB",
+              "field": "capacityGb",
+              "operator": "eq",
+              "value": 32
+            }
+          ],
+          "categoryEvidence": "RAM",
+          "sortBy": "price_asc"
+        },
+        "message": null,
+        "extraction": {
+          "provider": "ollama",
+          "model": "qwen3:4b-instruct-2507-q4_K_M"
+        }
+      }
+    },
+    {
+      "id": "V02",
+      "request": "Find a graphics card with at least 16 GB of VRAM and less than 8 GB of VRAM.",
+      "passed": true,
+      "durationMs": 4120,
+      "failure": null,
+      "actual": {
+        "status": "clarification_required",
+        "code": "CONFLICTING_REQUIREMENTS",
+        "criteria": {
+          "budget": null,
+          "category": "GPU",
+          "preferences": [],
+          "requirements": [
+            {
+              "evidence": "at least 16 GB of VRAM",
+              "field": "vramGb",
+              "operator": "gte",
+              "value": 16
+            },
+            {
+              "evidence": "less than 8 GB of VRAM",
+              "field": "vramGb",
+              "operator": "lt",
+              "value": 8
+            }
+          ],
+          "categoryEvidence": "graphics card",
+          "sortBy": "price_asc"
+        },
+        "message": "Your requirements conflict. Which category, budget or specification should I use?",
+        "extraction": {
+          "provider": "ollama",
+          "model": "qwen3:4b-instruct-2507-q4_K_M"
+        }
+      }
+    },
+    {
+      "id": "V03",
+      "request": "I need a CPU around €200.",
+      "passed": true,
+      "durationMs": 2496,
+      "failure": null,
+      "actual": {
+        "status": "clarification_required",
+        "code": "UNCLEAR_BUDGET",
+        "criteria": {
+          "budget": {
+            "amount": 200,
+            "currency": "EUR",
+            "evidence": "around €200",
+            "inclusive": false
+          },
+          "category": "CPU",
+          "preferences": [],
+          "requirements": [],
+          "categoryEvidence": "CPU",
+          "sortBy": "price_asc"
+        },
+        "message": "What is your firm maximum budget in EUR, and can a product cost exactly that amount?",
+        "extraction": {
+          "provider": "ollama",
+          "model": "qwen3:4b-instruct-2507-q4_K_M"
+        }
+      }
+    },
+    {
+      "id": "V04",
+      "request": "Find me a GPU under $500.",
+      "passed": true,
+      "durationMs": 2481,
+      "failure": null,
+      "actual": {
+        "status": "clarification_required",
+        "code": "UNSUPPORTED_CURRENCY",
+        "criteria": {
+          "budget": null,
+          "category": null,
+          "preferences": [],
+          "requirements": [],
+          "categoryEvidence": null,
+          "sortBy": "price_asc"
+        },
+        "message": "The catalogue uses EUR. What is your maximum budget in EUR?",
+        "extraction": {
+          "provider": "ollama",
+          "model": "qwen3:4b-instruct-2507-q4_K_M"
+        }
+      }
+    },
+    {
+      "id": "V05",
+      "request": "I want a CPU and a GPU for under €500.",
+      "passed": true,
+      "durationMs": 2565,
+      "failure": null,
+      "actual": {
+        "status": "clarification_required",
+        "code": "AMBIGUOUS_CATEGORY",
+        "criteria": {
+          "budget": {
+            "amount": 500,
+            "currency": "EUR",
+            "evidence": "under €500",
+            "inclusive": false
+          },
+          "category": null,
+          "preferences": [],
+          "requirements": [],
+          "categoryEvidence": null,
+          "sortBy": "price_asc"
+        },
+        "message": "Which part do you mean? For memory, do you mean RAM, graphics memory or storage?",
+        "extraction": {
+          "provider": "ollama",
+          "model": "qwen3:4b-instruct-2507-q4_K_M"
+        }
+      }
+    },
+    {
+      "id": "V06",
+      "request": "Find a PSU under €95.50 with at least 650 W.",
+      "passed": true,
+      "durationMs": 3962,
+      "failure": null,
+      "actual": {
+        "status": "ready",
+        "code": null,
+        "criteria": {
+          "budget": {
+            "amount": 95.5,
+            "currency": "EUR",
+            "evidence": "under €95.50",
+            "inclusive": false
+          },
+          "category": "PSU",
+          "preferences": [],
+          "requirements": [
+            {
+              "evidence": "at least 650 W",
+              "field": "wattage",
+              "operator": "gte",
+              "value": 650
+            }
+          ],
+          "categoryEvidence": "PSU",
+          "sortBy": "price_asc"
+        },
+        "message": null,
+        "extraction": {
+          "provider": "ollama",
+          "model": "qwen3:4b-instruct-2507-q4_K_M"
+        }
+      }
+    }
+  ]
+}
