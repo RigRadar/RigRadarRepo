@@ -157,6 +157,105 @@
     @apply text-blue-600 hover:underline;
   }
 
+
+  /* ======================================
+     Catalogue search and filters
+     ====================================== */
+
+  .catalogue-filters {
+    @apply grid grid-cols-1 gap-4 rounded-lg border border-gray-200 bg-white p-4 mx-6 mb-4 sm:grid-cols-2 lg:grid-cols-3;
+  }
+
+  .filter-group {
+    @apply flex min-w-0 flex-col gap-1;
+  }
+
+  .filter-group label {
+    @apply text-sm font-medium text-gray-700;
+  }
+
+  .filter-group input,
+  .filter-group select {
+    @apply w-full min-w-0 rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100;
+  }
+
+  .active-filters {
+    @apply mx-6 mb-4 flex flex-wrap items-center gap-2 text-sm;
+  }
+
+  .filter-chip {
+    @apply inline-flex items-center rounded-full bg-blue-100 px-3 py-1 text-blue-700 hover:bg-blue-200;
+  }
+
+  .clear-filters-btn {
+    @apply rounded-md px-3 py-2 font-medium text-red-600 hover:bg-red-50;
+  }
+
+  /* ======================================
+     Improved image placeholders
+     ====================================== */
+
+  .product-card-img-wrap {
+    aspect-ratio: 16 / 9;
+    height: auto;
+    min-height: 10rem;
+    @apply flex items-center justify-center overflow-hidden bg-gray-100;
+  }
+
+  .product-card-img {
+    @apply h-full w-full object-contain;
+  }
+
+  /* ======================================
+     Improved table interaction
+     ====================================== */
+
+  .product-row:focus-within {
+    @apply bg-blue-50;
+  }
+
+  .product-table th,
+  .product-table td {
+    @apply whitespace-nowrap;
+  }
+
+  /* ======================================
+     Mobile catalogue
+     ====================================== */
+
+  @media (max-width: 600px) {
+    .catalogue-filters {
+      @apply mx-2 grid grid-cols-1 p-3;
+    }
+
+    .active-filters {
+      @apply mx-2;
+    }
+
+    .clear-filters-btn {
+      @apply w-full text-left;
+    }
+
+    .filter-group input,
+    .filter-group select {
+      @apply min-h-11;
+    }
+
+    .table-wrap {
+      @apply mx-2;
+    }
+
+    .product-table {
+      @apply min-w-0 w-full;
+    }
+
+    .product-table th,
+    .product-table td {
+      @apply px-2 py-3 text-xs;
+    }
+  }
+
+
   /* ======================================*/
   /* Product detail                        */
   /* ======================================*/

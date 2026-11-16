@@ -1,8 +1,31 @@
+
 import { Link, useNavigate } from "react-router-dom";
 import { formatPrice, formatRating } from "../utils/format";
 
 export default function ProductTable({ products }) {
   const navigate = useNavigate();
+
+  const getPrice = (product) => {
+    const { price, priceStatus } = product;
+
+    if (price === null || price === undefined) {
+      return "Price unavailable";
+    }
+
+    const formatted = formatPrice(price);
+
+    switch (priceStatus) {
+      case "live":
+        return formatted;
+      case "old":
+        return `Old: ${formatted}`;
+      case "research_only":
+        return `Research: ${formatted}`;
+      case "missing":
+      default:
+        return "Price unavailable";
+    }
+  };
 
   return (
     <div className="table-wrap">
@@ -17,26 +40,41 @@ export default function ProductTable({ products }) {
             <th>Link</th>
           </tr>
         </thead>
+
         <tbody>
           {products.map((p) => (
             <tr
               key={p.id}
               className="product-row"
-              onClick={() => navigate(`/products/${p.id}`)}
+              onClick={() => navigate(`/products/${p.productId}`)}
             >
               <td className="font-medium">
-                <Link to={`/products/${p.id}`} className="product-card-link-plain">
+                <Link
+                  to={`/products/${p.productId}`}
+                  className="product-card-link-plain"
+                  onClick={(e) => e.stopPropagation()}
+                >
                   {p.name}
                 </Link>
               </td>
+
               <td>{p.category}</td>
-              <td>{p.store_name}</td>
-              <td className="price">{formatPrice(p.price)}</td>
-              <td>{formatRating(p.avg_rating)}</td>
+              <td>{p.storeName}</td>
+
+              <td className="price">
+                {getPrice(p)}
+              </td>
+
               <td>
-                {p.store_link ? (
+                {p.avgRating !== null && p.avgRating !== undefined
+                  ? formatRating(p.avgRating)
+                  : "N/A"}
+              </td>
+
+              <td>
+                {p.storeUrl ? (
                   <a
-                    href={p.store_link}
+                    href={p.storeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="store-link"
