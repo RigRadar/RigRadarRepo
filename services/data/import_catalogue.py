@@ -44,6 +44,15 @@ def decide_status(price, date_checked, today):
     return "old" if age_in_days > STALE_AFTER_DAYS else "live"
 
 
+def as_text(value):
+    """The value exactly as it was in the spreadsheet, as text. Empty cells become None."""
+    if value is None or pd.isna(value):
+        return None
+    if isinstance(value, pd.Timestamp):
+        return value.strftime("%Y-%m-%d")
+    return str(value)
+
+
 def run_import(today=None):
     today = today or date.today()
 
@@ -89,6 +98,34 @@ def run_import(today=None):
         validate="m:1",
     )
 
+    # DAT-02: how often each store link appears, to spot DUPLICATE_LINK
+    link_counts = df["link_url"].value_counts()
+    # DAT-02: the product details that were actually stored (the first row seen
+    # for each product ID wins, because of INSERT OR IGNORE)
+    stored_details = {}
+    review_count = 0
+
+    def flag(row, row_num, code, detail, offer_id=None):
+        """Save one flagged row with its original spreadsheet values (DAT-02)."""
+        nonlocal review_count
+        cursor.execute("""
+            INSERT INTO review_records (
+                sheet_row, reason_code, reason_detail, offer_id,
+                original_product_id, original_category, original_name,
+                original_architecture, original_specs, original_image_url,
+                original_store_name, original_store_link, original_price,
+                original_date_checked
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """, (
+            row_num, code, detail, offer_id,
+            as_text(row["Product ID"]), as_text(row["Category"]), as_text(row["Name"]),
+            as_text(row["Architecture"]), as_text(row["Specs / Attributes"]),
+            as_text(row["Image URL"]), as_text(row["Store Name"]),
+            as_text(row["link_url"]), as_text(row["Price (€)"]),
+            as_text(row["Date checked"]),
+        ))
+        review_count += 1
+
     imported_count = 0
     rejected_count = 0
     rejections = []
@@ -114,22 +151,39 @@ def run_import(today=None):
         if not product_id or not category or not name:
             rejected_count += 1
             rejections.append((row_num, name, "Missing essential identifying fields"))
+            flag(row, row_num, "MISSING_IDENTITY", "Product ID, category or name is empty")
             continue
 
         if not store_name:
             rejected_count += 1
             rejections.append((row_num, name, "Missing Store Name"))
+            flag(row, row_num, "MISSING_STORE", "Store name is empty")
             continue
 
         if not store_link:
             rejected_count += 1
             rejections.append((row_num, name, "Missing store link (no hyperlink in cell)"))
+            flag(row, row_num, "MISSING_LINK", "The Store Link cell has no hyperlink")
             continue
 
         date_checked = row["Date checked"]
         price_status = decide_status(price, date_checked, today)
         date_collected = None if pd.isna(date_checked) else date_checked.strftime("%Y-%m-%d")
         stored_price = None if price_status == "missing" else price
+
+        # DAT-02: compare with the details already stored for this product ID
+        new_details = (
+            name,
+            as_text(row["Specs / Attributes"]) or "",
+            as_text(row["Image URL"]) or "",
+        )
+        differences = []
+        if product_id in stored_details:
+            for label, old, new in zip(("name", "specs", "image"), stored_details[product_id], new_details):
+                if old != new:
+                    differences.append(label)
+        else:
+            stored_details[product_id] = new_details
 
         # Insert core product metadata (ignoring duplicates if multiple stores list the same product_id)
         cursor.execute("""
@@ -160,6 +214,25 @@ def run_import(today=None):
             date_collected
         ))
 
+        offer_id = cursor.lastrowid
+
+        # DAT-02: stored, but flagged as uncertain, with the original values kept
+        if price_status == "research_only":
+            flag(row, row_num, "NOT_VERIFIED",
+                 "No date checked in the Verification sheet", offer_id)
+        if price_status == "missing":
+            flag(row, row_num, "NO_PRICE", "Price is empty, zero or negative", offer_id)
+        if differences:
+            flag(row, row_num, "CONFLICTING_DETAILS",
+                 "Different " + ", ".join(differences) +
+                 " than the stored details for " + product_id + " (original values kept here)",
+                 offer_id)
+        if not as_text(row["Image URL"]):
+            flag(row, row_num, "MISSING_IMAGE", "Image URL is empty", offer_id)
+        if link_counts[store_link] > 1:
+            flag(row, row_num, "DUPLICATE_LINK",
+                 f"Store link is used on {link_counts[store_link]} rows", offer_id)
+
         status_counts[price_status] += 1
         imported_count += 1
 
@@ -184,6 +257,7 @@ def run_import(today=None):
     print(f"Total rows processed : {len(df)}")
     print(f"Successfully imported: {imported_count}")
     print(f"Rejected records     : {rejected_count}")
+    print(f"Review records saved : {review_count}  (see table review_records)")
     print(f"Unique Products DB   : {total_products}")
     print(f"Total Price Offers   : {total_offers}")
     print(f"\nPrice status (old = checked more than {STALE_AFTER_DAYS} days before {today}):")
