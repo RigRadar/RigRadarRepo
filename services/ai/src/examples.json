@@ -1,0 +1,163 @@
+[
+  {
+    "request": "I own an AM4 motherboard and need a processor.",
+    "result": {
+      "reason": "none",
+      "criteria": {
+        "category": "CPU",
+        "budget": null,
+        "requirements": [
+          {
+            "field": "socket",
+            "operator": "eq",
+            "value": "AM4",
+            "evidence": "AM4"
+          }
+        ],
+        "preferences": []
+      }
+    }
+  },
+  {
+    "request": "I want an AM5 motherboard up to €200.",
+    "result": {
+      "reason": "none",
+      "criteria": {
+        "category": "Motherboard",
+        "budget": {
+          "amount": 200,
+          "currency": "EUR",
+          "inclusive": true,
+          "evidence": "up to €200"
+        },
+        "requirements": [
+          {
+            "field": "socket",
+            "operator": "eq",
+            "value": "AM5",
+            "evidence": "AM5"
+          }
+        ],
+        "preferences": []
+      }
+    }
+  },
+  {
+    "request": "Find a GPU with at least 16 GB of VRAM below €600.",
+    "result": {
+      "reason": "none",
+      "criteria": {
+        "category": "GPU",
+        "budget": {
+          "amount": 600,
+          "currency": "EUR",
+          "inclusive": false,
+          "evidence": "below €600"
+        },
+        "requirements": [
+          {
+            "field": "vramGb",
+            "operator": "gte",
+            "value": 16,
+            "evidence": "at least 16 GB of VRAM"
+          }
+        ],
+        "preferences": []
+      }
+    }
+  },
+  {
+    "request": "I need a power supply under €90. I'd prefer 650 W or more.",
+    "result": {
+      "reason": "none",
+      "criteria": {
+        "category": "PSU",
+        "budget": {
+          "amount": 90,
+          "currency": "EUR",
+          "inclusive": false,
+          "evidence": "under €90"
+        },
+        "requirements": [],
+        "preferences": [
+          {
+            "field": "wattage",
+            "operator": "gte",
+            "value": 650,
+            "evidence": "prefer 650 W or more"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": "Find a 2 x 8 GB RAM kit under €70.",
+    "result": {
+      "reason": "none",
+      "criteria": {
+        "category": "RAM",
+        "budget": {
+          "amount": 70,
+          "currency": "EUR",
+          "inclusive": false,
+          "evidence": "under €70"
+        },
+        "requirements": [
+          {
+            "field": "capacityGb",
+            "operator": "eq",
+            "value": 16,
+            "evidence": "2 x 8 GB"
+          }
+        ],
+        "preferences": []
+      }
+    }
+  },
+  {
+    "request": "Can you suggest more memory?",
+    "result": {
+      "reason": "ambiguous_category",
+      "criteria": {
+        "category": null,
+        "budget": null,
+        "requirements": [],
+        "preferences": []
+      }
+    }
+  },
+  {
+    "request": "Find the highest-rated CPU under €250.",
+    "result": {
+      "reason": "unsupported_rating",
+      "criteria": {
+        "category": "CPU",
+        "budget": {
+          "amount": 250,
+          "currency": "EUR",
+          "inclusive": false,
+          "evidence": "under €250"
+        },
+        "requirements": [],
+        "preferences": []
+      }
+    }
+  },
+  {
+    "request": "Find a 2 TB SSD below €90.",
+    "result": {
+      "reason": "unsupported_category",
+      "criteria": {
+        "category": null,
+        "budget": {
+          "amount": 90,
+          "currency": "EUR",
+          "inclusive": false,
+          "evidence": "below €90"
+        },
+        "requirements": [],
+        "preferences": []
+      }
+    }
+  }
+]
