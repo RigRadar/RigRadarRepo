@@ -134,7 +134,7 @@
 
   /* Table view */
   .table-wrap {
-    @apply mx-6 overflow-x-auto rounded-lg border border-gray-200 bg-white;
+    @apply mx-6 overflow-x-auto rounded-lg border border-gray-200 bg-white mt-5;
   }
 
   .product-table {
@@ -306,5 +306,15 @@
       @apply px-2;
     }
   }
+
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+  .detail-specs, .detail-list dd, .detail-title { overflow-wrap: anywhere; }
+  .offers-section { margin: 1.5rem 1.5rem 0; }
+  .offers-section .table-wrap { overflow-x: auto; }
+  
+  .product-card-img.is-placeholder { object-fit: contain; padding: 1rem; opacity: 0.85; }
 
 }
