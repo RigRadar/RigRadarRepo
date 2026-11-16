@@ -1,0 +1,4206 @@
+{
+  "evaluatedAt": "2026-11-16T13:31:30.013Z",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "nodeVersion": "v26.0.0",
+  "catalogueSha256": "1705faf688f18dc343d07476d2b4f8564f5d1d812ca872c6d2f0e379482e0452",
+  "snapshotDate": "2026-11-05",
+  "snapshotIsHistorical": true,
+  "currentDate": "2026-11-16",
+  "passed": 16,
+  "total": 16,
+  "results": [
+    {
+      "id": "R01",
+      "request": "I already have an AM5 motherboard. What’s the cheapest processor I can get for it?",
+      "passed": true,
+      "durationMs": 3462,
+      "failure": null,
+      "snapshot": {
+        "status": "matched",
+        "code": null,
+        "criteria": {
+          "budget": null,
+          "category": "CPU",
+          "preferences": [],
+          "requirements": [
+            {
+              "evidence": "AM5",
+              "field": "socket",
+              "operator": "eq",
+              "value": "AM5"
+            }
+          ],
+          "categoryEvidence": "processor",
+          "sortBy": "price_asc"
+        },
+        "recommendations": [
+          {
+            "productId": "cpu_29",
+            "name": "AMD RYZEN 5 7400 Processor",
+            "category": "CPU",
+            "specifications": {
+              "socket": "AM5"
+            },
+            "specificationEvidence": {
+              "specs": "Socket AM5; 3.3 GHz",
+              "name": "AMD RYZEN 5 7400 Processor"
+            },
+            "offer": {
+              "offerId": 206,
+              "sourceName": "PC Foundry",
+              "storeUrl": "https://pcfoundry.ie/product/amd-amd-ryzen-5-7400-processor-78a5/",
+              "price": 179,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "CPU product from the stored catalogue.",
+              "Required socket is met: AM5.",
+              "Price saved from PC Foundry on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "cpu_03",
+            "name": "AMD Ryzen 5 7600X",
+            "category": "CPU",
+            "specifications": {
+              "socket": "AM5"
+            },
+            "specificationEvidence": {
+              "specs": "AM5, 6-Core / 12-Thread",
+              "name": "AMD Ryzen 5 7600X"
+            },
+            "offer": {
+              "offerId": 211,
+              "sourceName": "Paradigit",
+              "storeUrl": "https://www.paradigit.ie/amd-ryzen-5-7600x/80062937/product",
+              "price": 184.99,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "CPU product from the stored catalogue.",
+              "Required socket is met: AM5.",
+              "Price saved from Paradigit on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "cpu_69",
+            "name": "AMD Ryzen 5 7600",
+            "category": "CPU",
+            "specifications": {
+              "socket": "AM5"
+            },
+            "specificationEvidence": {
+              "specs": "Socket AM5; 6 cores; 3.8GHz",
+              "name": "AMD Ryzen 5 7600"
+            },
+            "offer": {
+              "offerId": 210,
+              "sourceName": "Paradigit",
+              "storeUrl": "https://www.paradigit.ie/amd-ryzen-5-7600/21263519/product",
+              "price": 199.99,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "CPU product from the stored catalogue.",
+              "Required socket is met: AM5.",
+              "Price saved from Paradigit on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "cpu_63",
+            "name": "AMD Ryzen 5 7500X3D",
+            "category": "CPU",
+            "specifications": {
+              "socket": "AM5"
+            },
+            "specificationEvidence": {
+              "specs": "Socket AM5; 6 cores; 4.0 GHz",
+              "name": "AMD Ryzen 5 7500X3D"
+            },
+            "offer": {
+              "offerId": 208,
+              "sourceName": "Paradigit",
+              "storeUrl": "https://www.paradigit.ie/amd-ryzen-5-7500x3d/80070618/product",
+              "price": 204.9,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "CPU product from the stored catalogue.",
+              "Required socket is met: AM5.",
+              "Price saved from Paradigit on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "cpu_59",
+            "name": "AMD Ryzen 5 9600X",
+            "category": "CPU",
+            "specifications": {
+              "socket": "AM5"
+            },
+            "specificationEvidence": {
+              "specs": "Socket AM5; 6 cores; 3.9GHz",
+              "name": "AMD Ryzen 5 9600X"
+            },
+            "offer": {
+              "offerId": 215,
+              "sourceName": "Paradigit",
+              "storeUrl": "https://www.paradigit.ie/amd-ryzen-5-9600x/80066941/product",
+              "price": 206.99,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "CPU product from the stored catalogue.",
+              "Required socket is met: AM5.",
+              "Price saved from Paradigit on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "cpu_26",
+            "name": "AMD Ryzen 5 8400F Processor 4.2 GHz 16 MB L3 Box",
+            "category": "CPU",
+            "specifications": {
+              "socket": "AM5"
+            },
+            "specificationEvidence": {
+              "specs": "Socket AM5; 4.2 GHz",
+              "name": "AMD Ryzen 5 8400F Processor 4.2 GHz 16 MB L3 Box"
+            },
+            "offer": {
+              "offerId": 212,
+              "sourceName": "PC Foundry",
+              "storeUrl": "https://pcfoundry.ie/product/amd-amd-ryzen-5-8400f-processor-4-2-ghz-16-mb-l3-box-6099/",
+              "price": 219,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "CPU product from the stored catalogue.",
+              "Required socket is met: AM5.",
+              "Price saved from PC Foundry on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "cpu_53",
+            "name": "AMD Ryzen 5 7500F Processor 3.7 GHz 32 MB L3 Box",
+            "category": "CPU",
+            "specifications": {
+              "socket": "AM5"
+            },
+            "specificationEvidence": {
+              "specs": "Socket AM5; 3.7 GHz",
+              "name": "AMD Ryzen 5 7500F Processor 3.7 GHz 32 MB L3 Box"
+            },
+            "offer": {
+              "offerId": 207,
+              "sourceName": "PC Foundry",
+              "storeUrl": "https://pcfoundry.ie/product/amd-amd-ryzen-5-7500f-processor-3-7-ghz-32-mb-l3-box-02f0/",
+              "price": 229,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "CPU product from the stored catalogue.",
+              "Required socket is met: AM5.",
+              "Price saved from PC Foundry on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "cpu_62",
+            "name": "AMD Ryzen 7 7700X",
+            "category": "CPU",
+            "specifications": {
+              "socket": "AM5"
+            },
+            "specificationEvidence": {
+              "specs": "Socket AM5; 8 cores; 5.4GHz",
+              "name": "AMD Ryzen 7 7700X"
+            },
+            "offer": {
+              "offerId": 225,
+              "sourceName": "Paradigit",
+              "storeUrl": "https://www.paradigit.ie/amd-ryzen-7-7700x/80062935/product",
+              "price": 270.99,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "CPU product from the stored catalogue.",
+              "Required socket is met: AM5.",
+              "Price saved from Paradigit on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "cpu_23",
+            "name": "AMD Ryzen 5 9600 Processor 3.8 GHz 32 MB L3 Box",
+            "category": "CPU",
+            "specifications": {
+              "socket": "AM5"
+            },
+            "specificationEvidence": {
+              "specs": "Socket AM5; 3.8 GHz",
+              "name": "AMD Ryzen 5 9600 Processor 3.8 GHz 32 MB L3 Box"
+            },
+            "offer": {
+              "offerId": 214,
+              "sourceName": "PC Foundry",
+              "storeUrl": "https://pcfoundry.ie/product/amd-amd-ryzen-5-9600-processor-3-8-ghz-32-mb-l3-box-153a/",
+              "price": 289,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "CPU product from the stored catalogue.",
+              "Required socket is met: AM5.",
+              "Price saved from PC Foundry on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "cpu_37",
+            "name": "AMD Ryzen 5 8600G Processor 4.3 GHz 16 MB L3 Box",
+            "category": "CPU",
+            "specifications": {
+              "socket": "AM5"
+            },
+            "specificationEvidence": {
+              "specs": "Socket AM5; 4.3 GHz",
+              "name": "AMD Ryzen 5 8600G Processor 4.3 GHz 16 MB L3 Box"
+            },
+            "offer": {
+              "offerId": 213,
+              "sourceName": "PC Foundry",
+              "storeUrl": "https://pcfoundry.ie/product/amd-amd-ryzen-5-8600g-processor-4-3-ghz-16-mb-l3-box-8605/",
+              "price": 289,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "CPU product from the stored catalogue.",
+              "Required socket is met: AM5.",
+              "Price saved from PC Foundry on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "cpu_15",
+            "name": "AMD Ryzen 7 9700X",
+            "category": "CPU",
+            "specifications": {
+              "socket": "AM5"
+            },
+            "specificationEvidence": {
+              "specs": "AM5, 8-Core / 16-Thread",
+              "name": "AMD Ryzen 7 9700X"
+            },
+            "offer": {
+              "offerId": 233,
+              "sourceName": "Paradigit",
+              "storeUrl": "https://www.paradigit.ie/amd-ryzen-7-9700x/80066940/product",
+              "price": 322.99,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "CPU product from the stored catalogue.",
+              "Required socket is met: AM5.",
+              "Price saved from Paradigit on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "cpu_35",
+            "name": "AMD Ryzen 5 7500X3D Processor 4 GHz 96 MB L3 Box",
+            "category": "CPU",
+            "specifications": {
+              "socket": "AM5"
+            },
+            "specificationEvidence": {
+              "specs": "Socket AM5; 4 GHz",
+              "name": "AMD Ryzen 5 7500X3D Processor 4 GHz 96 MB L3 Box"
+            },
+            "offer": {
+              "offerId": 209,
+              "sourceName": "PC Foundry",
+              "storeUrl": "https://pcfoundry.ie/product/amd-amd-ryzen-5-7500x3d-processor-4-ghz-96-mb-l3-box-b432/",
+              "price": 339,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "CPU product from the stored catalogue.",
+              "Required socket is met: AM5.",
+              "Price saved from PC Foundry on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "cpu_48",
+            "name": "AMD Ryzen 5 PRO 8500G Processor 3.5 GHz 16 MB L3",
+            "category": "CPU",
+            "specifications": {
+              "socket": "AM5"
+            },
+            "specificationEvidence": {
+              "specs": "Socket AM5; 3.5 GHz",
+              "name": "AMD Ryzen 5 PRO 8500G Processor 3.5 GHz 16 MB L3"
+            },
+            "offer": {
+              "offerId": 217,
+              "sourceName": "PC Foundry",
+              "storeUrl": "https://pcfoundry.ie/product/amd-amd-ryzen-5-pro-8500g-processor-3-5-ghz-16-mb-l3-c339/",
+              "price": 339,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "CPU product from the stored catalogue.",
+              "Required socket is met: AM5.",
+              "Price saved from PC Foundry on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "cpu_56",
+            "name": "AMD Ryzen 7 8700G 8 Core AM5 Processor 4.2GHz up to 5.1GHz B",
+            "category": "CPU",
+            "specifications": {
+              "socket": "AM5"
+            },
+            "specificationEvidence": {
+              "specs": "AM5; 8 cores; 4.2GHz",
+              "name": "AMD Ryzen 7 8700G 8 Core AM5 Processor 4.2GHz up to 5.1GHz B"
+            },
+            "offer": {
+              "offerId": 231,
+              "sourceName": "The IT Store",
+              "storeUrl": "https://www.theitstore.ie/products/amd-ryzen-7-8700g-8-core-am5-processor-4-2ghz-up-to-5-1ghz-b/",
+              "price": 343.02,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "CPU product from the stored catalogue.",
+              "Required socket is met: AM5.",
+              "Price saved from The IT Store on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "cpu_60",
+            "name": "AMD Ryzen 5 9600X Processor 3.9 GHz 38 MB L2 & L3 Box",
+            "category": "CPU",
+            "specifications": {
+              "socket": "AM5"
+            },
+            "specificationEvidence": {
+              "specs": "Socket AM5; 3.9 GHz",
+              "name": "AMD Ryzen 5 9600X Processor 3.9 GHz 38 MB L2 & L3 Box"
+            },
+            "offer": {
+              "offerId": 216,
+              "sourceName": "PC Foundry",
+              "storeUrl": "https://pcfoundry.ie/product/amd-amd-ryzen-5-9600x-processor-3-9-ghz-38-mb-l2-l3-box-d6a5/",
+              "price": 359,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "CPU product from the stored catalogue.",
+              "Required socket is met: AM5.",
+              "Price saved from PC Foundry on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "cpu_32",
+            "name": "AMD Ryzen 7 8700G Processor 4.2 GHz 16 MB L3 Tray",
+            "category": "CPU",
+            "specifications": {
+              "socket": "AM5"
+            },
+            "specificationEvidence": {
+              "specs": "Socket AM5; 4.2 GHz",
+              "name": "AMD Ryzen 7 8700G Processor 4.2 GHz 16 MB L3 Tray"
+            },
+            "offer": {
+              "offerId": 232,
+              "sourceName": "PC Foundry",
+              "storeUrl": "https://pcfoundry.ie/product/amd-amd-ryzen-7-8700g-processor-4-2-ghz-16-mb-l3-tray-f43f/",
+              "price": 419,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "CPU product from the stored catalogue.",
+              "Required socket is met: AM5.",
+              "Price saved from PC Foundry on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "cpu_39",
+            "name": "AMD Ryzen 7 7700X3D 8 Core AM5 Processor, 16 Threads, 4GHz up to 4.5GHz Boost, 8MB Cache, 120W, with AMD Radeon Graphics",
+            "category": "CPU",
+            "specifications": {
+              "socket": "AM5"
+            },
+            "specificationEvidence": {
+              "specs": "AM5; 8 cores; 4GHz",
+              "name": "AMD Ryzen 7 7700X3D 8 Core AM5 Processor, 16 Threads, 4GHz up to 4.5GHz Boost, 8MB Cache, 120W, with AMD Radeon Graphics"
+            },
+            "offer": {
+              "offerId": 229,
+              "sourceName": "PC Foundry",
+              "storeUrl": "https://pcfoundry.ie/product/amd-amd-ryzen-7-7700x3d-processor-4-ghz-96-mb-l3-box-0d42/",
+              "price": 419,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "CPU product from the stored catalogue.",
+              "Required socket is met: AM5.",
+              "Price saved from PC Foundry on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "cpu_70",
+            "name": "AMD RYZEN 7 7700X3D AM5 TRAY",
+            "category": "CPU",
+            "specifications": {
+              "socket": "AM5"
+            },
+            "specificationEvidence": {
+              "specs": "AM5",
+              "name": "AMD RYZEN 7 7700X3D AM5 TRAY"
+            },
+            "offer": {
+              "offerId": 228,
+              "sourceName": "The IT Store",
+              "storeUrl": "https://www.theitstore.ie/products/amd-ryzen-7-7700x3d-am5-tray/",
+              "price": 419.81,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "CPU product from the stored catalogue.",
+              "Required socket is met: AM5.",
+              "Price saved from The IT Store on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "cpu_21",
+            "name": "AMD Ryzen 7 7700 Processor 3.8 GHz 32 MB L3 Tray",
+            "category": "CPU",
+            "specifications": {
+              "socket": "AM5"
+            },
+            "specificationEvidence": {
+              "specs": "Socket AM5; 3.8 GHz",
+              "name": "AMD Ryzen 7 7700 Processor 3.8 GHz 32 MB L3 Tray"
+            },
+            "offer": {
+              "offerId": 224,
+              "sourceName": "PC Foundry",
+              "storeUrl": "https://pcfoundry.ie/product/amd-amd-ryzen-7-7700-processor-3-8-ghz-32-mb-l3-tray-15f6/",
+              "price": 429,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "CPU product from the stored catalogue.",
+              "Required socket is met: AM5.",
+              "Price saved from PC Foundry on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "cpu_45",
+            "name": "AMD Ryzen 7 7700 Processor 3.8 GHz 32 MB L3 Box",
+            "category": "CPU",
+            "specifications": {
+              "socket": "AM5"
+            },
+            "specificationEvidence": {
+              "specs": "Socket AM5; 3.8 GHz",
+              "name": "AMD Ryzen 7 7700 Processor 3.8 GHz 32 MB L3 Box"
+            },
+            "offer": {
+              "offerId": 223,
+              "sourceName": "PC Foundry",
+              "storeUrl": "https://pcfoundry.ie/product/amd-amd-ryzen-7-7700-processor-3-8-ghz-32-mb-l3-box-db1d/",
+              "price": 429,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "CPU product from the stored catalogue.",
+              "Required socket is met: AM5.",
+              "Price saved from PC Foundry on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "cpu_51",
+            "name": "AMD Ryzen 7 7700X3D 8 Core AM5 Processor",
+            "category": "CPU",
+            "specifications": {
+              "socket": "AM5"
+            },
+            "specificationEvidence": {
+              "specs": "AM5; 8 cores; 4.5 GHz",
+              "name": "AMD Ryzen 7 7700X3D 8 Core AM5 Processor"
+            },
+            "offer": {
+              "offerId": 226,
+              "sourceName": "The IT Store",
+              "storeUrl": "https://www.theitstore.ie/products/amd-ryzen-7-7700x3d-8-core-am5-processor/",
+              "price": 431.28,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "CPU product from the stored catalogue.",
+              "Required socket is met: AM5.",
+              "Price saved from The IT Store on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "cpu_80",
+            "name": "AMD Ryzen 7 9700X Processor 3.8 GHz 40 MB L2 & L3 Box",
+            "category": "CPU",
+            "specifications": {
+              "socket": "AM5"
+            },
+            "specificationEvidence": {
+              "specs": "Socket AM5; 3.8 GHz",
+              "name": "AMD Ryzen 7 9700X Processor 3.8 GHz 40 MB L2 & L3 Box"
+            },
+            "offer": {
+              "offerId": 234,
+              "sourceName": "PC Foundry",
+              "storeUrl": "https://pcfoundry.ie/product/amd-amd-ryzen-7-9700x-processor-3-8-ghz-40-mb-l2-l3-box-0754/",
+              "price": 459,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "CPU product from the stored catalogue.",
+              "Required socket is met: AM5.",
+              "Price saved from PC Foundry on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "cpu_41",
+            "name": "AMD Ryzen 7 9800X3D",
+            "category": "CPU",
+            "specifications": {
+              "socket": "AM5"
+            },
+            "specificationEvidence": {
+              "specs": "Socket AM5; 8 cores; 7 GHz",
+              "name": "AMD Ryzen 7 9800X3D"
+            },
+            "offer": {
+              "offerId": 235,
+              "sourceName": "Paradigit",
+              "storeUrl": "https://www.paradigit.ie/amd-ryzen-7-9800x3d/80067775/product",
+              "price": 472.99,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "CPU product from the stored catalogue.",
+              "Required socket is met: AM5.",
+              "Price saved from Paradigit on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "cpu_47",
+            "name": "AMD Ryzen 7 9850X3D",
+            "category": "CPU",
+            "specifications": {
+              "socket": "AM5"
+            },
+            "specificationEvidence": {
+              "specs": "Socket AM5; 8 cores",
+              "name": "AMD Ryzen 7 9850X3D"
+            },
+            "offer": {
+              "offerId": 237,
+              "sourceName": "Paradigit",
+              "storeUrl": "https://www.paradigit.ie/amd-ryzen-7-9850x3d/80070956/product",
+              "price": 494.99,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "CPU product from the stored catalogue.",
+              "Required socket is met: AM5.",
+              "Price saved from Paradigit on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "cpu_81",
+            "name": "AMD Ryzen 9 7900 Processor 3.7 GHz 64 MB L3 Tray",
+            "category": "CPU",
+            "specifications": {
+              "socket": "AM5"
+            },
+            "specificationEvidence": {
+              "specs": "Socket AM5; 3.7 GHz",
+              "name": "AMD Ryzen 9 7900 Processor 3.7 GHz 64 MB L3 Tray"
+            },
+            "offer": {
+              "offerId": 240,
+              "sourceName": "PC Foundry",
+              "storeUrl": "https://pcfoundry.ie/product/amd-amd-ryzen-9-7900-processor-3-7-ghz-64-mb-l3-tray-ea7e/",
+              "price": 559,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "CPU product from the stored catalogue.",
+              "Required socket is met: AM5.",
+              "Price saved from PC Foundry on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "cpu_64",
+            "name": "AMD Ryzen 7 7800X3D Processor 4.2 GHz 96 MB L3 Box",
+            "category": "CPU",
+            "specifications": {
+              "socket": "AM5"
+            },
+            "specificationEvidence": {
+              "specs": "Socket AM5; 4.2 GHz",
+              "name": "AMD Ryzen 7 7800X3D Processor 4.2 GHz 96 MB L3 Box"
+            },
+            "offer": {
+              "offerId": 230,
+              "sourceName": "PC Foundry",
+              "storeUrl": "https://pcfoundry.ie/product/amd-amd-ryzen-7-7800x3d-processor-4-2-ghz-96-mb-l3-box-e36f/",
+              "price": 569,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "CPU product from the stored catalogue.",
+              "Required socket is met: AM5.",
+              "Price saved from PC Foundry on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "cpu_44",
+            "name": "AMD Ryzen 7 9800X3D Processor 4.7 GHz 104 MB L2 & L3 Box",
+            "category": "CPU",
+            "specifications": {
+              "socket": "AM5"
+            },
+            "specificationEvidence": {
+              "specs": "Socket AM5; 4.7 GHz",
+              "name": "AMD Ryzen 7 9800X3D Processor 4.7 GHz 104 MB L2 & L3 Box"
+            },
+            "offer": {
+              "offerId": 236,
+              "sourceName": "PC Foundry",
+              "storeUrl": "https://pcfoundry.ie/product/amd-amd-ryzen-7-9800x3d-processor-4-7-ghz-104-mb-l2-l3-box-2aca/",
+              "price": 609,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "CPU product from the stored catalogue.",
+              "Required socket is met: AM5.",
+              "Price saved from PC Foundry on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "cpu_33",
+            "name": "AMD Ryzen 7 9850X3D Processor 4.7 GHz 96 MB L3 Box",
+            "category": "CPU",
+            "specifications": {
+              "socket": "AM5"
+            },
+            "specificationEvidence": {
+              "specs": "Socket AM5; 4.7 GHz",
+              "name": "AMD Ryzen 7 9850X3D Processor 4.7 GHz 96 MB L3 Box"
+            },
+            "offer": {
+              "offerId": 238,
+              "sourceName": "PC Foundry",
+              "storeUrl": "https://pcfoundry.ie/product/amd-amd-ryzen-7-9850x3d-processor-4-7-ghz-96-mb-l3-box-319c/",
+              "price": 639,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "CPU product from the stored catalogue.",
+              "Required socket is met: AM5.",
+              "Price saved from PC Foundry on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "cpu_79",
+            "name": "AMD Ryzen 9 9950X3D",
+            "category": "CPU",
+            "specifications": {
+              "socket": "AM5"
+            },
+            "specificationEvidence": {
+              "specs": "Socket AM5; 16 cores",
+              "name": "AMD Ryzen 9 9950X3D"
+            },
+            "offer": {
+              "offerId": 242,
+              "sourceName": "Paradigit",
+              "storeUrl": "https://www.paradigit.ie/amd-ryzen-9-9950x3d/80068571/product",
+              "price": 727.99,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "CPU product from the stored catalogue.",
+              "Required socket is met: AM5.",
+              "Price saved from Paradigit on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "cpu_65",
+            "name": "AMD Ryzen 9 9900X3D Processor 4.4 GHz 140 MB L2 & L3 Box",
+            "category": "CPU",
+            "specifications": {
+              "socket": "AM5"
+            },
+            "specificationEvidence": {
+              "specs": "Socket AM5; 4.4 GHz",
+              "name": "AMD Ryzen 9 9900X3D Processor 4.4 GHz 140 MB L2 & L3 Box"
+            },
+            "offer": {
+              "offerId": 241,
+              "sourceName": "PC Foundry",
+              "storeUrl": "https://pcfoundry.ie/product/amd-amd-ryzen-9-9900x3d-processor-4-4-ghz-140-mb-l2-l3-box-e9b9/",
+              "price": 769,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "CPU product from the stored catalogue.",
+              "Required socket is met: AM5.",
+              "Price saved from PC Foundry on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "cpu_85",
+            "name": "AMD Ryzen 9 9950X3D Processor 4.3 GHz 144 MB L2 & L3 Box",
+            "category": "CPU",
+            "specifications": {
+              "socket": "AM5"
+            },
+            "specificationEvidence": {
+              "specs": "Socket AM5; 4.3 GHz",
+              "name": "AMD Ryzen 9 9950X3D Processor 4.3 GHz 144 MB L2 & L3 Box"
+            },
+            "offer": {
+              "offerId": 243,
+              "sourceName": "PC Foundry",
+              "storeUrl": "https://pcfoundry.ie/product/amd-amd-ryzen-9-9950x3d-processor-4-3-ghz-144-mb-l2-l3-box-3c93/",
+              "price": 889,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "CPU product from the stored catalogue.",
+              "Required socket is met: AM5.",
+              "Price saved from PC Foundry on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "cpu_43",
+            "name": "AMD RYZEN 9 9950X3D2 AM5 Retail without Cooler",
+            "category": "CPU",
+            "specifications": {
+              "socket": "AM5"
+            },
+            "specificationEvidence": {
+              "specs": "AM5",
+              "name": "AMD RYZEN 9 9950X3D2 AM5 Retail without Cooler"
+            },
+            "offer": {
+              "offerId": 245,
+              "sourceName": "Paradigit",
+              "storeUrl": "https://www.paradigit.ie/amd-ryzen-9-9950x3d2-dual-edition/21964767/product",
+              "price": 936.99,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "CPU product from the stored catalogue.",
+              "Required socket is met: AM5.",
+              "Price saved from Paradigit on 2026-11-05."
+            ]
+          }
+        ],
+        "message": null,
+        "asOfDate": "2026-11-05",
+        "diagnostics": {
+          "categoryProducts": 87,
+          "eligibleProducts": 71,
+          "excludedOffers": {
+            "status": 26,
+            "currency": 0,
+            "price": 0,
+            "date": 0,
+            "stale": 0,
+            "source": 0
+          },
+          "excludedProductTypes": 0,
+          "rejected": {
+            "category": 0,
+            "budget": 0,
+            "requirements": 39,
+            "requiredFields": {
+              "socket": 39
+            }
+          }
+        },
+        "extraction": {
+          "provider": "ollama",
+          "model": "qwen3:4b-instruct-2507-q4_K_M"
+        }
+      },
+      "current": {
+        "status": "no_match",
+        "code": "NO_ELIGIBLE_OFFERS",
+        "criteria": {
+          "budget": null,
+          "category": "CPU",
+          "preferences": [],
+          "requirements": [
+            {
+              "evidence": "AM5",
+              "field": "socket",
+              "operator": "eq",
+              "value": "AM5"
+            }
+          ],
+          "categoryEvidence": "processor",
+          "sortBy": "price_asc"
+        },
+        "recommendations": [],
+        "message": "There are no eligible CPU products with a verified EUR offer checked within 7 days of 2026-11-16. Saved prices or product details need review.",
+        "asOfDate": "2026-11-16",
+        "diagnostics": {
+          "categoryProducts": 87,
+          "eligibleProducts": 0,
+          "excludedOffers": {
+            "status": 26,
+            "currency": 0,
+            "price": 0,
+            "date": 0,
+            "stale": 75,
+            "source": 0
+          },
+          "excludedProductTypes": 0,
+          "rejected": {
+            "category": 0,
+            "budget": 0,
+            "requirements": 0,
+            "requiredFields": {}
+          }
+        },
+        "extraction": {
+          "provider": "ollama",
+          "model": "qwen3:4b-instruct-2507-q4_K_M"
+        }
+      }
+    },
+    {
+      "id": "R02",
+      "request": "I’m looking for a graphics card with at least 12 GB of VRAM for under €500.",
+      "passed": true,
+      "durationMs": 5287,
+      "failure": null,
+      "snapshot": {
+        "status": "matched",
+        "code": null,
+        "criteria": {
+          "budget": {
+            "amount": 500,
+            "currency": "EUR",
+            "evidence": "under €500",
+            "inclusive": false
+          },
+          "category": "GPU",
+          "preferences": [],
+          "requirements": [
+            {
+              "evidence": "at least 12 GB of VRAM",
+              "field": "vramGb",
+              "operator": "gte",
+              "value": 12
+            }
+          ],
+          "categoryEvidence": "graphics card",
+          "sortBy": "price_asc"
+        },
+        "recommendations": [
+          {
+            "productId": "gpu_54",
+            "name": "ASUS Dual -RTX3060-O12G-V2 NVIDIA GeForce RTX 3060 12 GB GDDR6",
+            "category": "GPU",
+            "specifications": {
+              "vramGb": 12
+            },
+            "specificationEvidence": {
+              "specs": "RTX3060; 12 GB GDDR6; GDDR6",
+              "name": "ASUS Dual -RTX3060-O12G-V2 NVIDIA GeForce RTX 3060 12 GB GDDR6"
+            },
+            "offer": {
+              "offerId": 461,
+              "sourceName": "PC Foundry",
+              "storeUrl": "https://pcfoundry.ie/product/asus-asus-dual-rtx3060-o12g-v2-nvidia-geforce-rtx-3060-12-gb-gdd-f988/",
+              "price": 139,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "GPU product from the stored catalogue.",
+              "Saved price €139.00 is below your €500.00 budget.",
+              "Required VRAM is met: 12 GB.",
+              "Price saved from PC Foundry on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "gpu_63",
+            "name": "Alphacool ES RTX 6000 Pro Server Edition 1-Slot GPU Water Block, Grey",
+            "category": "GPU",
+            "specifications": {
+              "vramGb": 96
+            },
+            "specificationEvidence": {
+              "specs": "RTX 6000; 96GB GDDR7; GDDR7",
+              "name": "Alphacool ES RTX 6000 Pro Server Edition 1-Slot GPU Water Block, Grey"
+            },
+            "offer": {
+              "offerId": 453,
+              "sourceName": "Xcellent PC",
+              "storeUrl": "https://xcellentpc.com/shop/pc-components-peripherals/graphics-cards-gpus/alphacool-es-rtx-6000-pro-server-edition-1-slot-gpu-water-block-grey/",
+              "price": 463.61,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "GPU product from the stored catalogue.",
+              "Saved price €463.61 is below your €500.00 budget.",
+              "Required VRAM is met: 96 GB.",
+              "Price saved from Xcellent PC on 2026-11-05."
+            ]
+          }
+        ],
+        "message": null,
+        "asOfDate": "2026-11-05",
+        "diagnostics": {
+          "categoryProducts": 102,
+          "eligibleProducts": 84,
+          "excludedOffers": {
+            "status": 22,
+            "currency": 0,
+            "price": 0,
+            "date": 0,
+            "stale": 0,
+            "source": 0
+          },
+          "excludedProductTypes": 0,
+          "rejected": {
+            "category": 0,
+            "budget": 69,
+            "requirements": 13,
+            "requiredFields": {
+              "vramGb": 13
+            }
+          }
+        },
+        "extraction": {
+          "provider": "ollama",
+          "model": "qwen3:4b-instruct-2507-q4_K_M"
+        }
+      },
+      "current": {
+        "status": "no_match",
+        "code": "NO_ELIGIBLE_OFFERS",
+        "criteria": {
+          "budget": {
+            "amount": 500,
+            "currency": "EUR",
+            "evidence": "under €500",
+            "inclusive": false
+          },
+          "category": "GPU",
+          "preferences": [],
+          "requirements": [
+            {
+              "evidence": "at least 12 GB of VRAM",
+              "field": "vramGb",
+              "operator": "gte",
+              "value": 12
+            }
+          ],
+          "categoryEvidence": "graphics card",
+          "sortBy": "price_asc"
+        },
+        "recommendations": [],
+        "message": "There are no eligible GPU products with a verified EUR offer checked within 7 days of 2026-11-16. Saved prices or product details need review.",
+        "asOfDate": "2026-11-16",
+        "diagnostics": {
+          "categoryProducts": 102,
+          "eligibleProducts": 0,
+          "excludedOffers": {
+            "status": 22,
+            "currency": 0,
+            "price": 0,
+            "date": 0,
+            "stale": 93,
+            "source": 0
+          },
+          "excludedProductTypes": 0,
+          "rejected": {
+            "category": 0,
+            "budget": 0,
+            "requirements": 0,
+            "requiredFields": {}
+          }
+        },
+        "extraction": {
+          "provider": "ollama",
+          "model": "qwen3:4b-instruct-2507-q4_K_M"
+        }
+      }
+    },
+    {
+      "id": "R03",
+      "request": "Can you find me an AM5 motherboard for up to €180?",
+      "passed": true,
+      "durationMs": 5483,
+      "failure": null,
+      "snapshot": {
+        "status": "matched",
+        "code": null,
+        "criteria": {
+          "budget": {
+            "amount": 180,
+            "currency": "EUR",
+            "evidence": "up to €180",
+            "inclusive": true
+          },
+          "category": "Motherboard",
+          "preferences": [],
+          "requirements": [
+            {
+              "evidence": "AM5",
+              "field": "socket",
+              "operator": "eq",
+              "value": "AM5"
+            }
+          ],
+          "categoryEvidence": "motherboard",
+          "sortBy": "price_asc"
+        },
+        "recommendations": [
+          {
+            "productId": "mb_57",
+            "name": "Asrock A620AM-HVS AMD A620A Socket AM5 Micro ATX",
+            "category": "Motherboard",
+            "specifications": {
+              "socket": "AM5"
+            },
+            "specificationEvidence": {
+              "specs": "Asrock A620AM-HVS, AMD, Socket AM5, AMD Ryzen 7000 Series, AMD Ryzen 8000 Series, AMD Ryzen 9000 Series, Socket AM5, DDR5-SDRAM, 128 GB",
+              "name": "Asrock A620AM-HVS AMD A620A Socket AM5 Micro ATX"
+            },
+            "offer": {
+              "offerId": 553,
+              "sourceName": "PC Foundry",
+              "storeUrl": "https://pcfoundry.ie/product/asrock-asrock-a620am-hvs-amd-a620a-socket-am5-micro-atx-ddc7/",
+              "price": 85.99,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "Motherboard product from the stored catalogue.",
+              "Saved price €85.99 is within your €180.00 budget.",
+              "Required socket is met: AM5.",
+              "Price saved from PC Foundry on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "mb_104",
+            "name": "Asrock A620AM-X Motherboard AMD A620 Socket AM5 Micro ATX",
+            "category": "Motherboard",
+            "specifications": {
+              "socket": "AM5"
+            },
+            "specificationEvidence": {
+              "specs": "Asrock A620AM-X, AMD, Socket AM5, AMD Ryzen 7000 Series, AMD Ryzen 8000 Series, AMD Ryzen 9000 Series, DDR5-SDRAM, 128 GB, DIMM",
+              "name": "Asrock A620AM-X Motherboard AMD A620 Socket AM5 Micro ATX"
+            },
+            "offer": {
+              "offerId": 554,
+              "sourceName": "PC Foundry",
+              "storeUrl": "https://pcfoundry.ie/product/asrock-asrock-a620am-x-motherboard-amd-a620-socket-am5-micro-atx-04c1/",
+              "price": 109,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "Motherboard product from the stored catalogue.",
+              "Saved price €109.00 is within your €180.00 budget.",
+              "Required socket is met: AM5.",
+              "Price saved from PC Foundry on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "mb_101",
+            "name": "Asrock A620AM-X WiFi AMD A620A Socket AM5 Micro ATX",
+            "category": "Motherboard",
+            "specifications": {
+              "socket": "AM5"
+            },
+            "specificationEvidence": {
+              "specs": "Asrock A620AM-X WiFi, AMD, Socket AM5, AMD Ryzen 7000 Series, AMD Ryzen 8000 Series, AMD Ryzen 9000 Series, DDR5-SDRAM, 128 GB, DIMM",
+              "name": "Asrock A620AM-X WiFi AMD A620A Socket AM5 Micro ATX"
+            },
+            "offer": {
+              "offerId": 555,
+              "sourceName": "PC Foundry",
+              "storeUrl": "https://pcfoundry.ie/product/asrock-asrock-a620am-x-wifi-amd-a620a-socket-am5-micro-atx-484d/",
+              "price": 119,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "Motherboard product from the stored catalogue.",
+              "Saved price €119.00 is within your €180.00 budget.",
+              "Required socket is met: AM5.",
+              "Price saved from PC Foundry on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "mb_58",
+            "name": "Asrock B650M-HDV/M.2 AMD B650 Socket AM5 Micro ATX",
+            "category": "Motherboard",
+            "specifications": {
+              "socket": "AM5"
+            },
+            "specificationEvidence": {
+              "specs": "Asrock B650M-HDV/M.2, AMD, Socket AM5, AMD RyzenTM 7, DDR5-SDRAM, 64 GB, DIMM",
+              "name": "Asrock B650M-HDV/M.2 AMD B650 Socket AM5 Micro ATX"
+            },
+            "offer": {
+              "offerId": 562,
+              "sourceName": "PC Foundry",
+              "storeUrl": "https://pcfoundry.ie/product/asrock-asrock-b650m-hdv-m-2-amd-b650-socket-am5-micro-atx-59f1/",
+              "price": 119,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "Motherboard product from the stored catalogue.",
+              "Saved price €119.00 is within your €180.00 budget.",
+              "Required socket is met: AM5.",
+              "Price saved from PC Foundry on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "mb_64",
+            "name": "Asrock A620AM Pro RS AMD A620A Socket AM5 Micro ATX",
+            "category": "Motherboard",
+            "specifications": {
+              "socket": "AM5"
+            },
+            "specificationEvidence": {
+              "specs": "Asrock A620AM Pro RS, AMD, Socket AM5, AMD Ryzen 7000 Series, AMD Ryzen 8000 Series, AMD Ryzen 9000 Series, AMD Ryzen PRO 7000 Series,..., DDR5-SDRAM, 256 GB, DIMM",
+              "name": "Asrock A620AM Pro RS AMD A620A Socket AM5 Micro ATX"
+            },
+            "offer": {
+              "offerId": 550,
+              "sourceName": "PC Foundry",
+              "storeUrl": "https://pcfoundry.ie/product/asrock-asrock-a620am-pro-rs-amd-a620a-socket-am5-micro-atx-57b2/",
+              "price": 119,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "Motherboard product from the stored catalogue.",
+              "Saved price €119.00 is within your €180.00 budget.",
+              "Required socket is met: AM5.",
+              "Price saved from PC Foundry on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "mb_65",
+            "name": "Asrock A620AM PRO-A AMD A620 Socket AM5 Micro ATX",
+            "category": "Motherboard",
+            "specifications": {
+              "socket": "AM5"
+            },
+            "specificationEvidence": {
+              "specs": "Asrock A620AM PRO-A, AMD, Socket AM5, AMD Ryzen 7000 Series, AMD Ryzen 8000 Series, AMD Ryzen 9000 Series, DDR5-SDRAM, 256 GB, DIMM",
+              "name": "Asrock A620AM PRO-A AMD A620 Socket AM5 Micro ATX"
+            },
+            "offer": {
+              "offerId": 552,
+              "sourceName": "PC Foundry",
+              "storeUrl": "https://pcfoundry.ie/product/asrock-asrock-a620am-pro-a-amd-a620-socket-am5-micro-atx-06e1/",
+              "price": 119,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "Motherboard product from the stored catalogue.",
+              "Saved price €119.00 is within your €180.00 budget.",
+              "Required socket is met: AM5.",
+              "Price saved from PC Foundry on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "mb_71",
+            "name": "ASRock B650M Pro RS",
+            "category": "Motherboard",
+            "specifications": {
+              "socket": "AM5"
+            },
+            "specificationEvidence": {
+              "specs": "AMD B650, AM5, 4 x DDR5 DIMM, 7.1 CH HD Audio, 2.5 Gigabit LAN, AMI UEFI Legal, Micro ATX",
+              "name": "ASRock B650M Pro RS"
+            },
+            "offer": {
+              "offerId": 560,
+              "sourceName": "Paradigit",
+              "storeUrl": "https://www.paradigit.ie/asrock-b650m-pro-rs/21308323/product",
+              "price": 132.99,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "Motherboard product from the stored catalogue.",
+              "Saved price €132.99 is within your €180.00 budget.",
+              "Required socket is met: AM5.",
+              "Price saved from Paradigit on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "mb_54",
+            "name": "Asrock B850M-X R2.0 AMD B850 Socket AM5 Micro ATX",
+            "category": "Motherboard",
+            "specifications": {
+              "socket": "AM5"
+            },
+            "specificationEvidence": {
+              "specs": "Asrock B850M-X R2.0, AMD, Socket AM5, AMD Ryzen 7000 Series, AMD Ryzen 8000 Series, AMD Ryzen 9000 Series, DDR5-SDRAM, 128 GB, DIMM",
+              "name": "Asrock B850M-X R2.0 AMD B850 Socket AM5 Micro ATX"
+            },
+            "offer": {
+              "offerId": 579,
+              "sourceName": "PC Foundry",
+              "storeUrl": "https://pcfoundry.ie/product/asrock-asrock-b850m-x-r2-0-amd-b850-socket-am5-micro-atx-570b/",
+              "price": 139,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "Motherboard product from the stored catalogue.",
+              "Saved price €139.00 is within your €180.00 budget.",
+              "Required socket is met: AM5.",
+              "Price saved from PC Foundry on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "mb_94",
+            "name": "Asrock A620AM Pro RS WiFi AMD A620A Socket AM5 Micro ATX",
+            "category": "Motherboard",
+            "specifications": {
+              "socket": "AM5"
+            },
+            "specificationEvidence": {
+              "specs": "Asrock A620AM Pro RS WiFi, AMD, Socket AM5, AMD Ryzen 7000 Series, AMD Ryzen 8000 Series, AMD Ryzen 9000 Series, DDR5-SDRAM, 256 GB, DIMM",
+              "name": "Asrock A620AM Pro RS WiFi AMD A620A Socket AM5 Micro ATX"
+            },
+            "offer": {
+              "offerId": 551,
+              "sourceName": "PC Foundry",
+              "storeUrl": "https://pcfoundry.ie/product/asrock-asrock-a620am-pro-rs-wifi-amd-a620a-socket-am5-micro-atx-2831/",
+              "price": 139,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "Motherboard product from the stored catalogue.",
+              "Saved price €139.00 is within your €180.00 budget.",
+              "Required socket is met: AM5.",
+              "Price saved from PC Foundry on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "mb_95",
+            "name": "Gigabyte B650 EAGLE AX",
+            "category": "Motherboard",
+            "specifications": {
+              "socket": "AM5"
+            },
+            "specificationEvidence": {
+              "specs": "AMD Socket AM5, AMD B650, 4 x DDR5, GbE LAN, ATX, PCI-Express",
+              "name": "Gigabyte B650 EAGLE AX"
+            },
+            "offer": {
+              "offerId": 622,
+              "sourceName": "Paradigit",
+              "storeUrl": "https://www.paradigit.ie/gigabyte-b650-eagle-ax/21559655/product",
+              "price": 143.99,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "Motherboard product from the stored catalogue.",
+              "Saved price €143.99 is within your €180.00 budget.",
+              "Required socket is met: AM5.",
+              "Price saved from Paradigit on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "mb_47",
+            "name": "MSI PRO B850-S WIFI6E",
+            "category": "Motherboard",
+            "specifications": {
+              "socket": "AM5"
+            },
+            "specificationEvidence": {
+              "specs": "ATX AM5 professional-series motherboard with AMD B850 chipset, support for Ryzen 9000, 8000 and 7000 series processors, up to 256GB DDR5, PCIe 5.0 M.2, 2.5Gb Ethernet, Wi-Fi 6E and Bluetooth 5.3. SpecificationsWifiFalseSocketAM5ChipsetB550M",
+              "name": "MSI PRO B850-S WIFI6E"
+            },
+            "offer": {
+              "offerId": 641,
+              "sourceName": "The IT Store",
+              "storeUrl": "https://www.theitstore.ie/products/msi-pro-b850-s-wifi6e/",
+              "price": 144.98,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "Motherboard product from the stored catalogue.",
+              "Saved price €144.98 is within your €180.00 budget.",
+              "Required socket is met: AM5.",
+              "Price saved from The IT Store on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "mb_33",
+            "name": "Gigabyte B650 GAMING X AX V2 (rev. 1.x)",
+            "category": "Motherboard",
+            "specifications": {
+              "socket": "AM5"
+            },
+            "specificationEvidence": {
+              "specs": "AMD Socket AM5, AMD B650, 4 x DDR5, 2.5GbE LAN, ATX, PCI-Express",
+              "name": "Gigabyte B650 GAMING X AX V2 (rev. 1.x)"
+            },
+            "offer": {
+              "offerId": 623,
+              "sourceName": "Paradigit",
+              "storeUrl": "https://www.paradigit.ie/gigabyte-b650-gaming-x-ax-v2-rev-1-x/21559788/product",
+              "price": 148.99,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "Motherboard product from the stored catalogue.",
+              "Saved price €148.99 is within your €180.00 budget.",
+              "Required socket is met: AM5.",
+              "Price saved from Paradigit on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "mb_27",
+            "name": "Asrock B650M Pro RS AMD B650 Socket AM5 Micro ATX",
+            "category": "Motherboard",
+            "specifications": {
+              "socket": "AM5"
+            },
+            "specificationEvidence": {
+              "specs": "Asrock B650M Pro RS, AMD, Socket AM5, AMD RyzenTM 5, AMD RyzenTM 7, DDR5-SDRAM, 128 GB, DIMM",
+              "name": "Asrock B650M Pro RS AMD B650 Socket AM5 Micro ATX"
+            },
+            "offer": {
+              "offerId": 561,
+              "sourceName": "PC Foundry",
+              "storeUrl": "https://pcfoundry.ie/product/asrock-asrock-b650m-pro-rs-amd-b650-socket-am5-micro-atx-e533/",
+              "price": 149,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "Motherboard product from the stored catalogue.",
+              "Saved price €149.00 is within your €180.00 budget.",
+              "Required socket is met: AM5.",
+              "Price saved from PC Foundry on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "mb_49",
+            "name": "Asrock B850M Pro RS AMD B850 Socket AM5 Micro ATX",
+            "category": "Motherboard",
+            "specifications": {
+              "socket": "AM5"
+            },
+            "specificationEvidence": {
+              "specs": "Asrock B850M Pro RS, AMD, Socket AM5, AMD Ryzen 7000 Series, AMD Ryzen 8000 Series, AMD Ryzen 9000 Series, Socket AM5, DDR5-SDRAM, 256 GB",
+              "name": "Asrock B850M Pro RS AMD B850 Socket AM5 Micro ATX"
+            },
+            "offer": {
+              "offerId": 576,
+              "sourceName": "PC Foundry",
+              "storeUrl": "https://pcfoundry.ie/product/asrock-asrock-b850m-pro-rs-amd-b850-socket-am5-micro-atx-7260/",
+              "price": 159,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "Motherboard product from the stored catalogue.",
+              "Saved price €159.00 is within your €180.00 budget.",
+              "Required socket is met: AM5.",
+              "Price saved from PC Foundry on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "mb_75",
+            "name": "Asrock B850M Pro RS WiFi AMD B850 Socket AM5 Micro ATX",
+            "category": "Motherboard",
+            "specifications": {
+              "socket": "AM5"
+            },
+            "specificationEvidence": {
+              "specs": "Asrock B850M Pro RS WiFi, AMD, Socket AM5, AMD Ryzen 7000 Series, AMD Ryzen 8000 Series, AMD Ryzen 9000 Series, Socket AM5, DDR5-SDRAM, 256 GB",
+              "name": "Asrock B850M Pro RS WiFi AMD B850 Socket AM5 Micro ATX"
+            },
+            "offer": {
+              "offerId": 577,
+              "sourceName": "PC Foundry",
+              "storeUrl": "https://pcfoundry.ie/product/asrock-asrock-b850m-pro-rs-wifi-amd-b850-socket-am5-micro-atx-e544/",
+              "price": 169,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "Motherboard product from the stored catalogue.",
+              "Saved price €169.00 is within your €180.00 budget.",
+              "Required socket is met: AM5.",
+              "Price saved from PC Foundry on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "mb_81",
+            "name": "MSI AM5 B850 GAMING PLUS WIFI6E",
+            "category": "Motherboard",
+            "specifications": {
+              "socket": "AM5"
+            },
+            "specificationEvidence": {
+              "specs": "B850 GAMING PLUS WIFI6EThe B850 GAMING PLUS WIFI6E is crafted to offer extensive connectivity, versatile tools, and a premium Wi-Fi solution for gamers seeking a comprehensive experience. Featuring the advanced Wi-Fi 6E, 2.5G LAN, PCIe 5.0 ",
+              "name": "MSI AM5 B850 GAMING PLUS WIFI6E"
+            },
+            "offer": {
+              "offerId": 634,
+              "sourceName": "The IT Store",
+              "storeUrl": "https://www.theitstore.ie/products/msi-am5-b850-gaming-plus-wifi6e/",
+              "price": 174,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "Motherboard product from the stored catalogue.",
+              "Saved price €174.00 is within your €180.00 budget.",
+              "Required socket is met: AM5.",
+              "Price saved from The IT Store on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "mb_103",
+            "name": "Asrock B850 Pro-A AMD B850 Socket AM5 ATX",
+            "category": "Motherboard",
+            "specifications": {
+              "socket": "AM5"
+            },
+            "specificationEvidence": {
+              "specs": "Asrock B850 Pro-A, AMD, Socket AM5, AMD Ryzen 7000 Series, AMD Ryzen 8000 Series, AMD Ryzen 9000 Series, Socket AM5, DDR5-SDRAM, 256 GB",
+              "name": "Asrock B850 Pro-A AMD B850 Socket AM5 ATX"
+            },
+            "offer": {
+              "offerId": 572,
+              "sourceName": "PC Foundry",
+              "storeUrl": "https://pcfoundry.ie/product/asrock-asrock-b850-pro-a-amd-b850-socket-am5-atx-3320/",
+              "price": 179,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "Motherboard product from the stored catalogue.",
+              "Saved price €179.00 is within your €180.00 budget.",
+              "Required socket is met: AM5.",
+              "Price saved from PC Foundry on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "mb_23",
+            "name": "ASUS TUF Gaming B850-PLUS WIFI",
+            "category": "Motherboard",
+            "specifications": {
+              "socket": "AM5"
+            },
+            "specificationEvidence": {
+              "specs": "TUF GAMING B850-PLUS WIFI motherboard socket AMD AM5 (AMD B850, ATX, PCIe 5.0, WIFI 7, 2x PCIe 4.0 M.2, Aura Sync)",
+              "name": "ASUS TUF Gaming B850-PLUS WIFI"
+            },
+            "offer": {
+              "offerId": 615,
+              "sourceName": "Paradigit",
+              "storeUrl": "https://www.paradigit.ie/asus-tuf-gaming-b850-plus-wifi/21754541/product",
+              "price": 179,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "Motherboard product from the stored catalogue.",
+              "Saved price €179.00 is within your €180.00 budget.",
+              "Required socket is met: AM5.",
+              "Price saved from Paradigit on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "mb_51",
+            "name": "Asrock B650 Pro RS AMD B650 Socket AM5 ATX",
+            "category": "Motherboard",
+            "specifications": {
+              "socket": "AM5"
+            },
+            "specificationEvidence": {
+              "specs": "Asrock B650 Pro RS, AMD, Socket AM5, AMD Ryzen 7000 Series, DDR5-SDRAM, 128 GB, DIMM",
+              "name": "Asrock B650 Pro RS AMD B650 Socket AM5 ATX"
+            },
+            "offer": {
+              "offerId": 559,
+              "sourceName": "PC Foundry",
+              "storeUrl": "https://pcfoundry.ie/product/asrock-asrock-b650-pro-rs-amd-b650-socket-am5-atx-b3de/",
+              "price": 179,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "Motherboard product from the stored catalogue.",
+              "Saved price €179.00 is within your €180.00 budget.",
+              "Required socket is met: AM5.",
+              "Price saved from PC Foundry on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "mb_76",
+            "name": "Asrock B850 Pro RS AMD B850 Socket AM5 ATX",
+            "category": "Motherboard",
+            "specifications": {
+              "socket": "AM5"
+            },
+            "specificationEvidence": {
+              "specs": "Asrock B850 Pro RS, AMD, Socket AM5, AMD Ryzen 7000 Series, AMD Ryzen 8000 Series, AMD Ryzen 9000 Series, DDR5-SDRAM, 256 GB, DIMM",
+              "name": "Asrock B850 Pro RS AMD B850 Socket AM5 ATX"
+            },
+            "offer": {
+              "offerId": 570,
+              "sourceName": "PC Foundry",
+              "storeUrl": "https://pcfoundry.ie/product/asrock-asrock-b850-pro-rs-amd-b850-socket-am5-atx-cf7d/",
+              "price": 179,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "Motherboard product from the stored catalogue.",
+              "Saved price €179.00 is within your €180.00 budget.",
+              "Required socket is met: AM5.",
+              "Price saved from PC Foundry on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "mb_83",
+            "name": "Asrock B850M Challenger WiFi AMD B850 Socket AM5 micro ATX",
+            "category": "Motherboard",
+            "specifications": {
+              "socket": "AM5"
+            },
+            "specificationEvidence": {
+              "specs": "Asrock B850M Challenger WiFi, AMD, Socket AM5, AMD Ryzen 7000 Series, AMD Ryzen 8000 Series, AMD Ryzen 9000 Series, DDR5-SDRAM, 256 GB, DIMM",
+              "name": "Asrock B850M Challenger WiFi AMD B850 Socket AM5 micro ATX"
+            },
+            "offer": {
+              "offerId": 575,
+              "sourceName": "PC Foundry",
+              "storeUrl": "https://pcfoundry.ie/product/asrock-asrock-b850m-challenger-wifi-amd-b850-socket-am5-micro-atx-2e55/",
+              "price": 179,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "Motherboard product from the stored catalogue.",
+              "Saved price €179.00 is within your €180.00 budget.",
+              "Required socket is met: AM5.",
+              "Price saved from PC Foundry on 2026-11-05."
+            ]
+          }
+        ],
+        "message": null,
+        "asOfDate": "2026-11-05",
+        "diagnostics": {
+          "categoryProducts": 106,
+          "eligibleProducts": 92,
+          "excludedOffers": {
+            "status": 18,
+            "currency": 0,
+            "price": 0,
+            "date": 0,
+            "stale": 0,
+            "source": 0
+          },
+          "excludedProductTypes": 0,
+          "rejected": {
+            "category": 0,
+            "budget": 44,
+            "requirements": 27,
+            "requiredFields": {
+              "socket": 27
+            }
+          }
+        },
+        "extraction": {
+          "provider": "ollama",
+          "model": "qwen3:4b-instruct-2507-q4_K_M"
+        }
+      },
+      "current": {
+        "status": "no_match",
+        "code": "NO_ELIGIBLE_OFFERS",
+        "criteria": {
+          "budget": {
+            "amount": 180,
+            "currency": "EUR",
+            "evidence": "up to €180",
+            "inclusive": true
+          },
+          "category": "Motherboard",
+          "preferences": [],
+          "requirements": [
+            {
+              "evidence": "AM5",
+              "field": "socket",
+              "operator": "eq",
+              "value": "AM5"
+            }
+          ],
+          "categoryEvidence": "motherboard",
+          "sortBy": "price_asc"
+        },
+        "recommendations": [],
+        "message": "There are no eligible Motherboard products with a verified EUR offer checked within 7 days of 2026-11-16. Saved prices or product details need review.",
+        "asOfDate": "2026-11-16",
+        "diagnostics": {
+          "categoryProducts": 106,
+          "eligibleProducts": 0,
+          "excludedOffers": {
+            "status": 18,
+            "currency": 0,
+            "price": 0,
+            "date": 0,
+            "stale": 98,
+            "source": 0
+          },
+          "excludedProductTypes": 0,
+          "rejected": {
+            "category": 0,
+            "budget": 0,
+            "requirements": 0,
+            "requiredFields": {}
+          }
+        },
+        "extraction": {
+          "provider": "ollama",
+          "model": "qwen3:4b-instruct-2507-q4_K_M"
+        }
+      }
+    },
+    {
+      "id": "R04",
+      "request": "I need a 32 GB RAM kit and I’d like to stay under €120.",
+      "passed": true,
+      "durationMs": 6254,
+      "failure": null,
+      "snapshot": {
+        "status": "no_match",
+        "code": "NO_MATCH",
+        "criteria": {
+          "budget": {
+            "amount": 120,
+            "currency": "EUR",
+            "evidence": "under €120",
+            "inclusive": false
+          },
+          "category": "RAM",
+          "preferences": [],
+          "requirements": [
+            {
+              "evidence": "32 GB RAM kit",
+              "field": "capacityGb",
+              "operator": "eq",
+              "value": 32
+            }
+          ],
+          "categoryEvidence": "RAM",
+          "sortBy": "price_asc"
+        },
+        "recommendations": [],
+        "message": "No eligible products meet all your limits: budget (76 products excluded), required RAM kit capacity (5 products excluded). Which limit would you like to change?",
+        "asOfDate": "2026-11-05",
+        "diagnostics": {
+          "categoryProducts": 102,
+          "eligibleProducts": 81,
+          "excludedOffers": {
+            "status": 14,
+            "currency": 0,
+            "price": 0,
+            "date": 0,
+            "stale": 0,
+            "source": 0
+          },
+          "excludedProductTypes": 9,
+          "rejected": {
+            "category": 0,
+            "budget": 76,
+            "requirements": 5,
+            "requiredFields": {
+              "capacityGb": 5
+            }
+          }
+        },
+        "extraction": {
+          "provider": "ollama",
+          "model": "qwen3:4b-instruct-2507-q4_K_M"
+        }
+      },
+      "current": {
+        "status": "no_match",
+        "code": "NO_ELIGIBLE_OFFERS",
+        "criteria": {
+          "budget": {
+            "amount": 120,
+            "currency": "EUR",
+            "evidence": "under €120",
+            "inclusive": false
+          },
+          "category": "RAM",
+          "preferences": [],
+          "requirements": [
+            {
+              "evidence": "32 GB RAM kit",
+              "field": "capacityGb",
+              "operator": "eq",
+              "value": 32
+            }
+          ],
+          "categoryEvidence": "RAM",
+          "sortBy": "price_asc"
+        },
+        "recommendations": [],
+        "message": "There are no eligible RAM products with a verified EUR offer checked within 7 days of 2026-11-16. Saved prices or product details need review.",
+        "asOfDate": "2026-11-16",
+        "diagnostics": {
+          "categoryProducts": 102,
+          "eligibleProducts": 0,
+          "excludedOffers": {
+            "status": 14,
+            "currency": 0,
+            "price": 0,
+            "date": 0,
+            "stale": 90,
+            "source": 0
+          },
+          "excludedProductTypes": 0,
+          "rejected": {
+            "category": 0,
+            "budget": 0,
+            "requirements": 0,
+            "requiredFields": {}
+          }
+        },
+        "extraction": {
+          "provider": "ollama",
+          "model": "qwen3:4b-instruct-2507-q4_K_M"
+        }
+      }
+    },
+    {
+      "id": "R05",
+      "request": "I need a power supply under €100. I’d prefer 750 W or more if there’s one in budget.",
+      "passed": true,
+      "durationMs": 9290,
+      "failure": null,
+      "snapshot": {
+        "status": "matched",
+        "code": null,
+        "criteria": {
+          "budget": {
+            "amount": 100,
+            "currency": "EUR",
+            "evidence": "under €100",
+            "inclusive": false
+          },
+          "category": "PSU",
+          "preferences": [
+            {
+              "evidence": "prefer 750 W or more if there's one in budget",
+              "field": "wattage",
+              "operator": "gte",
+              "value": 750
+            }
+          ],
+          "requirements": [],
+          "categoryEvidence": "power supply",
+          "sortBy": "price_asc"
+        },
+        "recommendations": [
+          {
+            "productId": "psu_29",
+            "name": "Cooler Master MWE Bronze 750 V3 - 750 W",
+            "category": "PSU",
+            "specifications": {
+              "wattage": 750
+            },
+            "specificationEvidence": {
+              "specs": "750 Watt; Bronze; ATX",
+              "name": "Cooler Master MWE Bronze 750 V3 - 750 W"
+            },
+            "offer": {
+              "offerId": 705,
+              "sourceName": "Paradigit",
+              "storeUrl": "https://www.paradigit.ie/cooler-master-mwe-bronze-750-v3-750-w/80067274/product",
+              "price": 66.99,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 1,
+            "maxScore": 1,
+            "matchedPreferences": [
+              {
+                "evidence": "prefer 750 W or more if there's one in budget",
+                "field": "wattage",
+                "operator": "gte",
+                "value": 750,
+                "actual": 750
+              }
+            ],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "PSU product from the stored catalogue.",
+              "Saved price €66.99 is below your €100.00 budget.",
+              "Preferred power rating is met: 750 W.",
+              "Price saved from Paradigit on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "psu_13",
+            "name": "Asrock PRO-750B power supply unit 750 W 24-pin ATX ATX Black",
+            "category": "PSU",
+            "specifications": {
+              "wattage": 750
+            },
+            "specificationEvidence": {
+              "specs": "750 W; ATX",
+              "name": "Asrock PRO-750B power supply unit 750 W 24-pin ATX ATX Black"
+            },
+            "offer": {
+              "offerId": 647,
+              "sourceName": "PC Foundry",
+              "storeUrl": "https://pcfoundry.ie/product/asrock-asrock-pro-750b-power-supply-unit-750-w-24-pin-atx-atx-black-e9a4/",
+              "price": 69.99,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 1,
+            "maxScore": 1,
+            "matchedPreferences": [
+              {
+                "evidence": "prefer 750 W or more if there's one in budget",
+                "field": "wattage",
+                "operator": "gte",
+                "value": 750,
+                "actual": 750
+              }
+            ],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "PSU product from the stored catalogue.",
+              "Saved price €69.99 is below your €100.00 budget.",
+              "Preferred power rating is met: 750 W.",
+              "Price saved from PC Foundry on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "psu_23",
+            "name": "ASRock PRO-750G - 750 W",
+            "category": "PSU",
+            "specifications": {
+              "wattage": 750
+            },
+            "specificationEvidence": {
+              "specs": "750 Watt; Gold; ATX",
+              "name": "ASRock PRO-750G - 750 W"
+            },
+            "offer": {
+              "offerId": 648,
+              "sourceName": "Paradigit",
+              "storeUrl": "https://www.paradigit.ie/asrock-pro-750g-750-w/21845959/product",
+              "price": 71.99,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 1,
+            "maxScore": 1,
+            "matchedPreferences": [
+              {
+                "evidence": "prefer 750 W or more if there's one in budget",
+                "field": "wattage",
+                "operator": "gte",
+                "value": 750,
+                "actual": 750
+              }
+            ],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "PSU product from the stored catalogue.",
+              "Saved price €71.99 is below your €100.00 budget.",
+              "Preferred power rating is met: 750 W.",
+              "Price saved from Paradigit on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "psu_64",
+            "name": "ASUS ATS-750G power supply unit 750 W 20+4 pin ATX ATX Black",
+            "category": "PSU",
+            "specifications": {
+              "wattage": 750
+            },
+            "specificationEvidence": {
+              "specs": "750 W; 80 PLUS; ATX",
+              "name": "ASUS ATS-750G power supply unit 750 W 20+4 pin ATX ATX Black"
+            },
+            "offer": {
+              "offerId": 656,
+              "sourceName": "PC Foundry",
+              "storeUrl": "https://pcfoundry.ie/product/asus-accessories-asus-ats-750g-power-supply-unit-750-w-204-pin-atx-atx-black-41a0/",
+              "price": 81.99,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 1,
+            "maxScore": 1,
+            "matchedPreferences": [
+              {
+                "evidence": "prefer 750 W or more if there's one in budget",
+                "field": "wattage",
+                "operator": "gte",
+                "value": 750,
+                "actual": 750
+              }
+            ],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "PSU product from the stored catalogue.",
+              "Saved price €81.99 is below your €100.00 budget.",
+              "Preferred power rating is met: 750 W.",
+              "Price saved from PC Foundry on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "psu_34",
+            "name": "Asrock PRO-850B power supply unit 850 W 24-pin ATX ATX Black",
+            "category": "PSU",
+            "specifications": {
+              "wattage": 850
+            },
+            "specificationEvidence": {
+              "specs": "850 W; ATX",
+              "name": "Asrock PRO-850B power supply unit 850 W 24-pin ATX ATX Black"
+            },
+            "offer": {
+              "offerId": 650,
+              "sourceName": "PC Foundry",
+              "storeUrl": "https://pcfoundry.ie/product/asrock-asrock-pro-850b-power-supply-unit-850-w-24-pin-atx-atx-black-be84/",
+              "price": 82.99,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 1,
+            "maxScore": 1,
+            "matchedPreferences": [
+              {
+                "evidence": "prefer 750 W or more if there's one in budget",
+                "field": "wattage",
+                "operator": "gte",
+                "value": 750,
+                "actual": 850
+              }
+            ],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "PSU product from the stored catalogue.",
+              "Saved price €82.99 is below your €100.00 budget.",
+              "Preferred power rating is met: 850 W.",
+              "Price saved from PC Foundry on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "psu_46",
+            "name": "Cooler Master MWE GOLD 850 V3 - 850 W",
+            "category": "PSU",
+            "specifications": {
+              "wattage": 850
+            },
+            "specificationEvidence": {
+              "specs": "850 Watt; Gold; ATX",
+              "name": "Cooler Master MWE GOLD 850 V3 - 850 W"
+            },
+            "offer": {
+              "offerId": 706,
+              "sourceName": "Paradigit",
+              "storeUrl": "https://www.paradigit.ie/cooler-master-mwe-gold-850-v3-850-w/21816548/product",
+              "price": 82.99,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 1,
+            "maxScore": 1,
+            "matchedPreferences": [
+              {
+                "evidence": "prefer 750 W or more if there's one in budget",
+                "field": "wattage",
+                "operator": "gte",
+                "value": 750,
+                "actual": 850
+              }
+            ],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "PSU product from the stored catalogue.",
+              "Saved price €82.99 is below your €100.00 budget.",
+              "Preferred power rating is met: 850 W.",
+              "Price saved from Paradigit on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "psu_78",
+            "name": "Montech Century II 750W PCIe 5.1 80+ Gold",
+            "category": "PSU",
+            "specifications": {
+              "wattage": 750
+            },
+            "specificationEvidence": {
+              "specs": "750 Watt; Gold; ATX; fully modular",
+              "name": "Montech Century II 750W PCIe 5.1 80+ Gold"
+            },
+            "offer": {
+              "offerId": 728,
+              "sourceName": "Paradigit",
+              "storeUrl": "https://www.paradigit.ie/montech-century-ii-750w-pcie-5-1-80-gold/22014629/product",
+              "price": 82.99,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 1,
+            "maxScore": 1,
+            "matchedPreferences": [
+              {
+                "evidence": "prefer 750 W or more if there's one in budget",
+                "field": "wattage",
+                "operator": "gte",
+                "value": 750,
+                "actual": 750
+              }
+            ],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "PSU product from the stored catalogue.",
+              "Saved price €82.99 is below your €100.00 budget.",
+              "Preferred power rating is met: 750 W.",
+              "Price saved from Paradigit on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "psu_26",
+            "name": "Asrock PRO-850G power supply unit 850 W 24-pin ATX ATX Black",
+            "category": "PSU",
+            "specifications": {
+              "wattage": 850
+            },
+            "specificationEvidence": {
+              "specs": "850 W; ATX",
+              "name": "Asrock PRO-850G power supply unit 850 W 24-pin ATX ATX Black"
+            },
+            "offer": {
+              "offerId": 651,
+              "sourceName": "PC Foundry",
+              "storeUrl": "https://pcfoundry.ie/product/asrock-asrock-pro-850g-power-supply-unit-850-w-24-pin-atx-atx-black-b032/",
+              "price": 98.99,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 1,
+            "maxScore": 1,
+            "matchedPreferences": [
+              {
+                "evidence": "prefer 750 W or more if there's one in budget",
+                "field": "wattage",
+                "operator": "gte",
+                "value": 750,
+                "actual": 850
+              }
+            ],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "PSU product from the stored catalogue.",
+              "Saved price €98.99 is below your €100.00 budget.",
+              "Preferred power rating is met: 850 W.",
+              "Price saved from PC Foundry on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "psu_91",
+            "name": "Gigabyte P650SS 650W ATX Power Supply, 80 PLUS Silver, ATX 3.0, ATX 3.1 Compatible, 120mm Fluid Dynamic Bearing Fan, Non-Modular, Flat Cables, Black",
+            "category": "PSU",
+            "specifications": {
+              "wattage": 650
+            },
+            "specificationEvidence": {
+              "specs": "650W; Silver; ATX; No",
+              "name": "Gigabyte P650SS 650W ATX Power Supply, 80 PLUS Silver, ATX 3.0, ATX 3.1 Compatible, 120mm Fluid Dynamic Bearing Fan, Non-Modular, Flat Cables, Black"
+            },
+            "offer": {
+              "offerId": 722,
+              "sourceName": "The IT Store",
+              "storeUrl": "https://www.theitstore.ie/products/gigabyte-p650ss-650w-atx-power-supply-80-plus-silver-atx-3-0-atx-3-1-compatible-120mm-fluid-dynamic-bearing-fan-non-modular-flat-cables-black/",
+              "price": 55.67,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 1,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [
+              {
+                "evidence": "prefer 750 W or more if there's one in budget",
+                "field": "wattage",
+                "operator": "gte",
+                "value": 750,
+                "actual": 650
+              }
+            ],
+            "reasons": [
+              "PSU product from the stored catalogue.",
+              "Saved price €55.67 is below your €100.00 budget.",
+              "Price saved from The IT Store on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "psu_70",
+            "name": "GP-P650SS ICE-UK",
+            "category": "PSU",
+            "specifications": {
+              "wattage": null
+            },
+            "specificationEvidence": {
+              "specs": "650; ATX; Non Modular",
+              "name": "GP-P650SS ICE-UK"
+            },
+            "offer": {
+              "offerId": 725,
+              "sourceName": "The IT Store",
+              "storeUrl": "https://www.theitstore.ie/products/gp-p650ss-ice-uk/",
+              "price": 60.15,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 1,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [
+              {
+                "evidence": "prefer 750 W or more if there's one in budget",
+                "field": "wattage",
+                "operator": "gte",
+                "value": 750,
+                "actual": null
+              }
+            ],
+            "reasons": [
+              "PSU product from the stored catalogue.",
+              "Saved price €60.15 is below your €100.00 budget.",
+              "Price saved from The IT Store on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "psu_45",
+            "name": "Corsair CX650 - 650 W",
+            "category": "PSU",
+            "specifications": {
+              "wattage": 650
+            },
+            "specificationEvidence": {
+              "specs": "650 Watt; Bronze; ATX; Non-Modular",
+              "name": "Corsair CX650 - 650 W"
+            },
+            "offer": {
+              "offerId": 712,
+              "sourceName": "Paradigit",
+              "storeUrl": "https://www.paradigit.ie/corsair-cx650-650-w/21411540/product",
+              "price": 61.99,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 1,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [
+              {
+                "evidence": "prefer 750 W or more if there's one in budget",
+                "field": "wattage",
+                "operator": "gte",
+                "value": 750,
+                "actual": 650
+              }
+            ],
+            "reasons": [
+              "PSU product from the stored catalogue.",
+              "Saved price €61.99 is below your €100.00 budget.",
+              "Price saved from Paradigit on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "psu_57",
+            "name": "Gigabyte P650SS ICE 650W ATX Power Supply, 80 PLUS Silver, ATX 3.0, PCIe 5.0, 120mm Fluid Dynamic Bearing Fan, Non-Modular, Flat Cables, White",
+            "category": "PSU",
+            "specifications": {
+              "wattage": 650
+            },
+            "specificationEvidence": {
+              "specs": "650W; Silver; ATX; Fully",
+              "name": "Gigabyte P650SS ICE 650W ATX Power Supply, 80 PLUS Silver, ATX 3.0, PCIe 5.0, 120mm Fluid Dynamic Bearing Fan, Non-Modular, Flat Cables, White"
+            },
+            "offer": {
+              "offerId": 723,
+              "sourceName": "The IT Store",
+              "storeUrl": "https://www.theitstore.ie/products/gigabyte-p650ss-ice-650w-atx-power-supply-80-plus-silver-atx-3-0-pcie-5-0-120mm-fluid-dynamic-bearing-fan-non-modular-flat-cables-white/",
+              "price": 62.74,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 1,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [
+              {
+                "evidence": "prefer 750 W or more if there's one in budget",
+                "field": "wattage",
+                "operator": "gte",
+                "value": 750,
+                "actual": 650
+              }
+            ],
+            "reasons": [
+              "PSU product from the stored catalogue.",
+              "Saved price €62.74 is below your €100.00 budget.",
+              "Price saved from The IT Store on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "psu_86",
+            "name": "Asrock PRO-650G power supply unit 650 W 24-pin ATX ATX Black",
+            "category": "PSU",
+            "specifications": {
+              "wattage": 650
+            },
+            "specificationEvidence": {
+              "specs": "650 W; ATX",
+              "name": "Asrock PRO-650G power supply unit 650 W 24-pin ATX ATX Black"
+            },
+            "offer": {
+              "offerId": 646,
+              "sourceName": "PC Foundry",
+              "storeUrl": "https://pcfoundry.ie/product/asrock-asrock-pro-650g-power-supply-unit-650-w-24-pin-atx-atx-black-d304/",
+              "price": 77.99,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 1,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [
+              {
+                "evidence": "prefer 750 W or more if there's one in budget",
+                "field": "wattage",
+                "operator": "gte",
+                "value": 750,
+                "actual": 650
+              }
+            ],
+            "reasons": [
+              "PSU product from the stored catalogue.",
+              "Saved price €77.99 is below your €100.00 budget.",
+              "Price saved from PC Foundry on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "psu_33",
+            "name": "ASUS Prime -650B-BLACK power supply unit 650 W 20+4 pin ATX ATX",
+            "category": "PSU",
+            "specifications": {
+              "wattage": 650
+            },
+            "specificationEvidence": {
+              "specs": "650 W; 80 PLUS; ATX",
+              "name": "ASUS Prime -650B-BLACK power supply unit 650 W 20+4 pin ATX ATX"
+            },
+            "offer": {
+              "offerId": 657,
+              "sourceName": "PC Foundry",
+              "storeUrl": "https://pcfoundry.ie/product/asus-accessories-asus-prime-650b-black-power-supply-unit-650-w-204-pin-atx-28bd/",
+              "price": 87.99,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 1,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [
+              {
+                "evidence": "prefer 750 W or more if there's one in budget",
+                "field": "wattage",
+                "operator": "gte",
+                "value": 750,
+                "actual": 650
+              }
+            ],
+            "reasons": [
+              "PSU product from the stored catalogue.",
+              "Saved price €87.99 is below your €100.00 budget.",
+              "Price saved from PC Foundry on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "psu_55",
+            "name": "ASUS TUF-GAMING-650B-EVO power supply unit 650 W 20+4 pin ATX ATX Black",
+            "category": "PSU",
+            "specifications": {
+              "wattage": 650
+            },
+            "specificationEvidence": {
+              "specs": "650 W; 80 PLUS; ATX",
+              "name": "ASUS TUF-GAMING-650B-EVO power supply unit 650 W 20+4 pin ATX ATX Black"
+            },
+            "offer": {
+              "offerId": 695,
+              "sourceName": "PC Foundry",
+              "storeUrl": "https://pcfoundry.ie/product/asus-accessories-asus-tuf-gaming-650b-evo-power-supply-unit-650-w-204-pin-at-4d62/",
+              "price": 87.99,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 1,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [
+              {
+                "evidence": "prefer 750 W or more if there's one in budget",
+                "field": "wattage",
+                "operator": "gte",
+                "value": 750,
+                "actual": 650
+              }
+            ],
+            "reasons": [
+              "PSU product from the stored catalogue.",
+              "Saved price €87.99 is below your €100.00 budget.",
+              "Price saved from PC Foundry on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "psu_85",
+            "name": "ASUS TUF-GAMING-650B power supply unit 650 W 20+4 pin ATX ATX Black",
+            "category": "PSU",
+            "specifications": {
+              "wattage": 650
+            },
+            "specificationEvidence": {
+              "specs": "650 W; 80 PLUS; ATX",
+              "name": "ASUS TUF-GAMING-650B power supply unit 650 W 20+4 pin ATX ATX Black"
+            },
+            "offer": {
+              "offerId": 694,
+              "sourceName": "PC Foundry",
+              "storeUrl": "https://pcfoundry.ie/product/asus-accessories-asus-tuf-gaming-650b-power-supply-unit-650-w-204-pin-atx-at-b108/",
+              "price": 93.99,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 1,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [
+              {
+                "evidence": "prefer 750 W or more if there's one in budget",
+                "field": "wattage",
+                "operator": "gte",
+                "value": 750,
+                "actual": 650
+              }
+            ],
+            "reasons": [
+              "PSU product from the stored catalogue.",
+              "Saved price €93.99 is below your €100.00 budget.",
+              "Price saved from PC Foundry on 2026-11-05."
+            ]
+          }
+        ],
+        "message": null,
+        "asOfDate": "2026-11-05",
+        "diagnostics": {
+          "categoryProducts": 96,
+          "eligibleProducts": 84,
+          "excludedOffers": {
+            "status": 14,
+            "currency": 0,
+            "price": 0,
+            "date": 0,
+            "stale": 0,
+            "source": 0
+          },
+          "excludedProductTypes": 0,
+          "rejected": {
+            "category": 0,
+            "budget": 68,
+            "requirements": 0,
+            "requiredFields": {}
+          }
+        },
+        "extraction": {
+          "provider": "ollama",
+          "model": "qwen3:4b-instruct-2507-q4_K_M"
+        }
+      },
+      "current": {
+        "status": "no_match",
+        "code": "NO_ELIGIBLE_OFFERS",
+        "criteria": {
+          "budget": {
+            "amount": 100,
+            "currency": "EUR",
+            "evidence": "under €100",
+            "inclusive": false
+          },
+          "category": "PSU",
+          "preferences": [
+            {
+              "evidence": "prefer 750 W or more if there's one in budget",
+              "field": "wattage",
+              "operator": "gte",
+              "value": 750
+            }
+          ],
+          "requirements": [],
+          "categoryEvidence": "power supply",
+          "sortBy": "price_asc"
+        },
+        "recommendations": [],
+        "message": "There are no eligible PSU products with a verified EUR offer checked within 7 days of 2026-11-16. Saved prices or product details need review.",
+        "asOfDate": "2026-11-16",
+        "diagnostics": {
+          "categoryProducts": 96,
+          "eligibleProducts": 0,
+          "excludedOffers": {
+            "status": 14,
+            "currency": 0,
+            "price": 0,
+            "date": 0,
+            "stale": 98,
+            "source": 0
+          },
+          "excludedProductTypes": 0,
+          "rejected": {
+            "category": 0,
+            "budget": 0,
+            "requirements": 0,
+            "requiredFields": {}
+          }
+        },
+        "extraction": {
+          "provider": "ollama",
+          "model": "qwen3:4b-instruct-2507-q4_K_M"
+        }
+      }
+    },
+    {
+      "id": "R06",
+      "request": "I need more memory for my PC. What should I buy?",
+      "passed": true,
+      "durationMs": 5853,
+      "failure": null,
+      "snapshot": {
+        "status": "clarification_required",
+        "code": "AMBIGUOUS_CATEGORY",
+        "criteria": {
+          "budget": null,
+          "category": null,
+          "preferences": [],
+          "requirements": [],
+          "categoryEvidence": null,
+          "sortBy": "price_asc"
+        },
+        "message": "Which part do you mean? For memory, do you mean RAM, graphics memory or storage?",
+        "extraction": {
+          "provider": "ollama",
+          "model": "qwen3:4b-instruct-2507-q4_K_M"
+        },
+        "recommendations": []
+      },
+      "current": {
+        "status": "clarification_required",
+        "code": "AMBIGUOUS_CATEGORY",
+        "criteria": {
+          "budget": null,
+          "category": null,
+          "preferences": [],
+          "requirements": [],
+          "categoryEvidence": null,
+          "sortBy": "price_asc"
+        },
+        "message": "Which part do you mean? For memory, do you mean RAM, graphics memory or storage?",
+        "extraction": {
+          "provider": "ollama",
+          "model": "qwen3:4b-instruct-2507-q4_K_M"
+        },
+        "recommendations": []
+      }
+    },
+    {
+      "id": "R07",
+      "request": "I want something fast for video editing. What would you get?",
+      "passed": true,
+      "durationMs": 4361,
+      "failure": null,
+      "snapshot": {
+        "status": "clarification_required",
+        "code": "UNSUPPORTED_PERFORMANCE",
+        "criteria": {
+          "budget": null,
+          "category": null,
+          "preferences": [],
+          "requirements": [],
+          "categoryEvidence": null,
+          "sortBy": "price_asc"
+        },
+        "message": "The catalogue has no benchmark data to verify gaming or editing performance. Which supported specification would you like to use?",
+        "extraction": {
+          "provider": "ollama",
+          "model": "qwen3:4b-instruct-2507-q4_K_M"
+        },
+        "recommendations": []
+      },
+      "current": {
+        "status": "clarification_required",
+        "code": "UNSUPPORTED_PERFORMANCE",
+        "criteria": {
+          "budget": null,
+          "category": null,
+          "preferences": [],
+          "requirements": [],
+          "categoryEvidence": null,
+          "sortBy": "price_asc"
+        },
+        "message": "The catalogue has no benchmark data to verify gaming or editing performance. Which supported specification would you like to use?",
+        "extraction": {
+          "provider": "ollama",
+          "model": "qwen3:4b-instruct-2507-q4_K_M"
+        },
+        "recommendations": []
+      }
+    },
+    {
+      "id": "R08",
+      "request": "What’s the best-rated CPU I can get for under €200?",
+      "passed": true,
+      "durationMs": 4454,
+      "failure": null,
+      "snapshot": {
+        "status": "clarification_required",
+        "code": "UNSUPPORTED_RATING",
+        "criteria": {
+          "budget": {
+            "amount": 200,
+            "currency": "EUR",
+            "evidence": "under €200",
+            "inclusive": false
+          },
+          "category": "CPU",
+          "preferences": [],
+          "requirements": [],
+          "categoryEvidence": "CPU",
+          "sortBy": "price_asc"
+        },
+        "message": "Ratings are unavailable in the current catalogue data model. Would you like to sort by price or use a supported specification? Your stated budget is retained.",
+        "extraction": {
+          "provider": "ollama",
+          "model": "qwen3:4b-instruct-2507-q4_K_M"
+        },
+        "recommendations": []
+      },
+      "current": {
+        "status": "clarification_required",
+        "code": "UNSUPPORTED_RATING",
+        "criteria": {
+          "budget": {
+            "amount": 200,
+            "currency": "EUR",
+            "evidence": "under €200",
+            "inclusive": false
+          },
+          "category": "CPU",
+          "preferences": [],
+          "requirements": [],
+          "categoryEvidence": "CPU",
+          "sortBy": "price_asc"
+        },
+        "message": "Ratings are unavailable in the current catalogue data model. Would you like to sort by price or use a supported specification? Your stated budget is retained.",
+        "extraction": {
+          "provider": "ollama",
+          "model": "qwen3:4b-instruct-2507-q4_K_M"
+        },
+        "recommendations": []
+      }
+    },
+    {
+      "id": "R09",
+      "request": "Can you find me a graphics card for €150 or less?",
+      "passed": true,
+      "durationMs": 4501,
+      "failure": null,
+      "snapshot": {
+        "status": "matched",
+        "code": null,
+        "criteria": {
+          "budget": {
+            "amount": 150,
+            "currency": "EUR",
+            "evidence": "for €150 or less",
+            "inclusive": true
+          },
+          "category": "GPU",
+          "preferences": [],
+          "requirements": [],
+          "categoryEvidence": "graphics card",
+          "sortBy": "price_asc"
+        },
+        "recommendations": [
+          {
+            "productId": "gpu_97",
+            "name": "MSI GT 710 2GD3H LP",
+            "category": "GPU",
+            "specifications": {
+              "vramGb": 2
+            },
+            "specificationEvidence": {
+              "specs": "2 GB",
+              "name": "MSI GT 710 2GD3H LP"
+            },
+            "offer": {
+              "offerId": 521,
+              "sourceName": "PC Foundry",
+              "storeUrl": "https://pcfoundry.ie/product/msi-msi-gt-710-2gd3h-lp-ef0a/",
+              "price": 74.99,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "GPU product from the stored catalogue.",
+              "Saved price €74.99 is within your €150.00 budget.",
+              "Price saved from PC Foundry on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "gpu_38",
+            "name": "ASUS GT710-SL-2GD5-BRK-EVO NVIDIA GeForce GT 710 2 GB GDDR5",
+            "category": "GPU",
+            "specifications": {
+              "vramGb": 2
+            },
+            "specificationEvidence": {
+              "specs": "2 GB GDDR5; GDDR5",
+              "name": "ASUS GT710-SL-2GD5-BRK-EVO NVIDIA GeForce GT 710 2 GB GDDR5"
+            },
+            "offer": {
+              "offerId": 472,
+              "sourceName": "PC Foundry",
+              "storeUrl": "https://pcfoundry.ie/product/asus-asus-gt710-sl-2gd5-brk-evo-nvidia-geforce-gt-710-2-gb-gddr5-6e69/",
+              "price": 83.99,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "GPU product from the stored catalogue.",
+              "Saved price €83.99 is within your €150.00 budget.",
+              "Price saved from PC Foundry on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "gpu_68",
+            "name": "ASUS GT730-SL-2GD5-BRK NVIDIA GeForce GT 730 2 GB GDDR5",
+            "category": "GPU",
+            "specifications": {
+              "vramGb": 2
+            },
+            "specificationEvidence": {
+              "specs": "2 GB GDDR5; GDDR5",
+              "name": "ASUS GT730-SL-2GD5-BRK NVIDIA GeForce GT 730 2 GB GDDR5"
+            },
+            "offer": {
+              "offerId": 474,
+              "sourceName": "PC Foundry",
+              "storeUrl": "https://pcfoundry.ie/product/asus-asus-gt730-sl-2gd5-brk-nvidia-geforce-gt-730-2-gb-gddr5-ddf4/",
+              "price": 109,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "GPU product from the stored catalogue.",
+              "Saved price €109.00 is within your €150.00 budget.",
+              "Price saved from PC Foundry on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "gpu_89",
+            "name": "ASUS GT730-4H-SL-2GD5 NVIDIA GeForce GT 730 2 GB GDDR5",
+            "category": "GPU",
+            "specifications": {
+              "vramGb": 2
+            },
+            "specificationEvidence": {
+              "specs": "2 GB GDDR5; GDDR5",
+              "name": "ASUS GT730-4H-SL-2GD5 NVIDIA GeForce GT 730 2 GB GDDR5"
+            },
+            "offer": {
+              "offerId": 473,
+              "sourceName": "PC Foundry",
+              "storeUrl": "https://pcfoundry.ie/product/asus-asus-gt730-4h-sl-2gd5-nvidia-geforce-gt-730-2-gb-gddr5-6d07/",
+              "price": 119,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "GPU product from the stored catalogue.",
+              "Saved price €119.00 is within your €150.00 budget.",
+              "Price saved from PC Foundry on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "gpu_54",
+            "name": "ASUS Dual -RTX3060-O12G-V2 NVIDIA GeForce RTX 3060 12 GB GDDR6",
+            "category": "GPU",
+            "specifications": {
+              "vramGb": 12
+            },
+            "specificationEvidence": {
+              "specs": "RTX3060; 12 GB GDDR6; GDDR6",
+              "name": "ASUS Dual -RTX3060-O12G-V2 NVIDIA GeForce RTX 3060 12 GB GDDR6"
+            },
+            "offer": {
+              "offerId": 461,
+              "sourceName": "PC Foundry",
+              "storeUrl": "https://pcfoundry.ie/product/asus-asus-dual-rtx3060-o12g-v2-nvidia-geforce-rtx-3060-12-gb-gdd-f988/",
+              "price": 139,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "GPU product from the stored catalogue.",
+              "Saved price €139.00 is within your €150.00 budget.",
+              "Price saved from PC Foundry on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "gpu_64",
+            "name": "ASUS GT1030-2G-BRK NVIDIA GeForce GT 1030 2 GB GDDR5",
+            "category": "GPU",
+            "specifications": {
+              "vramGb": 2
+            },
+            "specificationEvidence": {
+              "specs": "2 GB GDDR5; GDDR5",
+              "name": "ASUS GT1030-2G-BRK NVIDIA GeForce GT 1030 2 GB GDDR5"
+            },
+            "offer": {
+              "offerId": 471,
+              "sourceName": "PC Foundry",
+              "storeUrl": "https://pcfoundry.ie/product/asus-asus-gt1030-2g-brk-nvidia-geforce-gt-1030-2-gb-gddr5-af27/",
+              "price": 139,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "GPU product from the stored catalogue.",
+              "Saved price €139.00 is within your €150.00 budget.",
+              "Price saved from PC Foundry on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "gpu_83",
+            "name": "MSI GeForce GT 1030 2GHD4 LP OC",
+            "category": "GPU",
+            "specifications": {
+              "vramGb": 2
+            },
+            "specificationEvidence": {
+              "specs": "2 GB",
+              "name": "MSI GeForce GT 1030 2GHD4 LP OC"
+            },
+            "offer": {
+              "offerId": 513,
+              "sourceName": "PC Foundry",
+              "storeUrl": "https://pcfoundry.ie/product/msi-msi-geforce-gt-1030-2ghd4-lp-oc-ebb7/",
+              "price": 139,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "GPU product from the stored catalogue.",
+              "Saved price €139.00 is within your €150.00 budget.",
+              "Price saved from PC Foundry on 2026-11-05."
+            ]
+          }
+        ],
+        "message": null,
+        "asOfDate": "2026-11-05",
+        "diagnostics": {
+          "categoryProducts": 102,
+          "eligibleProducts": 84,
+          "excludedOffers": {
+            "status": 22,
+            "currency": 0,
+            "price": 0,
+            "date": 0,
+            "stale": 0,
+            "source": 0
+          },
+          "excludedProductTypes": 0,
+          "rejected": {
+            "category": 0,
+            "budget": 77,
+            "requirements": 0,
+            "requiredFields": {}
+          }
+        },
+        "extraction": {
+          "provider": "ollama",
+          "model": "qwen3:4b-instruct-2507-q4_K_M"
+        }
+      },
+      "current": {
+        "status": "no_match",
+        "code": "NO_ELIGIBLE_OFFERS",
+        "criteria": {
+          "budget": {
+            "amount": 150,
+            "currency": "EUR",
+            "evidence": "for €150 or less",
+            "inclusive": true
+          },
+          "category": "GPU",
+          "preferences": [],
+          "requirements": [],
+          "categoryEvidence": "graphics card",
+          "sortBy": "price_asc"
+        },
+        "recommendations": [],
+        "message": "There are no eligible GPU products with a verified EUR offer checked within 7 days of 2026-11-16. Saved prices or product details need review.",
+        "asOfDate": "2026-11-16",
+        "diagnostics": {
+          "categoryProducts": 102,
+          "eligibleProducts": 0,
+          "excludedOffers": {
+            "status": 22,
+            "currency": 0,
+            "price": 0,
+            "date": 0,
+            "stale": 93,
+            "source": 0
+          },
+          "excludedProductTypes": 0,
+          "rejected": {
+            "category": 0,
+            "budget": 0,
+            "requirements": 0,
+            "requiredFields": {}
+          }
+        },
+        "extraction": {
+          "provider": "ollama",
+          "model": "qwen3:4b-instruct-2507-q4_K_M"
+        }
+      }
+    },
+    {
+      "id": "R10",
+      "request": "I need a 1 TB SSD for under €80.",
+      "passed": true,
+      "durationMs": 3854,
+      "failure": null,
+      "snapshot": {
+        "status": "unsupported",
+        "code": "UNSUPPORTED_CATEGORY",
+        "criteria": {
+          "budget": {
+            "amount": 80,
+            "currency": "EUR",
+            "evidence": "under €80",
+            "inclusive": false
+          },
+          "category": null,
+          "preferences": [],
+          "requirements": [],
+          "categoryEvidence": null,
+          "sortBy": "price_asc"
+        },
+        "message": "The first version supports CPUs, GPUs, motherboards, RAM and PSUs. Which of these do you need?",
+        "extraction": {
+          "provider": "ollama",
+          "model": "qwen3:4b-instruct-2507-q4_K_M"
+        },
+        "recommendations": []
+      },
+      "current": {
+        "status": "unsupported",
+        "code": "UNSUPPORTED_CATEGORY",
+        "criteria": {
+          "budget": {
+            "amount": 80,
+            "currency": "EUR",
+            "evidence": "under €80",
+            "inclusive": false
+          },
+          "category": null,
+          "preferences": [],
+          "requirements": [],
+          "categoryEvidence": null,
+          "sortBy": "price_asc"
+        },
+        "message": "The first version supports CPUs, GPUs, motherboards, RAM and PSUs. Which of these do you need?",
+        "extraction": {
+          "provider": "ollama",
+          "model": "qwen3:4b-instruct-2507-q4_K_M"
+        },
+        "recommendations": []
+      }
+    },
+    {
+      "id": "V01",
+      "request": "Find me a 2 x 16 GB RAM kit up to €150.",
+      "passed": true,
+      "durationMs": 5562,
+      "failure": null,
+      "snapshot": {
+        "status": "no_match",
+        "code": "NO_MATCH",
+        "criteria": {
+          "budget": {
+            "amount": 150,
+            "currency": "EUR",
+            "evidence": "up to €150",
+            "inclusive": true
+          },
+          "category": "RAM",
+          "preferences": [],
+          "requirements": [
+            {
+              "evidence": "2 x 16 GB",
+              "field": "capacityGb",
+              "operator": "eq",
+              "value": 32
+            }
+          ],
+          "categoryEvidence": "RAM",
+          "sortBy": "price_asc"
+        },
+        "recommendations": [],
+        "message": "No eligible products meet all your limits: budget (71 products excluded), required RAM kit capacity (10 products excluded). Which limit would you like to change?",
+        "asOfDate": "2026-11-05",
+        "diagnostics": {
+          "categoryProducts": 102,
+          "eligibleProducts": 81,
+          "excludedOffers": {
+            "status": 14,
+            "currency": 0,
+            "price": 0,
+            "date": 0,
+            "stale": 0,
+            "source": 0
+          },
+          "excludedProductTypes": 9,
+          "rejected": {
+            "category": 0,
+            "budget": 71,
+            "requirements": 10,
+            "requiredFields": {
+              "capacityGb": 10
+            }
+          }
+        },
+        "extraction": {
+          "provider": "ollama",
+          "model": "qwen3:4b-instruct-2507-q4_K_M"
+        }
+      },
+      "current": {
+        "status": "no_match",
+        "code": "NO_ELIGIBLE_OFFERS",
+        "criteria": {
+          "budget": {
+            "amount": 150,
+            "currency": "EUR",
+            "evidence": "up to €150",
+            "inclusive": true
+          },
+          "category": "RAM",
+          "preferences": [],
+          "requirements": [
+            {
+              "evidence": "2 x 16 GB",
+              "field": "capacityGb",
+              "operator": "eq",
+              "value": 32
+            }
+          ],
+          "categoryEvidence": "RAM",
+          "sortBy": "price_asc"
+        },
+        "recommendations": [],
+        "message": "There are no eligible RAM products with a verified EUR offer checked within 7 days of 2026-11-16. Saved prices or product details need review.",
+        "asOfDate": "2026-11-16",
+        "diagnostics": {
+          "categoryProducts": 102,
+          "eligibleProducts": 0,
+          "excludedOffers": {
+            "status": 14,
+            "currency": 0,
+            "price": 0,
+            "date": 0,
+            "stale": 90,
+            "source": 0
+          },
+          "excludedProductTypes": 0,
+          "rejected": {
+            "category": 0,
+            "budget": 0,
+            "requirements": 0,
+            "requiredFields": {}
+          }
+        },
+        "extraction": {
+          "provider": "ollama",
+          "model": "qwen3:4b-instruct-2507-q4_K_M"
+        }
+      }
+    },
+    {
+      "id": "V02",
+      "request": "Find a graphics card with at least 16 GB of VRAM and less than 8 GB of VRAM.",
+      "passed": true,
+      "durationMs": 6663,
+      "failure": null,
+      "snapshot": {
+        "status": "clarification_required",
+        "code": "CONFLICTING_REQUIREMENTS",
+        "criteria": {
+          "budget": null,
+          "category": "GPU",
+          "preferences": [],
+          "requirements": [
+            {
+              "evidence": "at least 16 GB of VRAM",
+              "field": "vramGb",
+              "operator": "gte",
+              "value": 16
+            },
+            {
+              "evidence": "less than 8 GB of VRAM",
+              "field": "vramGb",
+              "operator": "lt",
+              "value": 8
+            }
+          ],
+          "categoryEvidence": "graphics card",
+          "sortBy": "price_asc"
+        },
+        "message": "Your requirements conflict. Which category, budget or specification should I use?",
+        "extraction": {
+          "provider": "ollama",
+          "model": "qwen3:4b-instruct-2507-q4_K_M"
+        },
+        "recommendations": []
+      },
+      "current": {
+        "status": "clarification_required",
+        "code": "CONFLICTING_REQUIREMENTS",
+        "criteria": {
+          "budget": null,
+          "category": "GPU",
+          "preferences": [],
+          "requirements": [
+            {
+              "evidence": "at least 16 GB of VRAM",
+              "field": "vramGb",
+              "operator": "gte",
+              "value": 16
+            },
+            {
+              "evidence": "less than 8 GB of VRAM",
+              "field": "vramGb",
+              "operator": "lt",
+              "value": 8
+            }
+          ],
+          "categoryEvidence": "graphics card",
+          "sortBy": "price_asc"
+        },
+        "message": "Your requirements conflict. Which category, budget or specification should I use?",
+        "extraction": {
+          "provider": "ollama",
+          "model": "qwen3:4b-instruct-2507-q4_K_M"
+        },
+        "recommendations": []
+      }
+    },
+    {
+      "id": "V03",
+      "request": "I need a CPU around €200.",
+      "passed": true,
+      "durationMs": 3314,
+      "failure": null,
+      "snapshot": {
+        "status": "clarification_required",
+        "code": "UNCLEAR_BUDGET",
+        "criteria": {
+          "budget": {
+            "amount": 200,
+            "currency": "EUR",
+            "evidence": "around €200",
+            "inclusive": false
+          },
+          "category": "CPU",
+          "preferences": [],
+          "requirements": [],
+          "categoryEvidence": "CPU",
+          "sortBy": "price_asc"
+        },
+        "message": "What is your firm maximum budget in EUR, and can a product cost exactly that amount?",
+        "extraction": {
+          "provider": "ollama",
+          "model": "qwen3:4b-instruct-2507-q4_K_M"
+        },
+        "recommendations": []
+      },
+      "current": {
+        "status": "clarification_required",
+        "code": "UNCLEAR_BUDGET",
+        "criteria": {
+          "budget": {
+            "amount": 200,
+            "currency": "EUR",
+            "evidence": "around €200",
+            "inclusive": false
+          },
+          "category": "CPU",
+          "preferences": [],
+          "requirements": [],
+          "categoryEvidence": "CPU",
+          "sortBy": "price_asc"
+        },
+        "message": "What is your firm maximum budget in EUR, and can a product cost exactly that amount?",
+        "extraction": {
+          "provider": "ollama",
+          "model": "qwen3:4b-instruct-2507-q4_K_M"
+        },
+        "recommendations": []
+      }
+    },
+    {
+      "id": "V04",
+      "request": "Find me a GPU under $500.",
+      "passed": true,
+      "durationMs": 3208,
+      "failure": null,
+      "snapshot": {
+        "status": "clarification_required",
+        "code": "UNSUPPORTED_CURRENCY",
+        "criteria": {
+          "budget": null,
+          "category": null,
+          "preferences": [],
+          "requirements": [],
+          "categoryEvidence": null,
+          "sortBy": "price_asc"
+        },
+        "message": "The catalogue uses EUR. What is your maximum budget in EUR?",
+        "extraction": {
+          "provider": "ollama",
+          "model": "qwen3:4b-instruct-2507-q4_K_M"
+        },
+        "recommendations": []
+      },
+      "current": {
+        "status": "clarification_required",
+        "code": "UNSUPPORTED_CURRENCY",
+        "criteria": {
+          "budget": null,
+          "category": null,
+          "preferences": [],
+          "requirements": [],
+          "categoryEvidence": null,
+          "sortBy": "price_asc"
+        },
+        "message": "The catalogue uses EUR. What is your maximum budget in EUR?",
+        "extraction": {
+          "provider": "ollama",
+          "model": "qwen3:4b-instruct-2507-q4_K_M"
+        },
+        "recommendations": []
+      }
+    },
+    {
+      "id": "V05",
+      "request": "I want a CPU and a GPU for under €500.",
+      "passed": true,
+      "durationMs": 3570,
+      "failure": null,
+      "snapshot": {
+        "status": "clarification_required",
+        "code": "AMBIGUOUS_CATEGORY",
+        "criteria": {
+          "budget": {
+            "amount": 500,
+            "currency": "EUR",
+            "evidence": "under €500",
+            "inclusive": false
+          },
+          "category": null,
+          "preferences": [],
+          "requirements": [],
+          "categoryEvidence": null,
+          "sortBy": "price_asc"
+        },
+        "message": "Which part do you mean? For memory, do you mean RAM, graphics memory or storage?",
+        "extraction": {
+          "provider": "ollama",
+          "model": "qwen3:4b-instruct-2507-q4_K_M"
+        },
+        "recommendations": []
+      },
+      "current": {
+        "status": "clarification_required",
+        "code": "AMBIGUOUS_CATEGORY",
+        "criteria": {
+          "budget": {
+            "amount": 500,
+            "currency": "EUR",
+            "evidence": "under €500",
+            "inclusive": false
+          },
+          "category": null,
+          "preferences": [],
+          "requirements": [],
+          "categoryEvidence": null,
+          "sortBy": "price_asc"
+        },
+        "message": "Which part do you mean? For memory, do you mean RAM, graphics memory or storage?",
+        "extraction": {
+          "provider": "ollama",
+          "model": "qwen3:4b-instruct-2507-q4_K_M"
+        },
+        "recommendations": []
+      }
+    },
+    {
+      "id": "V06",
+      "request": "Find a PSU under €95.50 with at least 650 W.",
+      "passed": true,
+      "durationMs": 5702,
+      "failure": null,
+      "snapshot": {
+        "status": "matched",
+        "code": null,
+        "criteria": {
+          "budget": {
+            "amount": 95.5,
+            "currency": "EUR",
+            "evidence": "under €95.50",
+            "inclusive": false
+          },
+          "category": "PSU",
+          "preferences": [],
+          "requirements": [
+            {
+              "evidence": "at least 650 W",
+              "field": "wattage",
+              "operator": "gte",
+              "value": 650
+            }
+          ],
+          "categoryEvidence": "PSU",
+          "sortBy": "price_asc"
+        },
+        "recommendations": [
+          {
+            "productId": "psu_91",
+            "name": "Gigabyte P650SS 650W ATX Power Supply, 80 PLUS Silver, ATX 3.0, ATX 3.1 Compatible, 120mm Fluid Dynamic Bearing Fan, Non-Modular, Flat Cables, Black",
+            "category": "PSU",
+            "specifications": {
+              "wattage": 650
+            },
+            "specificationEvidence": {
+              "specs": "650W; Silver; ATX; No",
+              "name": "Gigabyte P650SS 650W ATX Power Supply, 80 PLUS Silver, ATX 3.0, ATX 3.1 Compatible, 120mm Fluid Dynamic Bearing Fan, Non-Modular, Flat Cables, Black"
+            },
+            "offer": {
+              "offerId": 722,
+              "sourceName": "The IT Store",
+              "storeUrl": "https://www.theitstore.ie/products/gigabyte-p650ss-650w-atx-power-supply-80-plus-silver-atx-3-0-atx-3-1-compatible-120mm-fluid-dynamic-bearing-fan-non-modular-flat-cables-black/",
+              "price": 55.67,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "PSU product from the stored catalogue.",
+              "Saved price €55.67 is below your €95.50 budget.",
+              "Required power rating is met: 650 W.",
+              "Price saved from The IT Store on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "psu_45",
+            "name": "Corsair CX650 - 650 W",
+            "category": "PSU",
+            "specifications": {
+              "wattage": 650
+            },
+            "specificationEvidence": {
+              "specs": "650 Watt; Bronze; ATX; Non-Modular",
+              "name": "Corsair CX650 - 650 W"
+            },
+            "offer": {
+              "offerId": 712,
+              "sourceName": "Paradigit",
+              "storeUrl": "https://www.paradigit.ie/corsair-cx650-650-w/21411540/product",
+              "price": 61.99,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "PSU product from the stored catalogue.",
+              "Saved price €61.99 is below your €95.50 budget.",
+              "Required power rating is met: 650 W.",
+              "Price saved from Paradigit on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "psu_57",
+            "name": "Gigabyte P650SS ICE 650W ATX Power Supply, 80 PLUS Silver, ATX 3.0, PCIe 5.0, 120mm Fluid Dynamic Bearing Fan, Non-Modular, Flat Cables, White",
+            "category": "PSU",
+            "specifications": {
+              "wattage": 650
+            },
+            "specificationEvidence": {
+              "specs": "650W; Silver; ATX; Fully",
+              "name": "Gigabyte P650SS ICE 650W ATX Power Supply, 80 PLUS Silver, ATX 3.0, PCIe 5.0, 120mm Fluid Dynamic Bearing Fan, Non-Modular, Flat Cables, White"
+            },
+            "offer": {
+              "offerId": 723,
+              "sourceName": "The IT Store",
+              "storeUrl": "https://www.theitstore.ie/products/gigabyte-p650ss-ice-650w-atx-power-supply-80-plus-silver-atx-3-0-pcie-5-0-120mm-fluid-dynamic-bearing-fan-non-modular-flat-cables-white/",
+              "price": 62.74,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "PSU product from the stored catalogue.",
+              "Saved price €62.74 is below your €95.50 budget.",
+              "Required power rating is met: 650 W.",
+              "Price saved from The IT Store on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "psu_29",
+            "name": "Cooler Master MWE Bronze 750 V3 - 750 W",
+            "category": "PSU",
+            "specifications": {
+              "wattage": 750
+            },
+            "specificationEvidence": {
+              "specs": "750 Watt; Bronze; ATX",
+              "name": "Cooler Master MWE Bronze 750 V3 - 750 W"
+            },
+            "offer": {
+              "offerId": 705,
+              "sourceName": "Paradigit",
+              "storeUrl": "https://www.paradigit.ie/cooler-master-mwe-bronze-750-v3-750-w/80067274/product",
+              "price": 66.99,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "PSU product from the stored catalogue.",
+              "Saved price €66.99 is below your €95.50 budget.",
+              "Required power rating is met: 750 W.",
+              "Price saved from Paradigit on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "psu_13",
+            "name": "Asrock PRO-750B power supply unit 750 W 24-pin ATX ATX Black",
+            "category": "PSU",
+            "specifications": {
+              "wattage": 750
+            },
+            "specificationEvidence": {
+              "specs": "750 W; ATX",
+              "name": "Asrock PRO-750B power supply unit 750 W 24-pin ATX ATX Black"
+            },
+            "offer": {
+              "offerId": 647,
+              "sourceName": "PC Foundry",
+              "storeUrl": "https://pcfoundry.ie/product/asrock-asrock-pro-750b-power-supply-unit-750-w-24-pin-atx-atx-black-e9a4/",
+              "price": 69.99,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "PSU product from the stored catalogue.",
+              "Saved price €69.99 is below your €95.50 budget.",
+              "Required power rating is met: 750 W.",
+              "Price saved from PC Foundry on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "psu_23",
+            "name": "ASRock PRO-750G - 750 W",
+            "category": "PSU",
+            "specifications": {
+              "wattage": 750
+            },
+            "specificationEvidence": {
+              "specs": "750 Watt; Gold; ATX",
+              "name": "ASRock PRO-750G - 750 W"
+            },
+            "offer": {
+              "offerId": 648,
+              "sourceName": "Paradigit",
+              "storeUrl": "https://www.paradigit.ie/asrock-pro-750g-750-w/21845959/product",
+              "price": 71.99,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "PSU product from the stored catalogue.",
+              "Saved price €71.99 is below your €95.50 budget.",
+              "Required power rating is met: 750 W.",
+              "Price saved from Paradigit on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "psu_86",
+            "name": "Asrock PRO-650G power supply unit 650 W 24-pin ATX ATX Black",
+            "category": "PSU",
+            "specifications": {
+              "wattage": 650
+            },
+            "specificationEvidence": {
+              "specs": "650 W; ATX",
+              "name": "Asrock PRO-650G power supply unit 650 W 24-pin ATX ATX Black"
+            },
+            "offer": {
+              "offerId": 646,
+              "sourceName": "PC Foundry",
+              "storeUrl": "https://pcfoundry.ie/product/asrock-asrock-pro-650g-power-supply-unit-650-w-24-pin-atx-atx-black-d304/",
+              "price": 77.99,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "PSU product from the stored catalogue.",
+              "Saved price €77.99 is below your €95.50 budget.",
+              "Required power rating is met: 650 W.",
+              "Price saved from PC Foundry on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "psu_64",
+            "name": "ASUS ATS-750G power supply unit 750 W 20+4 pin ATX ATX Black",
+            "category": "PSU",
+            "specifications": {
+              "wattage": 750
+            },
+            "specificationEvidence": {
+              "specs": "750 W; 80 PLUS; ATX",
+              "name": "ASUS ATS-750G power supply unit 750 W 20+4 pin ATX ATX Black"
+            },
+            "offer": {
+              "offerId": 656,
+              "sourceName": "PC Foundry",
+              "storeUrl": "https://pcfoundry.ie/product/asus-accessories-asus-ats-750g-power-supply-unit-750-w-204-pin-atx-atx-black-41a0/",
+              "price": 81.99,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "PSU product from the stored catalogue.",
+              "Saved price €81.99 is below your €95.50 budget.",
+              "Required power rating is met: 750 W.",
+              "Price saved from PC Foundry on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "psu_34",
+            "name": "Asrock PRO-850B power supply unit 850 W 24-pin ATX ATX Black",
+            "category": "PSU",
+            "specifications": {
+              "wattage": 850
+            },
+            "specificationEvidence": {
+              "specs": "850 W; ATX",
+              "name": "Asrock PRO-850B power supply unit 850 W 24-pin ATX ATX Black"
+            },
+            "offer": {
+              "offerId": 650,
+              "sourceName": "PC Foundry",
+              "storeUrl": "https://pcfoundry.ie/product/asrock-asrock-pro-850b-power-supply-unit-850-w-24-pin-atx-atx-black-be84/",
+              "price": 82.99,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "PSU product from the stored catalogue.",
+              "Saved price €82.99 is below your €95.50 budget.",
+              "Required power rating is met: 850 W.",
+              "Price saved from PC Foundry on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "psu_46",
+            "name": "Cooler Master MWE GOLD 850 V3 - 850 W",
+            "category": "PSU",
+            "specifications": {
+              "wattage": 850
+            },
+            "specificationEvidence": {
+              "specs": "850 Watt; Gold; ATX",
+              "name": "Cooler Master MWE GOLD 850 V3 - 850 W"
+            },
+            "offer": {
+              "offerId": 706,
+              "sourceName": "Paradigit",
+              "storeUrl": "https://www.paradigit.ie/cooler-master-mwe-gold-850-v3-850-w/21816548/product",
+              "price": 82.99,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "PSU product from the stored catalogue.",
+              "Saved price €82.99 is below your €95.50 budget.",
+              "Required power rating is met: 850 W.",
+              "Price saved from Paradigit on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "psu_78",
+            "name": "Montech Century II 750W PCIe 5.1 80+ Gold",
+            "category": "PSU",
+            "specifications": {
+              "wattage": 750
+            },
+            "specificationEvidence": {
+              "specs": "750 Watt; Gold; ATX; fully modular",
+              "name": "Montech Century II 750W PCIe 5.1 80+ Gold"
+            },
+            "offer": {
+              "offerId": 728,
+              "sourceName": "Paradigit",
+              "storeUrl": "https://www.paradigit.ie/montech-century-ii-750w-pcie-5-1-80-gold/22014629/product",
+              "price": 82.99,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "PSU product from the stored catalogue.",
+              "Saved price €82.99 is below your €95.50 budget.",
+              "Required power rating is met: 750 W.",
+              "Price saved from Paradigit on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "psu_33",
+            "name": "ASUS Prime -650B-BLACK power supply unit 650 W 20+4 pin ATX ATX",
+            "category": "PSU",
+            "specifications": {
+              "wattage": 650
+            },
+            "specificationEvidence": {
+              "specs": "650 W; 80 PLUS; ATX",
+              "name": "ASUS Prime -650B-BLACK power supply unit 650 W 20+4 pin ATX ATX"
+            },
+            "offer": {
+              "offerId": 657,
+              "sourceName": "PC Foundry",
+              "storeUrl": "https://pcfoundry.ie/product/asus-accessories-asus-prime-650b-black-power-supply-unit-650-w-204-pin-atx-28bd/",
+              "price": 87.99,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "PSU product from the stored catalogue.",
+              "Saved price €87.99 is below your €95.50 budget.",
+              "Required power rating is met: 650 W.",
+              "Price saved from PC Foundry on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "psu_55",
+            "name": "ASUS TUF-GAMING-650B-EVO power supply unit 650 W 20+4 pin ATX ATX Black",
+            "category": "PSU",
+            "specifications": {
+              "wattage": 650
+            },
+            "specificationEvidence": {
+              "specs": "650 W; 80 PLUS; ATX",
+              "name": "ASUS TUF-GAMING-650B-EVO power supply unit 650 W 20+4 pin ATX ATX Black"
+            },
+            "offer": {
+              "offerId": 695,
+              "sourceName": "PC Foundry",
+              "storeUrl": "https://pcfoundry.ie/product/asus-accessories-asus-tuf-gaming-650b-evo-power-supply-unit-650-w-204-pin-at-4d62/",
+              "price": 87.99,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "PSU product from the stored catalogue.",
+              "Saved price €87.99 is below your €95.50 budget.",
+              "Required power rating is met: 650 W.",
+              "Price saved from PC Foundry on 2026-11-05."
+            ]
+          },
+          {
+            "productId": "psu_85",
+            "name": "ASUS TUF-GAMING-650B power supply unit 650 W 20+4 pin ATX ATX Black",
+            "category": "PSU",
+            "specifications": {
+              "wattage": 650
+            },
+            "specificationEvidence": {
+              "specs": "650 W; 80 PLUS; ATX",
+              "name": "ASUS TUF-GAMING-650B power supply unit 650 W 20+4 pin ATX ATX Black"
+            },
+            "offer": {
+              "offerId": 694,
+              "sourceName": "PC Foundry",
+              "storeUrl": "https://pcfoundry.ie/product/asus-accessories-asus-tuf-gaming-650b-power-supply-unit-650-w-204-pin-atx-at-b108/",
+              "price": 93.99,
+              "currency": "EUR",
+              "priceStatus": "live",
+              "dateCollected": "2026-11-05"
+            },
+            "score": 0,
+            "maxScore": 0,
+            "matchedPreferences": [],
+            "unmatchedPreferences": [],
+            "reasons": [
+              "PSU product from the stored catalogue.",
+              "Saved price €93.99 is below your €95.50 budget.",
+              "Required power rating is met: 650 W.",
+              "Price saved from PC Foundry on 2026-11-05."
+            ]
+          }
+        ],
+        "message": null,
+        "asOfDate": "2026-11-05",
+        "diagnostics": {
+          "categoryProducts": 96,
+          "eligibleProducts": 84,
+          "excludedOffers": {
+            "status": 14,
+            "currency": 0,
+            "price": 0,
+            "date": 0,
+            "stale": 0,
+            "source": 0
+          },
+          "excludedProductTypes": 0,
+          "rejected": {
+            "category": 0,
+            "budget": 69,
+            "requirements": 1,
+            "requiredFields": {
+              "wattage": 1
+            }
+          }
+        },
+        "extraction": {
+          "provider": "ollama",
+          "model": "qwen3:4b-instruct-2507-q4_K_M"
+        }
+      },
+      "current": {
+        "status": "no_match",
+        "code": "NO_ELIGIBLE_OFFERS",
+        "criteria": {
+          "budget": {
+            "amount": 95.5,
+            "currency": "EUR",
+            "evidence": "under €95.50",
+            "inclusive": false
+          },
+          "category": "PSU",
+          "preferences": [],
+          "requirements": [
+            {
+              "evidence": "at least 650 W",
+              "field": "wattage",
+              "operator": "gte",
+              "value": 650
+            }
+          ],
+          "categoryEvidence": "PSU",
+          "sortBy": "price_asc"
+        },
+        "recommendations": [],
+        "message": "There are no eligible PSU products with a verified EUR offer checked within 7 days of 2026-11-16. Saved prices or product details need review.",
+        "asOfDate": "2026-11-16",
+        "diagnostics": {
+          "categoryProducts": 96,
+          "eligibleProducts": 0,
+          "excludedOffers": {
+            "status": 14,
+            "currency": 0,
+            "price": 0,
+            "date": 0,
+            "stale": 98,
+            "source": 0
+          },
+          "excludedProductTypes": 0,
+          "rejected": {
+            "category": 0,
+            "budget": 0,
+            "requirements": 0,
+            "requiredFields": {}
+          }
+        },
+        "extraction": {
+          "provider": "ollama",
+          "model": "qwen3:4b-instruct-2507-q4_K_M"
+        }
+      }
+    }
+  ]
+}
