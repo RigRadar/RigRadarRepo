@@ -4,6 +4,8 @@ import openpyxl
 import os
 from datetime import date
 
+from parse_specs import extract_specs
+
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_FILE = os.path.join(BASE_DIR, "rigradar.db")
 EXCEL_FILE = os.path.join(BASE_DIR, "pc_parts_multistore_cork.xlsx")
@@ -98,11 +100,29 @@ def run_import(today=None):
         validate="m:1",
     )
 
+    # DAT-04: a product is listed by several stores and each may fill in different
+    # details. Keep the first non-empty specs and image text found for each product,
+    # so one store's empty cell does not hide another store's value.
+    best_specs = {}
+    best_image = {}
+    for _, listing in df.iterrows():
+        listing_id = as_text(listing["Product ID"])
+        if not listing_id:
+            continue
+        listing_id = listing_id.strip()
+        specs_text = as_text(listing["Specs / Attributes"])
+        image_text = as_text(listing["Image URL"])
+        if specs_text and specs_text.strip() and listing_id not in best_specs:
+            best_specs[listing_id] = specs_text
+        if image_text and image_text.strip() and listing_id not in best_image:
+            best_image[listing_id] = image_text
+
     # DAT-02: how often each store link appears, to spot DUPLICATE_LINK
     link_counts = df["link_url"].value_counts()
     # DAT-02: the product details that were actually stored (the first row seen
     # for each product ID wins, because of INSERT OR IGNORE)
     stored_details = {}
+    specs_done = set()
     review_count = 0
 
     def flag(row, row_num, code, detail, offer_id=None):
@@ -171,7 +191,11 @@ def run_import(today=None):
         date_collected = None if pd.isna(date_checked) else date_checked.strftime("%Y-%m-%d")
         stored_price = None if price_status == "missing" else price
 
-        # DAT-02: compare with the details already stored for this product ID
+        # DAT-02: compare with the details already stored for this product ID.
+        # An empty specs or image cell is missing data, not a conflict, so only
+        # two different non-empty values count as CONFLICTING_DETAILS.
+        stored_specs = best_specs.get(product_id, "")
+        stored_image = best_image.get(product_id, "")
         new_details = (
             name,
             as_text(row["Specs / Attributes"]) or "",
@@ -179,9 +203,13 @@ def run_import(today=None):
         )
         differences = []
         if product_id in stored_details:
-            for label, old, new in zip(("name", "specs", "image"), stored_details[product_id], new_details):
-                if old != new:
-                    differences.append(label)
+            first_name, _, _ = stored_details[product_id]
+            if first_name != new_details[0]:
+                differences.append("name")
+            if new_details[1] and new_details[1] != stored_specs:
+                differences.append("specs")
+            if new_details[2] and new_details[2] != stored_image:
+                differences.append("image")
         else:
             stored_details[product_id] = new_details
 
@@ -195,15 +223,35 @@ def run_import(today=None):
             category,
             name,
             str(row["Architecture"]) if pd.notna(row["Architecture"]) else "Universal",
-            str(row["Specs / Attributes"]) if pd.notna(row["Specs / Attributes"]) else "",
-            str(row["Image URL"]) if pd.notna(row["Image URL"]) else ""
+            stored_specs,
+            stored_image
         ))
+
+        # DAT-04: split the specs text into searchable fields (once per product)
+        if product_id not in specs_done:
+            specs_done.add(product_id)
+            architecture = as_text(row["Architecture"])
+            for field, text_value, number_value, unit in extract_specs(
+                    category, name, stored_specs, architecture):
+                cursor.execute("""
+                    INSERT INTO product_specs (product_id, spec_name, value_text, value_number, unit)
+                    VALUES (?, ?, ?, ?, ?)
+                """, (product_id, field, text_value, number_value, unit))
+
+        # A rating outside 1 to 5 is treated as missing (DAT-04)
+        try:
+            rating = float(row["Avg Rating (1-5)"]) if pd.notna(row["Avg Rating (1-5)"]) else None
+        except (ValueError, KeyError):
+            rating = None
+        if rating is not None and not 1 <= rating <= 5:
+            rating = None
 
         # Insert price offer with full provenance (DAT-03)
         cursor.execute("""
             INSERT INTO price_offers (
-                product_id, source_name, store_link, price, currency, price_status, date_collected
-            ) VALUES (?, ?, ?, ?, ?, ?, ?)
+                product_id, source_name, store_link, price, currency, price_status,
+                date_collected, avg_rating
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
         """, (
             product_id,
             store_name,
@@ -211,7 +259,8 @@ def run_import(today=None):
             stored_price,
             "EUR",
             price_status,
-            date_collected
+            date_collected,
+            rating
         ))
 
         offer_id = cursor.lastrowid
@@ -227,8 +276,8 @@ def run_import(today=None):
                  "Different " + ", ".join(differences) +
                  " than the stored details for " + product_id + " (original values kept here)",
                  offer_id)
-        if not as_text(row["Image URL"]):
-            flag(row, row_num, "MISSING_IMAGE", "Image URL is empty", offer_id)
+        if product_id not in best_image:
+            flag(row, row_num, "MISSING_IMAGE", "No store has an image URL for this product", offer_id)
         if link_counts[store_link] > 1:
             flag(row, row_num, "DUPLICATE_LINK",
                  f"Store link is used on {link_counts[store_link]} rows", offer_id)
@@ -245,6 +294,9 @@ def run_import(today=None):
     cursor.execute("SELECT COUNT(*) FROM price_offers;")
     total_offers = cursor.fetchone()[0]
 
+    cursor.execute("SELECT COUNT(DISTINCT product_id) FROM product_specs;")
+    products_with_specs = cursor.fetchone()[0]
+
     cursor.execute("SELECT p.category, COUNT(*) FROM products p JOIN price_offers po ON p.product_id = po.product_id GROUP BY p.category;")
     category_breakdown = cursor.fetchall()
 
@@ -260,6 +312,7 @@ def run_import(today=None):
     print(f"Review records saved : {review_count}  (see table review_records)")
     print(f"Unique Products DB   : {total_products}")
     print(f"Total Price Offers   : {total_offers}")
+    print(f"Products with specs  : {products_with_specs} (see table product_specs)")
     print(f"\nPrice status (old = checked more than {STALE_AFTER_DAYS} days before {today}):")
     for status, count in status_counts.items():
         print(f" - {status}: {count}")
