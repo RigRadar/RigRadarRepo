@@ -1,5 +1,6 @@
 const Ajv = require('ajv');
 const schema = require('./criteria.schema.json');
+const { CATEGORY_WORDS, normalizeText, readBudgets, readRequestConstraints } = require('./request-constraints');
 
 const validateSchema = new Ajv({ allErrors: true, multipleOfPrecision: 2 }).compile(schema);
 
@@ -9,14 +10,6 @@ const CATEGORY_FIELDS = {
   Motherboard: ['socket'],
   RAM: ['capacityGb'],
   PSU: ['wattage'],
-};
-
-const CATEGORY_WORDS = {
-  CPU: /\b(cpus?|processors?)\b/i,
-  GPU: /\b(gpus?|graphics[ -]?cards?|video[ -]?cards?)\b/i,
-  Motherboard: /\b(motherboards?|mainboards?|mobos?|boards?)\b/i,
-  RAM: /\b(ram|memory kits?|dimms?|ddr[345])\b/i,
-  PSU: /\b(psus?|power suppl(?:y|ies))\b/i,
 };
 
 const MESSAGES = {
@@ -31,18 +24,10 @@ const MESSAGES = {
   unsupported_currency: 'The catalogue uses EUR. What is your maximum budget in EUR?',
 };
 
-function normalizeText(value) {
-  return value.normalize('NFKC').replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim().toLowerCase();
-}
-
 function isQuotedFromRequest(evidence, request) {
   return typeof evidence === 'string'
     && normalizeText(evidence).length > 0
     && normalizeText(request).includes(normalizeText(evidence));
-}
-
-function numbersIn(text) {
-  return Array.from(text.matchAll(/[+-]?\d[\d,]*(?:\.\d+)?/g), (match) => Number(match[0].replace(/,/g, '')));
 }
 
 function isGroundedCondition(condition, request) {
@@ -64,6 +49,10 @@ function isGroundedCondition(condition, request) {
   const specification = new RegExp(`([+-]?\\d+)\\s*${unit}\\b`, 'gi');
   const values = Array.from(condition.evidence.matchAll(specification), (match) => Number(match[1]));
   return values.includes(condition.value);
+}
+
+function sameCondition(left, right) {
+  return left.field === right.field && left.value === right.value && left.operator === right.operator;
 }
 
 function hasConflictingConditions(conditions) {
@@ -126,6 +115,7 @@ function validateCriteria(candidate, request) {
     reason = 'unsupported_currency';
   }
   const conditions = [...criteria.requirements, ...criteria.preferences];
+  const requestConstraints = readRequestConstraints(request, criteria.category);
   const categoryEvidence = CATEGORY_WORDS[criteria.category]?.exec(request)?.[0] ?? null;
   if (criteria.category === null) {
     if (reason === 'none' || conditions.length > 0) {
@@ -140,27 +130,45 @@ function validateCriteria(candidate, request) {
     return invalidModelOutput();
   }
 
-  if (criteria.requirements.some((condition) => /\b(prefer|preferably|ideally|if possible)\b/i.test(condition.evidence))) {
-    return invalidModelOutput();
-  }
-
-  if (criteria.budget !== null) {
-    const { amount, evidence, inclusive } = criteria.budget;
-    const under = /\b(under|below|less than)\b/i.test(evidence) && !/\bno less than\b/i.test(evidence);
-    const upTo = /\b(up to|at most|no more than|maximum|max|or less|or below|not more than)\b/i.test(evidence);
-    if (!Number.isSafeInteger(Math.round(amount * 100))
-      || !isQuotedFromRequest(evidence, request) || !numbersIn(evidence).includes(amount)
-      || /[$£]|\b(usd|gbp|dollars?|pounds?)\b/i.test(evidence)
-      || (under && inclusive) || (upTo && !inclusive)) {
+  for (const kind of ['requirements', 'preferences']) {
+    const expectedConditions = requestConstraints.conditions.filter((value) => value.kind === kind);
+    if (criteria[kind].some((condition) => !expectedConditions.some((expected) => sameCondition(condition, expected)))) {
       return invalidModelOutput();
     }
   }
 
-  if (criteria.budget !== null && /\b(around|about|roughly|approximately)\b/i.test(criteria.budget.evidence)) {
+  if (criteria.budget !== null) {
+    const { amount, evidence, inclusive } = criteria.budget;
+    if (!Number.isSafeInteger(Math.round(amount * 100))
+      || !isQuotedFromRequest(evidence, request)
+      || !readBudgets(normalizeText(evidence)).some((value) => value.amount === amount && value.currency === 'EUR')
+      || !requestConstraints.budgets.some((value) => value.amount === amount && value.currency === 'EUR'
+        && (value.approximate || value.inclusive === inclusive))) {
+      return invalidModelOutput();
+    }
+  }
+
+  if (requestConstraints.budgets.some((value) => value.currency !== 'EUR')) {
+    criteria.budget = null;
+    reason = 'unsupported_currency';
+  } else if (requestConstraints.budgets.some((value) => value.approximate || !value.upperLimit)) {
     reason = 'unclear_budget';
   }
   if (hasConflictingConditions(criteria.requirements) || hasConflictingConditions(criteria.preferences)) {
     reason = 'conflicting_requirements';
+  }
+
+  if (reason === 'none') {
+    if (requestConstraints.categories.length !== 1 || requestConstraints.categories[0] !== criteria.category) {
+      return invalidModelOutput();
+    }
+    if (requestConstraints.unsupported) {
+      reason = 'unsupported_specification';
+    } else if ((requestConstraints.budgets.length > 0 && criteria.budget === null)
+      || requestConstraints.budgets.some((value) => value.amount !== criteria.budget?.amount || value.inclusive !== criteria.budget?.inclusive)
+      || requestConstraints.conditions.some((expected) => !criteria[expected.kind].some((condition) => sameCondition(condition, expected)))) {
+      return invalidModelOutput();
+    }
   }
 
   let status = 'clarification_required';
