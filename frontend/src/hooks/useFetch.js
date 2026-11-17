@@ -1,18 +1,15 @@
 import { useState, useEffect } from "react";
 
+const EMPTY = { key: null, data: null, error: null, errorCode: null };
+
 export default function useFetch(url) {
-  const [data, setData] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-  const [errorCode, setErrorCode] = useState(null);
   const [attempt, setAttempt] = useState(0);
+  const [result, setResult] = useState(EMPTY);
+
+  const key = `${attempt}:${url}`;
 
   useEffect(() => {
     const controller = new AbortController();
-    setLoading(true);
-    setError(null);
-    setErrorCode(null);
-    setData(null);
 
     fetch(url, { signal: controller.signal })
       .then(async (res) => {
@@ -24,19 +21,25 @@ export default function useFetch(url) {
         }
         return body;
       })
-      .then(setData)
+      .then((body) => setResult({ key, data: body, error: null, errorCode: null }))
       .catch((err) => {
         if (err.name !== "AbortError") {
-          setError(err.message);
-          setErrorCode(err.code ?? null);
+          setResult({ key, data: null, error: err.message, errorCode: err.code ?? null });
         }
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) setLoading(false);
       });
 
     return () => controller.abort();
-  }, [url, attempt]);
+  }, [url, key]);
 
-  return { data, loading, error, errorCode, retry: () => setAttempt((a) => a + 1) };
+
+  const loading = result.key !== key;
+  const current = loading ? EMPTY : result;
+
+  return {
+    data: current.data,
+    loading,
+    error: current.error,
+    errorCode: current.errorCode,
+    retry: () => setAttempt((a) => a + 1),
+  };
 }
