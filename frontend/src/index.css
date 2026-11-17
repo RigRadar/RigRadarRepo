@@ -317,4 +317,8 @@
   
   .product-card-img.is-placeholder { object-fit: contain; padding: 1rem; opacity: 0.85; }
 
+  .detail-img { aspect-ratio: auto; min-width: 0; width: 100%; }
+  .detail-layout > * { min-width: 0; }
+  .table-wrap { position: relative; }
+
 }
