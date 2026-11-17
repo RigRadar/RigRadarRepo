@@ -111,8 +111,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Lint (reported, not blocking yet)
-        continue-on-error: true
+      - name: Lint
         run: npm run lint
 
       - name: Build
