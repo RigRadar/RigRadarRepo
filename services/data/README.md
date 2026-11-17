@@ -33,6 +33,8 @@ This module handles the data ingestion pipeline and price provenance tracking fo
 
 * `test_search.py` - Tests the spec parser, the search filters, the views and the indexes (DAT-04).
 
+* `test_import_safety.py` - Tests that a failed import keeps the existing database and that rejected rows do not supply specs or images to accepted products.
+
 * `test_review_records.py` - Runs the real import on a small test spreadsheet and checks the review tables and queries (DAT-02).
 
 * `.gitignore` - Ignores transient local build artifacts (such as `rigradar.db` and Python caches).
@@ -65,7 +67,7 @@ pip install pandas openpyxl
 
 ## Running the import
 
-Run from `services/data`. The import deletes and rebuilds `rigradar.db` from `schema.sql` and the spreadsheet every time.
+Run from `services/data`. The import rebuilds `rigradar.db` from `schema.sql` and the spreadsheet every time. It reads and checks the spreadsheet first, builds the new database in a separate file (`rigradar.db.building`), and replaces `rigradar.db` only when the whole import has succeeded.
 
 ```bash
 cd services/data
@@ -73,6 +75,8 @@ python import_catalogue.py
 ```
 
 The summary shows how many rows were imported, rejected and flagged (`Review records saved`).
+
+If the import fails (for example the spreadsheet is missing, a sheet or column is missing, or no row can be imported), it prints `[!] Import failed: ...`, exits with status 1, and leaves the existing `rigradar.db` unchanged. On Windows the import also fails safely if another program (such as the API server) has `rigradar.db` open: close it and run the import again.
 
 ---
 
@@ -212,7 +216,7 @@ ORDER BY c.price;
 
 * **Spec fields:** a field that cannot be read from the text has no row, which means unknown. Nothing is guessed. A filter on that field leaves the product out. CPU clock speed (GHz) is not stored because the source values are unreliable.
 * **Price:** empty when the price is missing (`price_status` is `missing`). The views never hide a status: `price_status` says how far a price can be trusted. `cheapest_live_price` only counts `live` prices, while `cheapest_price` counts any price.
-* **Image:** if a product has no image at one store, the image from another store is used. A product with no image at any store has an empty `image_url` in the views, `has_image = 0` in `v_product_summary`, and a `MISSING_IMAGE` review record.
+* **Image:** if a product has no image at one store, the image from another accepted store row is used. Rejected rows never supply specs or images. A product with no image at any store has an empty `image_url` in the views, `has_image = 0` in `v_product_summary`, and a `MISSING_IMAGE` review record.
 * **Rating:** empty when unknown or outside 1 to 5.
 * **Architecture:** `Universal` when the spreadsheet cell is empty.
 * **Units:** prices in EUR, sizes in mm (cm is converted), capacity in GB (TB is converted), wattage in W.
