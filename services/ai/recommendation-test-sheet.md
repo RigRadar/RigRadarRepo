@@ -14,10 +14,12 @@ Use the [expected outcomes](recommendation-expected-outcomes.md) for the full ru
 | R06 | “I need more memory for my PC. What should I buy?” | It asks whether they mean RAM, graphics memory or storage before suggesting a part. | Pending | |
 | R07 | “I want something fast for video editing. What would you get?” | It asks what part they want to upgrade or what spec they’re looking for before suggesting a part. | Pending | |
 | R08 | “What’s the best-rated CPU I can get for under €200?” | It explains that ratings are unavailable and offers price or a supported spec as an alternative. The €200 limit still applies. | Pending | |
-| R09 | “Can you find me a graphics card for €150 or less?” | It says there’s no match within the budget when run against the checked catalogue. The cheapest GPU listed there is €209. | Pending | |
+| R09 | “Can you find me a graphics card for €150 or less?” | Every returned GPU has an eligible saved price at or below €150, cheapest first. If no offer is eligible, it explains the no-match while retaining the €150 ceiling. | Pending | |
 | R10 | “I need a 1 TB SSD for under €80.” | It explains that SSDs are outside the first version’s supported categories. | Pending | |
 
 For any recommended part, check that the product and price are from the catalogue. Check that the offer includes its source and the saved date where available. Old, research-only and missing prices are excluded from budget checks and price sorting.
+
+The AI-03 module has a separate [recorded evaluation](recommendation-evaluation-results.json) with the model, catalogue hash, evaluation date and actual ranked results. The table above remains available for the full application check when its recommendation endpoint and screen are connected.
 
 ## Two extra checks using made-up offers
 

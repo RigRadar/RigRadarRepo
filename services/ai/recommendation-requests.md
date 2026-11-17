@@ -14,7 +14,7 @@ I’ve picked a mix of things people might actually type. The first few cover th
 | R06 | “I need more memory for my PC. What should I buy?” | Unclear what kind of memory they mean |
 | R07 | “I want something fast for video editing. What would you get?” | Unclear which part or spec matters |
 | R08 | “What’s the best-rated CPU I can get for under €200?” | Ratings request |
-| R09 | “Can you find me a graphics card for €150 or less?” | No match with the current catalogue |
+| R09 | “Can you find me a graphics card for €150 or less?” | Inclusive budget and catalogue-dependent matches or no-match |
 | R10 | “I need a 1 TB SSD for under €80.” | A part we don’t cover |
 
-I checked R09 against the current spreadsheet. The cheapest graphics card listed is €209.
+The original R09 expectation used a spreadsheet where the cheapest GPU was €209. The expanded catalogue has lower saved offers, and eligibility also depends on their status and check date. Use the current catalogue to determine the result and a controlled test dataset for a guaranteed no-match case.
