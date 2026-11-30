@@ -4,9 +4,10 @@ const Database = require('better-sqlite3');
 // Builds a test database with the same two tables as services/data/schema.sql.
 // products: [{ productId, category, name, architecture, specs, imageUrl }]
 // offers:   [{ productId, storeName, storeUrl, price, priceStatus, dateCollected }]
+// specs:    [{ productId, specName, valueText, valueNumber }]
 // Offers get offer_id 1, 2, 3... in the order given.
 //=============================================================================
-function createTestDb(filePath, { products = [], offers = [] } = {}) {
+function createTestDb(filePath, { products = [], offers = [], specs = [] } = {}) {
   const db = new Database(filePath);
   db.exec(`
     CREATE TABLE products (
@@ -28,6 +29,14 @@ function createTestDb(filePath, { products = [], offers = [] } = {}) {
       date_collected TEXT,
       FOREIGN KEY (product_id) REFERENCES products(product_id)
     );
+        CREATE TABLE product_specs (
+      product_id TEXT NOT NULL,
+      spec_name TEXT NOT NULL,
+      value_text TEXT,
+      value_number REAL,
+      unit TEXT,
+      PRIMARY KEY (product_id, spec_name)
+    );
   `);
 
   const addProduct = db.prepare(
@@ -37,6 +46,9 @@ function createTestDb(filePath, { products = [], offers = [] } = {}) {
     `INSERT INTO price_offers (product_id, source_name, store_link, price, price_status, date_collected)
      VALUES (?, ?, ?, ?, ?, ?)`
   );
+    const addSpec = db.prepare(
+    'INSERT INTO product_specs (product_id, spec_name, value_text, value_number) VALUES (?, ?, ?, ?)'
+  );
 
   db.transaction(() => {
     products.forEach((p) =>
@@ -44,6 +56,9 @@ function createTestDb(filePath, { products = [], offers = [] } = {}) {
     );
     offers.forEach((o) =>
       addOffer.run(o.productId, o.storeName, o.storeUrl, o.price ?? null, o.priceStatus, o.dateCollected ?? null)
+    );
+    specs.forEach((s) => 
+      addSpec.run(s.productId, s.specName, s.valueText ?? null, s.valueNumber ?? null)
     );
   })();
 
