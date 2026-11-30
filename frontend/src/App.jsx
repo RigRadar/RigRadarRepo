@@ -4,6 +4,7 @@ import Catalogue from "./pages/Catalogue";
 import ProductDetail from "./pages/ProductDetail";
 import Recommend from "./pages/Recommend";
 import About from "./pages/About";
+import Statistics from "./pages/Statistics";
 import NotFound from "./pages/NotFound";
 
 function NavItem({ to, children }) {
@@ -22,6 +23,7 @@ function Navbar() {
     <nav className="navbar">
       <NavItem to="/catalogue">Catalogue</NavItem>
       <NavItem to="/recommend">AI Recommendation</NavItem>
+      <NavItem to="/statistics">Statistics</NavItem>
       <NavItem to="/about">About Us</NavItem>
     </nav>
   );
@@ -38,6 +40,7 @@ export default function App() {
             <Route path="/catalogue" element={<Catalogue />} />
             <Route path="/products/:id" element={<ProductDetail />} />
             <Route path="/recommend" element={<Recommend />} />
+            <Route path="/statistics" element={<Statistics />} />
             <Route path="/about" element={<About />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
