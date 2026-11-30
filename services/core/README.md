@@ -128,6 +128,66 @@ One product with its details and every store offer.
 - Missing details (`architecture`, `specs`, `imageUrl`) are returned as `null` and never guessed.
 - A product with no offers returns an empty `offers` list.
 
+### GET /api/statistics
+
+The graphs the frontend can show.
+
+```json
+{
+  "data": [
+    { "id": "price-distribution", "title": "Price distribution", "chartType": "histogram", "filters": ["category", "search"] }
+  ]
+}
+```
+
+### GET /api/statistics/:id
+
+One graph, ready to draw. Optional filters, only where the graph lists them:
+
+| Parameter | Rule |
+|---|---|
+| `category` | Exact category, any case |
+| `search` | Part of the product name, any case |
+
+| id | Chart | Filters | Shows |
+|---|---|---|---|
+| `avg-price-by-category` | bar | search | Average price in each category |
+| `price-distribution` | histogram | category, search | How prices are spread |
+| `brand-comparison` | bar | category (CPU or GPU, default CPU), search | Average price by brand |
+| `store-gap-by-category` | bar | search | Average % gap between the cheapest and dearest store |
+| `store-gap-scatter` | scatter | category, search | Cheapest vs dearest store price for each product (hypothesis graph) |
+
+**200 response**
+
+```json
+{
+  "data": {
+    "id": "store-gap-scatter",
+    "title": "Cheapest vs dearest store price",
+    "chartType": "scatter",
+    "xLabel": "Cheapest store price",
+    "yLabel": "Dearest store price",
+    "unit": "EUR",
+    "n": 77,
+    "summary": "Buying at a random store costs 6.81% more than the cheapest store on average (77 products).",
+    "data": { "points": [{ "x": 107.72, "y": 129, "productId": "case_14", "name": "..." }] }
+  }
+}
+```
+
+`data` depends on `chartType`:
+
+| chartType | data |
+|---|---|
+| `bar` | `{ "labels": [...], "values": [...] }`, biggest value first |
+| `histogram` | `{ "bins": [{ "from", "to", "count" }] }`. The last bin has `"to": null` and holds products above the 95th percentile |
+| `scatter` | `{ "points": [{ "x", "y", "productId", "name" }] }` |
+
+- Each product is counted once, at its cheapest listed price.
+- Every listing with a price is used, whatever its `priceStatus`.
+- The store-gap graphs only use products sold in 2 or more stores.
+- `n` is the number of products used. With no matches, `n` is 0, `summary` is `null` and `data` is empty.
+
 ## Price status
 
 | Status | Meaning | Show as current price? |
@@ -150,7 +210,10 @@ Every error has the same shape:
 | 400 | `INVALID_PAGINATION` | `page` or `pageSize` is not valid |
 | 400 | `INVALID_FILTER` | A filter value is not valid, or `minPrice` is greater than `maxPrice` |
 | 400 | `INVALID_PRODUCT_ID` | The product id has characters that are not allowed |
+| 400 | `INVALID_FILTER` | A statistics filter is repeated or too long, or `brand-comparison` has a category other than CPU or GPU |
+| 404 | `UNKNOWN_STATISTIC` | No statistic has that id |
 | 404 | `PRODUCT_NOT_FOUND` | No product has that id |
+| 503 | `DATABASE_UNAVAILABLE` | Also returned by the statistics endpoints |
 | 503 | `DATABASE_UNAVAILABLE` | The database could not be read. Details go to the server log only |
 
 ## Tests
@@ -165,5 +228,6 @@ npm test
 | `tests/products.test.js` | Pagination, field names, price statuses, empty and database-error cases |
 | `tests/productFilters.test.js` | Each filter, combined filters, sorting, filtered totals and invalid values |
 | `tests/productDetails.test.js` | Product details, offer order, cheapest live price, missing details, unknown and invalid ids |
+| `tests/statistics.test.js` | Every statistic, filters, the outlier bin, empty results, unknown statistic, invalid filters and database errors |
 
 `tests/helpers/testDb.js` builds small test databases with the same tables as `services/data/schema.sql`. The tests marked "real catalogue" also run against `services/data/rigradar.db` when it is present.
