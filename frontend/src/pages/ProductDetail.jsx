@@ -1,5 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import useFetch from "../hooks/useFetch";
+import usePageTitle from "../hooks/usePageTitle";
+import { friendlyError } from "../utils/friendlyError";
 import StatusMessage from "../components/StatusMessage";
 import ProductImage from "../components/ProductImage";
 import { formatPrice } from "../utils/format";
@@ -70,9 +72,11 @@ export default function ProductDetail() {
 
   const product = data?.data ?? null;
 
+  usePageTitle(product?.name ? product.name : "Product");
+
   const backLink = (
     <Link to="/catalogue" className="store-link mx-6">
-      ← Back to catalogue
+      <span aria-hidden="true">← </span>Back to catalogue
     </Link>
   );
 
@@ -105,7 +109,10 @@ export default function ProductDetail() {
         {backLink}
         <StatusMessage
           type="error"
-          message={error ?? "Product details could not be loaded."}
+          message={friendlyError(
+            errorCode,
+            "Product details could not be loaded. Please try again."
+          )}
           onRetry={retry}
         />
       </div>
@@ -185,13 +192,14 @@ export default function ProductDetail() {
           <h2 id="offers-heading">All saved prices</h2>
           <div className="table-wrap">
             <table className="product-table">
+              <caption className="sr-only">All saved prices for {name}</caption>
               <thead>
                 <tr>
-                  <th>Retailer</th>
-                  <th>Price</th>
-                  <th>Status</th>
-                  <th>Date collected</th>
-                  <th>Link</th>
+                  <th scope="col">Retailer</th>
+                  <th scope="col">Price</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Date collected</th>
+                  <th scope="col">Link</th>
                 </tr>
               </thead>
               <tbody>

@@ -73,6 +73,7 @@ export default function ProductCard({ product }) {
             className="store-link relative z-10"
           >
             View at {storeName}
+            <span className="sr-only"> (opens in a new tab)</span>
           </a>
         ) : (
           <span className="muted">

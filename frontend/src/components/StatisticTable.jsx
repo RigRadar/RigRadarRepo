@@ -34,7 +34,7 @@ export default function StatisticTable({ stat }) {
         <details className="stats-details">
         <summary>View the data as a table</summary>
         <div className="stats-table-scroll">
-            <table className="product-table">
+            <table className="product-table stats-table">
             <caption className="sr-only">{stat.title}</caption>
             <thead>
                 <tr>

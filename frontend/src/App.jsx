@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { BrowserRouter, Routes, Route, NavLink, useLocation } from "react-router-dom";
 import Home from "./pages/Home";
 import Catalogue from "./pages/Catalogue";
@@ -20,7 +21,7 @@ function Navbar() {
   if (pathname === "/") return null;
 
   return (
-    <nav className="navbar">
+    <nav className="navbar" aria-label="Main">
       <NavItem to="/catalogue">Catalogue</NavItem>
       <NavItem to="/recommend">AI Recommendation</NavItem>
       <NavItem to="/statistics">Statistics</NavItem>
@@ -29,12 +30,43 @@ function Navbar() {
   );
 }
 
+// Moves focus to the main content when the user goes to a different page, so
+// keyboard and screen reader users start at the top of the new page.
+function Main({ children }) {
+  const { pathname } = useLocation();
+  const mainRef = useRef(null);
+  const firstRender = useRef(true);
+
+  useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false; // leave the skip link as the first Tab stop on load
+      return;
+    }
+    mainRef.current?.focus();
+  }, [pathname]);
+
+  return (
+    <main
+      id="main"
+      ref={mainRef}
+      tabIndex={-1}
+      className="page-container"
+      style={{ outline: "none" }}
+    >
+      {children}
+    </main>
+  );
+}
+
 export default function App() {
   return (
     <BrowserRouter>
       <div>
+        <a href="#main" className="skip-link">
+          Skip to main content
+        </a>
         <Navbar />
-        <main className="page-container">
+        <Main>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/catalogue" element={<Catalogue />} />
@@ -44,7 +76,7 @@ export default function App() {
             <Route path="/about" element={<About />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
-        </main>
+        </Main>
       </div>
     </BrowserRouter>
   );

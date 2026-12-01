@@ -13,7 +13,7 @@ export default function StatusMessage({ type = "loading", message, onRetry }) {
       {type === "loading" && <span className="spinner" aria-hidden="true" />}
       <p>{message ?? defaults[type]}</p>
       {type === "error" && onRetry && (
-        <button className="proceed-button" onClick={onRetry}>
+        <button type="button" className="proceed-button" onClick={onRetry}>
           Try again
         </button>
       )}

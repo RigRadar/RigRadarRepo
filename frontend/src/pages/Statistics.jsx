@@ -1,5 +1,6 @@
 import { useState } from "react";
 import useFetch from "../hooks/useFetch";
+import usePageTitle from "../hooks/usePageTitle";
 import StatusMessage from "../components/StatusMessage";
 import StatisticChart from "../components/StatisticChart";
 import StatisticTable from "../components/StatisticTable";
@@ -130,70 +131,110 @@ function StatisticView({ statistic }) {
         }
     }
 
+    // One short sentence for screen readers. The whole chart is not announced.
+    const statCount = stat ? (typeof stat.n === "number" ? stat.n : pointCount(stat)) : 0;
+    // Loading, empty and error cases are already announced by StatusMessage,
+    // so this only announces a chart that loaded successfully.
+    const chartReady =
+        !loading && !error && stat && statCount >= MIN_PRODUCTS && pointCount(stat) > 0;
+    const status = chartReady
+        ? `${stat.title} chart loaded, based on ${statCount} product${statCount === 1 ? "" : "s"}.`
+        : "";
+
     return (
-        <section aria-labelledby="stats-heading">
-        <h2 id="stats-heading" className="sr-only">
-            {statistic.title}
-        </h2>
+        <div>
 
         {(hasCategory || hasSearch) && (
             <form
-            className="stats-filters"
-            onSubmit={(e) => {
+                className="catalogue-filters"
+                onSubmit={(e) => {
                 e.preventDefault();
                 setSearch(searchDraft.trim());
-            }}
+                }}
             >
-            {hasCategory && (
-                <label className="stats-field">
-                <span>Category</span>
-                <select value={category} onChange={(e) => setCategory(e.target.value)}>
+                {hasCategory && (
+                <div className="filter-group">
+                    <label htmlFor="stats-category">Category</label>
+                    <select
+                    id="stats-category"
+                    value={category}
+                    onChange={(e) => setCategory(e.target.value)}
+                    >
                     {!info.defaultCategory && <option value="">All categories</option>}
                     {categoryOptions.map((c) => (
-                    <option key={c} value={c}>
+                        <option key={c} value={c}>
                         {c}
-                    </option>
+                        </option>
                     ))}
-                </select>
-                </label>
-            )}
+                    </select>
+                </div>
+                )}
 
-            {hasSearch && (
-                <label className="stats-field">
-                <span>Product name contains</span>
-                <input
+                {hasSearch && (
+                <div className="filter-group">
+                    <label htmlFor="stats-search">Product name contains</label>
+                    <input
+                    id="stats-search"
                     type="search"
+                    placeholder="Search by product name..."
                     value={searchDraft}
                     maxLength={100}
                     onChange={(e) => setSearchDraft(e.target.value)}
-                />
-                </label>
-            )}
+                    />
+                </div>
+                )}
 
-            {hasSearch && (
-                <button type="submit" className="toggle-btn">
-                Apply
-                </button>
+                {hasSearch && (
+                <div className="filter-group justify-end">
+                    <button type="submit" className="toggle-btn rounded-md border border-gray-500 w-fit">
+                    Apply search
+                    </button>
+                </div>
+                )}
+            </form>
             )}
 
             {filtersChanged && (
-                <button type="button" className="toggle-btn" onClick={clearFilters}>
-                Clear filters
+            <div className="active-filters" role="group" aria-label="Active filters">
+                <span>Active filters:</span>
+
+                {category !== defaultCategory && (
+                <button
+                    type="button"
+                    className="filter-chip"
+                    onClick={() => setCategory(defaultCategory)}
+                    aria-label={`Remove filter Category: ${category || "All"}`}
+                >
+                    Category: {category || "All"}
+                    <span aria-hidden="true"> ×</span>
                 </button>
+                )}
+
+                {search && (
+                <button
+                    type="button"
+                    className="filter-chip"
+                    onClick={() => {
+                    setSearch("");
+                    setSearchDraft("");
+                    }}
+                    aria-label={`Remove filter Search: ${search}`}
+                >
+                    Search: {search}
+                    <span aria-hidden="true"> ×</span>
+                </button>
+                )}
+
+                <button type="button" className="clear-filters-btn" onClick={clearFilters}>
+                Clear all filters
+                </button>
+            </div>
             )}
-            </form>
-        )}
 
-        {filtersChanged && (
-            <p className="muted" aria-live="polite">
-            Active filters:
-            {category !== defaultCategory && ` category ${category || "all"}`}
-            {search && ` name contains "${search}"`}
-            </p>
-        )}
+        <p role="status" className="sr-only">{status}</p>
 
-        <div aria-live="polite">{body}</div>
-        </section>
+        {body}
+        </div>
     );
 }
 
@@ -204,6 +245,8 @@ export default function Statistics() {
     const statistics = list.data?.data ?? [];
     const selected =
         statistics.find((s) => s.id === selectedId) ?? statistics[0] ?? null;
+
+    usePageTitle(selected ? `Statistics: ${selected.title}` : "Statistics");
 
     let content;
     if (list.loading) {
