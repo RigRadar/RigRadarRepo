@@ -26,6 +26,7 @@ function Navbar() {
       <NavItem to="/recommend">AI Recommendation</NavItem>
       <NavItem to="/statistics">Statistics</NavItem>
       <NavItem to="/about">About Us</NavItem>
+      <NavItem to="/">Home</NavItem>
     </nav>
   );
 }
