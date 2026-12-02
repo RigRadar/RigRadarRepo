@@ -16,11 +16,13 @@ export default function StatisticTable({ stat }) {
     } else if (chartType === "histogram") {
         head = [unit ? `${xLabel} (${unit})` : xLabel, yLabel];
         rows = (data.bins ?? []).map((b) => [
-        `${NUMBER.format(b.from)} to ${NUMBER.format(b.to)}`,
-        NUMBER.format(b.count),
+            b.to === null
+                ? `${NUMBER.format(b.from)}+`
+                : `${NUMBER.format(b.from)} to ${NUMBER.format(b.to)}`,
+            NUMBER.format(b.count),
         ]);
     } else if (chartType === "scatter") {
-        head = ["Product", `${xLabel}`, `${yLabel}`];
+        head = ["Product", `${xLabel}`, `${yLabel}`];   
         rows = (data.points ?? []).map((p) => [
         p.name ?? p.productId,
         withUnit(p.x, unit),
