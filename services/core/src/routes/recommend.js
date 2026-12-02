@@ -94,6 +94,9 @@ function fromAi(result) {
       score: r.score,
       maxScore: r.maxScore,
       reasons: r.reasons,
+      assumptions: r.assumptions ?? [],
+      limitations: r.limitations ?? [],
+      explanationTrace: r.explanationTrace ?? null,
     })),
   };
 }
@@ -155,6 +158,9 @@ function fallback(checked, criteria, fallbackReason) {
       ...r,
       score: null,
       maxScore: null,
+      assumptions: [],
+      limitations: ['This price search checks category and budget only. Other requested specifications have not been checked.'],
+      explanationTrace: null,
       reasons: [
         `${category} product from the stored catalogue.`,
         ...(budget !== null ? [`Saved price €${r.price.toFixed(2)} is within your €${budget.toFixed(2)} budget.`] : []),

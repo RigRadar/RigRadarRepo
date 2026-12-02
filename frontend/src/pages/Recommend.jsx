@@ -124,6 +124,24 @@ function RecommendationCard({ item }) {
           </ul>
         )}
 
+        {Array.isArray(item.assumptions) && item.assumptions.length > 0 && (
+          <div className="text-sm text-gray-700">
+            <p className="font-semibold">Assumptions</p>
+            <ul className="list-disc pl-5">
+              {item.assumptions.map((assumption, i) => <li key={i}>{assumption}</li>)}
+            </ul>
+          </div>
+        )}
+
+        {Array.isArray(item.limitations) && item.limitations.length > 0 && (
+          <div className="text-sm text-gray-700">
+            <p className="font-semibold">What could not be matched or checked</p>
+            <ul className="list-disc pl-5">
+              {item.limitations.map((limitation, i) => <li key={i}>{limitation}</li>)}
+            </ul>
+          </div>
+        )}
+
         {isValidWebUrl(item.storeUrl) ? (
           <a
             href={item.storeUrl}
