@@ -43,6 +43,9 @@ const aiMatch = {
       score: 1,
       maxScore: 1,
       reasons: ['GPU product from the stored catalogue.'],
+      assumptions: [],
+      limitations: ['Preferred VRAM could not be checked.'],
+      explanationTrace: { productId: 'gpu_1', offer: { offerId: 7 }, preferences: [] },
       specifications: { vramGb: 12 },
       offer: { sourceName: 'StoreB', storeUrl: 'http://b/1', price: 300, currency: 'EUR', priceStatus: 'live', dateCollected: '2026-11-29' },
     },
@@ -134,9 +137,31 @@ describe('POST /api/recommend', () => {
             score: 1,
             maxScore: 1,
             reasons: ['GPU product from the stored catalogue.'],
+            assumptions: [],
+            limitations: ['Preferred VRAM could not be checked.'],
+            explanationTrace: aiMatch.recommendations[0].explanationTrace,
           },
         ],
       });
+    });
+
+    test('assumptions stay labelled and separate from factual reasons', async () => {
+      const result = structuredClone(aiMatch);
+      result.recommendations[0].assumptions = ['Example explicitly labelled assumption.'];
+      ai.recommend.mockResolvedValue(result);
+      const res = await post({ request: 'A GPU under €500' });
+      expect(res.body.data.recommendations[0].assumptions).toEqual(['Example explicitly labelled assumption.']);
+      expect(res.body.data.recommendations[0].reasons).toEqual(aiMatch.recommendations[0].reasons);
+    });
+
+    test('older AI results without explanation metadata still work', async () => {
+      const result = structuredClone(aiMatch);
+      delete result.recommendations[0].assumptions;
+      delete result.recommendations[0].limitations;
+      delete result.recommendations[0].explanationTrace;
+      ai.recommend.mockResolvedValue(result);
+      const res = await post({ request: 'A GPU under €500' });
+      expect(res.body.data.recommendations[0]).toMatchObject({ assumptions: [], limitations: [], explanationTrace: null });
     });
 
     test('a clarification from the AI is passed on as it is', async () => {
@@ -183,6 +208,11 @@ describe('POST /api/recommend', () => {
       ]);
       expect(data.recommendations[0].reasons.join(' ')).toContain('within your €500.00 budget');
       expect(data.recommendations[1].priceStatus).toBe('research_only');
+      expect(data.recommendations[0]).toMatchObject({
+        assumptions: [],
+        limitations: ['This price search checks category and budget only. Other requested specifications have not been checked.'],
+        explanationTrace: null,
+      });
     });
 
     test('the AI throwing falls back', async () => {

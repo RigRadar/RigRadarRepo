@@ -81,6 +81,36 @@ function auditResult(result, db) {
     assert.equal(recommendation.score, recommendation.matchedPreferences.length);
     assert.equal(recommendation.maxScore,
       recommendation.matchedPreferences.length + recommendation.unmatchedPreferences.length);
+    const trace = recommendation.explanationTrace;
+    assert.ok(trace, 'Every recommendation needs an explanation trace');
+    assert.equal(trace.productId, product.product_id);
+    assert.deepEqual(trace.category, { value: product.category, evidence: result.criteria.categoryEvidence });
+    assert.deepEqual(trace.offer, recommendation.offer);
+    assert.deepEqual(trace.budget, result.criteria.budget);
+    assert.deepEqual(trace.specificationEvidence, {
+      specs: (product.specs ?? '').normalize('NFKC'), name: product.name.normalize('NFKC'),
+    });
+    assert.deepEqual(trace.requirements, result.criteria.requirements.map((condition) => ({
+      ...condition, actual: recommendation.specifications[condition.field] ?? null,
+    })));
+    const uniquePreferences = [...new Map(result.criteria.preferences.map((condition) => [
+      `${condition.field}:${condition.operator}:${condition.value}`, condition,
+    ])).values()];
+    assert.equal(trace.preferences.length, uniquePreferences.length);
+    for (const condition of uniquePreferences) {
+      const evidence = trace.preferences.find((entry) => entry.field === condition.field
+        && entry.operator === condition.operator && entry.value === condition.value);
+      assert.ok(evidence, 'Each requested preference needs evidence');
+      assert.equal(evidence.evidence, condition.evidence);
+      assert.equal(evidence.actual, recommendation.specifications[condition.field] ?? null);
+      let matches = true;
+      try { verifyCondition(evidence.actual, condition); } catch { matches = false; }
+      assert.equal(evidence.matched, matches);
+    }
+    assert.deepEqual(trace.score, { matched: recommendation.score, total: recommendation.maxScore });
+    assert.equal(trace.preferences.filter((entry) => entry.matched).length, recommendation.score);
+    assert.deepEqual(recommendation.assumptions, [], 'Unknown facts must never be assumed');
+    assert.equal(recommendation.limitations.length, recommendation.unmatchedPreferences.length);
     for (const condition of recommendation.matchedPreferences) {
       verifyCondition(recommendation.specifications[condition.field], condition);
     }
@@ -165,3 +195,6 @@ if (require.main === module) {
     process.exitCode = 1;
   });
 }
+
+module.exports = { auditResult };
+
