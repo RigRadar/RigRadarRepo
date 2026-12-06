@@ -1,5 +1,5 @@
-const FIELD_LABELS = { socket: 'socket', vramGb: 'VRAM', capacityGb: 'RAM kit capacity', wattage: 'power rating' };
-const UNITS = { socket: '', vramGb: ' GB', capacityGb: ' GB', wattage: ' W' };
+const { explainRecommendation, SPECIFICATION_FIELDS } = require('./explanations');
+const FIELD_LABELS = Object.fromEntries(Object.entries(SPECIFICATION_FIELDS).map(([field, value]) => [field, value.label]));
 
 function meetsCondition(actual, condition) {
   if (actual === null || actual === undefined) return false;
@@ -54,26 +54,13 @@ function rankCandidates(criteria, candidates) {
       else unmatchedPreferences.push(checked);
     }
 
-    const reasons = [`${candidate.category} product from the stored catalogue.`];
-    if (criteria.budget !== null) {
-      const comparison = criteria.budget.inclusive ? 'within' : 'below';
-      reasons.push(`Saved price €${candidate.offer.price.toFixed(2)} is ${comparison} your €${criteria.budget.amount.toFixed(2)} budget.`);
-    }
-    for (const condition of criteria.requirements) {
-      reasons.push(`Required ${FIELD_LABELS[condition.field]} is met: ${candidate.specifications[condition.field]}${UNITS[condition.field]}.`);
-    }
-    for (const condition of matchedPreferences) {
-      reasons.push(`Preferred ${FIELD_LABELS[condition.field]} is met: ${condition.actual}${UNITS[condition.field]}.`);
-    }
-    reasons.push(`Price saved from ${candidate.offer.sourceName} on ${candidate.offer.dateCollected}.`);
-
     recommendations.push({
       ...candidate,
       score: matchedPreferences.length,
       maxScore: preferences.length,
       matchedPreferences,
       unmatchedPreferences,
-      reasons,
+      ...explainRecommendation(criteria, candidate, matchedPreferences, unmatchedPreferences),
     });
   }
 
@@ -84,3 +71,4 @@ function rankCandidates(criteria, candidates) {
 }
 
 module.exports = { rankCandidates, meetsCondition, FIELD_LABELS };
+

@@ -35,12 +35,13 @@ function ImageWithFallback({ name, imageUrl, slug, lazy }) {
 
     return (
         <img
-        key={stage}
-        src={sourceFor(stage, imageUrl, slug)}
-        alt={isPlaceholder ? `No image available for ${altName}` : altName}
-        loading={lazy ? "lazy" : undefined}
-        className={`product-card-img${isPlaceholder ? " is-placeholder" : ""}`}
-        onError={() => setStage((s) => NEXT_STAGE[s] ?? "none")}
+            key={stage}
+            src={sourceFor(stage, imageUrl, slug)}
+            alt={isPlaceholder ? `No image available for ${altName}` : altName}
+            loading={lazy ? "lazy" : undefined}
+            referrerPolicy="no-referrer"
+            className={`product-card-img${isPlaceholder ? " is-placeholder" : ""}`}
+            onError={() => setStage((s) => NEXT_STAGE[s] ?? "none")}
         />
     );
 }

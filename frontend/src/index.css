@@ -19,19 +19,19 @@
   /* ======================================*/
 
   .proceed-button {
-    @apply inline-block px-3 py-2 rounded-md text-sm font-medium bg-blue-600 text-white m-6;
+    @apply inline-flex items-center min-h-11 px-3 py-2 rounded-md text-sm font-medium bg-blue-600 text-white hover:bg-blue-800 m-6;
   }
 
   .navbar {
-    @apply flex gap-2 border-b bg-white px-4 py-3;
+    @apply flex flex-wrap gap-2 border-b bg-white px-4 py-3;
   }
 
   .nav-link {
-    @apply px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-100;
+    @apply inline-flex items-center min-h-11 px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-100;
   }
 
   .nav-link.active {
-    @apply bg-blue-600 text-white;
+    @apply bg-blue-600 text-white font-semibold underline underline-offset-4;
   }
 
   /* ======================================*/
@@ -47,7 +47,7 @@
   }
 
   .pagination .toggle-btn {
-    @apply rounded-md border border-gray-300 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-white;
+    @apply rounded-md border border-gray-500 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-white;
   }
 
   /* ======================================*/
@@ -63,11 +63,11 @@
   }
 
   .store-link {
-    @apply mt-2 w-fit text-sm font-medium text-blue-600 underline hover:text-blue-800;
+    @apply mt-2 inline-flex min-h-11 w-fit items-center text-sm font-medium text-blue-600 underline hover:text-blue-800;
   }
 
   .muted {
-    @apply text-sm text-gray-400;
+    @apply text-sm text-gray-600;
   }
 
   /* ======================================*/
@@ -79,15 +79,20 @@
   }
 
   .view-toggle {
-    @apply inline-flex overflow-hidden rounded-md border border-gray-300;
+    @apply inline-flex overflow-hidden rounded-md border border-gray-500;
   }
 
   .toggle-btn {
-    @apply px-4 py-2 text-sm font-medium text-gray-700 bg-white hover:bg-gray-100;
+    @apply min-h-11 px-4 py-2 text-sm font-medium text-gray-700 bg-white hover:bg-gray-100;
   }
 
   .toggle-btn[aria-pressed="true"] {
     @apply bg-blue-600 text-white hover:bg-blue-600;
+  }
+
+  /* A tick as well as the colour, so the selected view is not shown by colour alone */
+  .toggle-btn[aria-pressed="true"]::before {
+    content: "\2713\00a0";
   }
 
   .product-grid {
@@ -176,7 +181,7 @@
 
   .filter-group input,
   .filter-group select {
-    @apply w-full min-w-0 rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100;
+    @apply w-full min-w-0 rounded-md border border-gray-500 bg-white px-3 py-2 text-sm text-gray-900 outline-none focus:border-blue-700 focus:ring-2 focus:ring-blue-600;
   }
 
   .active-filters {
@@ -184,11 +189,11 @@
   }
 
   .filter-chip {
-    @apply inline-flex items-center rounded-full bg-blue-100 px-3 py-1 text-blue-700 hover:bg-blue-200;
+    @apply inline-flex min-h-11 items-center rounded-full bg-blue-100 px-3 py-1 text-blue-700 hover:bg-blue-200;
   }
 
   .clear-filters-btn {
-    @apply rounded-md px-3 py-2 font-medium text-red-600 hover:bg-red-50;
+    @apply inline-flex min-h-11 items-center rounded-md px-3 py-2 font-medium text-red-700 hover:bg-red-50;
   }
 
   /* ======================================
@@ -251,7 +256,7 @@
 
     .product-table th,
     .product-table td {
-      @apply px-2 py-3 text-xs;
+      @apply whitespace-normal px-2 py-3 text-xs;
     }
   }
 
@@ -269,7 +274,7 @@
   }
 
   .detail-list {
-    @apply grid grid-cols-[120px_1fr] gap-x-4 gap-y-2 text-sm;
+    @apply grid grid-cols-1 gap-x-4 gap-y-1 text-sm sm:grid-cols-[minmax(7rem,max-content)_1fr] sm:gap-y-2;
   }
 
   .detail-list dt {
@@ -290,7 +295,7 @@
     }
 
     .nav-link {
-      @apply flex-1 text-center px-1 py-2 text-xs;
+      @apply flex-1 justify-center text-center px-1 py-2 text-xs;
     }
 
     .page-container {
@@ -320,5 +325,73 @@
   .detail-img { aspect-ratio: auto; min-width: 0; width: 100%; }
   .detail-layout > * { min-width: 0; }
   .table-wrap { position: relative; }
+
+  .stats-page { padding: 1.5rem; max-width: 64rem; margin: 0 auto; }
+  .stats-picker { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); margin: 1rem 0 1.5rem; }
+  .stats-option { text-align: left; padding: 0.75rem 1rem; min-height: 44px; border: 2px solid #6b7280; border-radius: 0.5rem; background: #fff; color: #111827; cursor: pointer; }
+  .stats-option[aria-pressed="true"] { border-color: #1d4ed8; background: #eff6ff; box-shadow: inset 4px 0 0 #1d4ed8; }
+  .stats-option:focus-visible, .stats-field select:focus-visible, .stats-field input:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+  .stats-option-title { display: block; font-weight: 600; }
+  .stats-option-desc { display: block; font-size: 0.875rem; color: #4b5563; margin-top: 0.25rem; }
+  .stats-filters { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: flex-end; margin-bottom: 1rem; }
+  .stats-field { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.875rem; }
+  .stats-field select, .stats-field input { min-height: 44px; padding: 0 0.5rem; }
+  .stats-figure { margin: 0; }
+  .stats-chart-title { overflow-wrap: anywhere; }
+  .stats-chart-wrap { position: relative; height: 30rem; width: 100%; margin-top: 5%; margin-bottom: 5%;}
+  .stats-summary { font-weight: 600; margin-top: 0.75rem; }
+  .stats-details { margin-top: 1rem; }
+  .stats-details summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+  .stats-table-scroll { max-height: 30rem; overflow: auto; margin-bottom: 10%;}
+  .stats-table { table-layout: fixed; width: 100%; }
+  .stats-table th:first-child,
+  .stats-table td:first-child { width: 50%; }
+  .stats-table th,
+  .stats-table td { white-space: normal; overflow-wrap: anywhere; }
+
+  .stats-page .catalogue-filters,
+  .stats-page .active-filters {
+    margin-left: 0;
+    margin-right: 0;
+  }
+  @media (max-width: 600px) { .stats-page { padding: 1rem; } .stats-chart-wrap { height: 18rem; } }
+
+  /* ======================================*/
+  /* Accessibility (FE-06)                 */
+  /* ======================================*/
+
+  /* Clear keyboard focus on everything that can be tabbed to */
+  :focus-visible {
+    outline: 3px solid #1d4ed8;
+    outline-offset: 2px;
+  }
+
+  /* The whole product card is a link, so show focus around the whole card */
+  .product-card:focus-within {
+    outline: 3px solid #1d4ed8;
+    outline-offset: 2px;
+  }
+
+  /* Skip to main content: add the matching link in the layout */
+  .skip-link {
+    position: absolute; left: 0.5rem; top: -4rem; z-index: 100;
+    padding: 0.75rem 1rem; background: #1d4ed8; color: #fff; border-radius: 0.25rem;
+  }
+  .skip-link:focus { top: 0.5rem; }
+
+  /* Error text: the words say what is wrong, colour is only extra */
+  .field-error { grid-column: 1 / -1; margin: 0; color: #b91c1c; font-weight: 600; }
+  .results-summary { margin: 0.5rem 1.5rem; }
+  .price-disclaimer { font-size: 0.875rem; color: #4b5563; margin-top: 0.75rem; }
+
+  ::placeholder { color: #6b7280; opacity: 1; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 
 }

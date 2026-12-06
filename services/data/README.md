@@ -230,3 +230,7 @@ ORDER BY c.price;
 * `rigradar.db` is generated. `import_catalogue.py` deletes it and rebuilds it from the spreadsheet and `schema.sql` on every run, so never edit it by hand.
 * A copy of `rigradar.db` is committed so the API works straight after cloning. After changing the spreadsheet, `schema.sql` or the import, run `python import_catalogue.py` and commit the rebuilt file.
 * The core API (`services/core`) reads `products` and `price_offers` from this file (path set by `DB_PATH`). It can switch to `v_catalogue` and `v_product_summary` when the team agrees.
+
+## Building the database
+
+rigradar.db is not stored in git. After cloning or pulling, run python import_catalogue.py in services/data to build it from the spreadsheet.

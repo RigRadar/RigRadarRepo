@@ -30,14 +30,15 @@ export default function ProductTable({ products }) {
   return (
     <div className="table-wrap">
       <table className="product-table">
+        <caption className="sr-only">Product listings</caption>
         <thead>
           <tr>
-            <th>Product</th>
-            <th>Category</th>
-            <th>Store</th>
-            <th>Price</th>
-            <th>Rating</th>
-            <th>Link</th>
+            <th scope="col">Product</th>
+            <th scope="col">Category</th>
+            <th scope="col">Store</th>
+            <th scope="col">Price</th>
+            <th scope="col">Rating</th>
+            <th scope="col">Retailer link</th>
           </tr>
         </thead>
 
@@ -68,7 +69,7 @@ export default function ProductTable({ products }) {
               <td>
                 {p.avgRating !== null && p.avgRating !== undefined
                   ? formatRating(p.avgRating)
-                  : "N/A"}
+                  : "Not rated"}
               </td>
 
               <td>
@@ -80,10 +81,11 @@ export default function ProductTable({ products }) {
                     className="store-link"
                     onClick={(e) => e.stopPropagation()}
                   >
-                    Here
+                    View at {p.storeName}
+                    <span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 ) : (
-                  <span className="muted">None</span>
+                  <span className="muted">No link available</span>
                 )}
               </td>
             </tr>
