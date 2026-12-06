@@ -79,7 +79,11 @@ function histogramConfig(stat) {
     return {
         type: "bar",
         data: {
-        labels: bins.map((b) => `${NUMBER.format(b.from)}–${NUMBER.format(b.to)}`),
+        labels: bins.map((b) =>
+                b.to === null
+                    ? `${NUMBER.format(b.from)}+`
+                    : `${NUMBER.format(b.from)}–${NUMBER.format(b.to)}`
+            ),
         datasets: [
             {
             label: stat.yLabel,
